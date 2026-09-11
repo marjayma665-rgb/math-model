@@ -1,0 +1,138 @@
+{
+  "problem": "q3",
+  "entered": true,
+  "n_cleared": 12,
+  "clear_ratio_of_detected": 1.0,
+  "t_v_total": 8400.055,
+  "t_v_avg": 700.005,
+  "t_real_program_s": 1.874,
+  "n_requests": 174,
+  "n_stations": 7,
+  "n_detected_channels": 12,
+  "cleared_channels": [
+    17,
+    3,
+    20,
+    10,
+    19,
+    12,
+    11,
+    1,
+    14,
+    8,
+    4,
+    18
+  ],
+  "fail_channels": [],
+  "degraded": false,
+  "budget_s": 1200,
+  "guard": {
+    "budget_s": 1200.0,
+    "elapsed_s": 1.8369676000002073,
+    "remaining_s": 1198.163031600001,
+    "safety": 1.5,
+    "degraded": false,
+    "n_events": 0
+  },
+  "locate_info": {
+    "1": {
+      "d": 18.451711913813334,
+      "n_obs": 2,
+      "n_extra": 1,
+      "source": "intersection",
+      "r_star": 9.225855956906667
+    },
+    "3": {
+      "d": 80.01621210755555,
+      "n_obs": 3,
+      "n_extra": 2,
+      "source": "intersection",
+      "r_star": 40.00810605377777
+    },
+    "4": {
+      "d": 25.12914266238029,
+      "n_obs": 4,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 12.643387621260144
+    },
+    "8": {
+      "d": 47.52026800586315,
+      "n_obs": 2,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 23.760134002931576
+    },
+    "10": {
+      "d": 43.937838180312944,
+      "n_obs": 4,
+      "n_extra": 1,
+      "source": "intersection",
+      "r_star": 21.969205435770895
+    },
+    "11": {
+      "d": 60.21545279744628,
+      "n_obs": 4,
+      "n_extra": 2,
+      "source": "intersection",
+      "r_star": 30.10772639872314
+    },
+    "12": {
+      "d": 78.50531736573755,
+      "n_obs": 3,
+      "n_extra": 2,
+      "source": "intersection",
+      "r_star": 39.25265868286878
+    },
+    "14": {
+      "d": 107.88350051575645,
+      "n_obs": 2,
+      "n_extra": 1,
+      "source": "intersection",
+      "r_star": 53.941750257878226
+    },
+    "17": {
+      "d": 49.00726348225409,
+      "n_obs": 2,
+      "n_extra": 1,
+      "source": "intersection",
+      "r_star": 24.503631741127045
+    },
+    "18": {
+      "d": 74.32429299520452,
+      "n_obs": 3,
+      "n_extra": 2,
+      "source": "intersection",
+      "r_star": 37.16214649760226
+    },
+    "19": {
+      "d": 59.40095352042225,
+      "n_obs": 3,
+      "n_extra": 2,
+      "source": "intersection",
+      "r_star": 29.700476760211124
+    },
+    "20": {
+      "d": 43.020640717694796,
+      "n_obs": 3,
+      "n_extra": 1,
+      "source": "intersection",
+      "r_star": 21.510320358847398
+    }
+  },
+  "exit": {
+    "accepted": true,
+    "http_status": 200,
+    "exit_reason": "user_exit",
+    "virtual_time_s": 8400.055241
+  },
+  "run_tag": "OFFICIAL_q3_20260911-174409",
+  "problem_name": "问题3 七站位环（原点 + 6 站 @ ρ*=1122.9558 m）",
+  "base_url": "http://127.0.0.1:2026",
+  "robot_id": "<参赛队号>",
+  "rehearsal": false,
+  "d_gate": 40.0,
+  "d_gate_design": 34.64101615137754,
+  "max_extra": 2,
+  "tour": false
+}

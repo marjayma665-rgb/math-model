@@ -1,0 +1,133 @@
+{
+  "seed": 20260910,
+  "items": [
+    {
+      "item": "V-A",
+      "case_id": "C1_two_station",
+      "method": "sobol-qmc",
+      "n_samples": 4194304,
+      "area_exact": 1398223.043820881,
+      "area_sampled": 1398236.8114746122,
+      "rel_err": 9.846536138856035e-06,
+      "threshold": 0.001,
+      "passed": true
+    },
+    {
+      "item": "V-A",
+      "case_id": "C2_three_station",
+      "method": "sobol-qmc",
+      "n_samples": 4194304,
+      "area_exact": 10427.251017783288,
+      "area_sampled": 10427.265922047818,
+      "rel_err": 1.429357028464513e-06,
+      "threshold": 0.001,
+      "passed": true
+    },
+    {
+      "item": "V-B",
+      "case_id": "C1_two_station",
+      "calipers": 7986.178952,
+      "bruteforce": 7986.178952,
+      "abs_diff": 0.0,
+      "threshold": 1e-09,
+      "passed": true
+    },
+    {
+      "item": "V-C",
+      "case_id": "C1_two_station",
+      "welzl": 3993.089476,
+      "bruteforce": 3993.089476,
+      "abs_diff": 0.0,
+      "threshold": 1e-09,
+      "passed": true
+    },
+    {
+      "item": "V-B",
+      "case_id": "C2_three_station",
+      "calipers": 302.1795460088293,
+      "bruteforce": 302.1795460088293,
+      "abs_diff": 0.0,
+      "threshold": 1e-09,
+      "passed": true
+    },
+    {
+      "item": "V-C",
+      "case_id": "C2_three_station",
+      "welzl": 151.08977300441464,
+      "bruteforce": 151.08977300441464,
+      "abs_diff": 0.0,
+      "threshold": 1e-09,
+      "passed": true
+    },
+    {
+      "item": "V-B",
+      "case_id": "C3_four_station",
+      "calipers": 186.93023527825636,
+      "bruteforce": 186.93023527825636,
+      "abs_diff": 0.0,
+      "threshold": 1e-09,
+      "passed": true
+    },
+    {
+      "item": "V-C",
+      "case_id": "C3_four_station",
+      "welzl": 93.46511763912818,
+      "bruteforce": 93.46511763912818,
+      "abs_diff": 0.0,
+      "threshold": 1e-09,
+      "passed": true
+    },
+    {
+      "item": "V-B",
+      "case_id": "C4_two_station_asym",
+      "calipers": 449.9454116985972,
+      "bruteforce": 449.9454116985972,
+      "abs_diff": 0.0,
+      "threshold": 1e-09,
+      "passed": true
+    },
+    {
+      "item": "V-C",
+      "case_id": "C4_two_station_asym",
+      "welzl": 224.9727058492986,
+      "bruteforce": 224.9727058492986,
+      "abs_diff": 0.0,
+      "threshold": 1e-09,
+      "passed": true
+    },
+    {
+      "item": "V-D",
+      "method": "5000 random convex polygons",
+      "n_tested": 5000,
+      "n_mismatch": 0,
+      "threshold": 0,
+      "passed": true,
+      "examples": []
+    },
+    {
+      "item": "V-E",
+      "branches": [
+        {
+          "branch": "unbounded_n1",
+          "is_bounded": false,
+          "is_empty": false,
+          "passed": true
+        },
+        {
+          "branch": "back_to_back",
+          "is_bounded": true,
+          "is_empty": true,
+          "passed": true
+        },
+        {
+          "branch": "near_parallel",
+          "is_bounded": false,
+          "is_empty": false,
+          "n_vertices": 4,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

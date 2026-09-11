@@ -1,0 +1,54 @@
+% ============================================================
+%  附录（由 main.tex 的 \appendix 之后 \input）
+%  纪律：文件名与清单一致；核心代码 \lstinputlisting 直接引用 code/src/，
+%        不复制粘贴（避免与源文件不一致）；附录表格照抄冻结登记表
+% ============================================================
+
+\section{支撑材料清单与复现说明}
+
+表 \ref{tab:materials} 列出随论文提交的支撑材料。全部论文级结果可由一键复现入口
+在干净环境中重算：\texttt{python code/\allowbreak reproduce\_all.py}（数值与登记表核查）
+与 \texttt{python code/\allowbreak make\_figures.py}（重绘正文图）。
+随机种子由命令行传入（不在脚本内写死），同一场景可复算。
+
+\begin{table}[H]
+  \centering
+  \caption{支撑材料清单}
+  \label{tab:materials}
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    类别 & 路径 & 说明 \\
+    \midrule
+    论文源码 & \texttt{paper/main.tex}、\texttt{paper/sections/*.tex} & 主文件与 12 个分章文件 \\
+    表格片段 & \texttt{paper/tables/*.tex} & 8 张三线表（t1--t8） \\
+    参考文献 & \texttt{paper/refs.bib} & Bib\TeX 条目 \\
+    计算代码 & \texttt{code/pipeline.py}、\texttt{code/src/*.py} & 13 个模块与总控流水线 \\
+    复现入口 & \texttt{code/reproduce\_all.py}、\texttt{code/make\_figures.py} & 一键复算与重绘 \\
+    结果登记 & \texttt{artifacts/registries/*.csv} & 冻结值、诊断、声明--证据链 \\
+    原始输出 & \texttt{code/outputs/R01--R04} & 四问的中间产物与日志 \\
+    图表资产 & \texttt{figures/*.pdf}、\texttt{figures/*.png} & 11 张矢量图与位图 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{核心代码}
+
+为便于复核，以下直接引用源文件（与 \texttt{code/src/} 逐字一致），
+分别对应问题一的定位区域与直径内核、问题四的不漏源判据。
+
+\lstinputlisting[language=Python,
+  caption={问题一内核：楔形误差带交集、旋转卡壳求直径与 Welzl 最小覆盖圆（\texttt{code/src/q1\_diameter.py}）},
+  label={lst:q1}]{../code/src/q1_diameter.py}
+
+\lstinputlisting[language=Python,
+  caption={问题四内核：局部环绕判据（LSC）的网格校验与站位方案筛选（\texttt{code/src/lsc.py}）},
+  label={lst:lsc}]{../code/src/lsc.py}
+
+\section{全部冻结结果}
+
+表 \ref{tab:frozen-all} 照抄结果登记表中\textbf{全部}冻结行（\texttt{status=frozen} 且 \texttt{verified=Y}），
+供逐条复核；正文使用规范记法，二者对应关系见第 \ref{sec:notation} 章与
+\texttt{artifacts/reports/notation\_audit.md}。
+
+\input{tables/t8-frozen-appendix}

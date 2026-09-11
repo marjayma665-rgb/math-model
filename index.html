@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数模竞赛全链路作战面板 · My-MathModeling-skills</title>
+<meta name="description" content="基于 My-MathModeling-skills 证据链驱动全链路 skill 的数学建模竞赛作战面板">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">MM</div>
+      <div class="brand-text">
+        <strong>数模作战面板</strong>
+        <span>Evidence-Chain Console</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item" data-view="overview">
+        <span class="nav-ico">◎</span><span class="nav-label">总览 / Hub 锁定</span>
+      </button>
+      <button class="nav-item" data-view="hubdesk">
+        <span class="nav-ico">◈</span><span class="nav-label">Hub 作战台</span>
+        <span class="nav-badge" id="navBadgeHub">0</span>
+      </button>
+      <button class="nav-item" data-view="skills">
+        <span class="nav-ico">⬡</span><span class="nav-label">技能矩阵</span>
+        <span class="nav-badge" id="navBadgeSkills">14</span>
+      </button>
+      <button class="nav-item" data-view="pipeline">
+        <span class="nav-ico">⇢</span><span class="nav-label">全链路阶段</span>
+      </button>
+      <button class="nav-item" data-view="registries">
+        <span class="nav-ico">▤</span><span class="nav-label">证据登记表</span>
+        <span class="nav-badge" id="navBadgeReg">8</span>
+      </button>
+      <button class="nav-item" data-view="gates">
+        <span class="nav-ico">⛒</span><span class="nav-label">门禁 / 红线</span>
+      </button>
+      <button class="nav-item" data-view="routing">
+        <span class="nav-ico">⑃</span><span class="nav-label">任务路由</span>
+      </button>
+      <button class="nav-item" data-view="review">
+        <span class="nav-ico">⚖</span><span class="nav-label">评委视角审查</span>
+      </button>
+      <button class="nav-item" data-view="finalgate">
+        <span class="nav-ico">⛨</span><span class="nav-label">最终提交门禁</span>
+      </button>
+      <button class="nav-item" data-view="export">
+        <span class="nav-ico">↧</span><span class="nav-label">导出 / 交付</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="gauge-mini">
+        <div class="gauge-mini-top">
+          <span>论文级就绪度</span>
+          <strong id="miniScore">0%</strong>
+        </div>
+        <div class="bar"><i id="miniBar" style="width:0%"></i></div>
+      </div>
+      <p class="foot-note">来源：<br>github.com/capwitf/MY-MathModeling-skills</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1 id="pageTitle">总览 / Hub 锁定</h1>
+        <p id="pageDesc">竞赛级质量控制中枢：锁定范围、交付物与允许的下一步模块</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="status-pill" id="globalStatus">未初始化</span>
+        <button class="btn ghost" id="btnImport">导入</button>
+        <button class="btn ghost" id="btnExportJson">导出 JSON</button>
+        <button class="btn danger-text" id="btnReset">重置</button>
+        <input type="file" id="fileInput" accept=".json" hidden>
+      </div>
+    </header>
+
+    <div class="view" id="view"></div>
+  </main>
+</div>
+
+<div class="modal-root" id="modalRoot" hidden></div>
+<div class="toast-root" id="toastRoot"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

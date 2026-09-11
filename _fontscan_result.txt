@@ -1,0 +1,62 @@
+missing_count | fixed | name | file | missing_chars
+1 | False | Segoe UI Symbol | seguisym.ttf | ᵢ
+2 | False | Lucida Sans Unicode | l_10646.ttf | ᵢ⟺
+3 | False | Inter Medium | Inter-Medium.ttf | ∩∀∈
+3 | False | Inter | Inter-Regular.ttf | ∩∀∈
+3 | False | Inter SemiBold | Inter-SemiBold.ttf | ∩∀∈
+3 | False | Malgun Gothic | malgun.ttf | ᵢ⟺⁶
+3 | False | Malgun Gothic | malgunbd.ttf | ᵢ⟺⁶
+3 | False | Malgun Gothic Semilight | malgunsl.ttf | ᵢ⟺⁶
+3 | False | Noto Sans SC | Noto Sans SC.ttf | ᵢ⟺⁶
+3 | False | Noto Sans SC | NotoSansSC-VF.ttf | ᵢ⟺⁶
+3 | False | Noto Serif SC | NotoSerifSC-VF.ttf | ᵢ⟺⁶
+3 | False | Noto Sans SC Medium | NotoSansSC-Medium.otf | ᵢ⟺⁶
+4 | True | Consolas | consola.ttf | ⟺∀∈⇒
+4 | True | Consolas | consolab.ttf | ⟺∀∈⇒
+4 | True | Consolas | consolai.ttf | ⟺∀∈⇒
+4 | True | Consolas | consolaz.ttf | ⟺∀∈⇒
+4 | False | Arial | arial.ttf | ⟺∀∈⇒
+4 | False | Arial | arialbd.ttf | ⟺∀∈⇒
+4 | False | Arial | arialbi.ttf | ⟺∀∈⇒
+4 | False | Arial | ariali.ttf | ⟺∀∈⇒
+4 | False | Calibri | calibri.ttf | ⟺∀∈⇒
+4 | False | Calibri | calibrib.ttf | ⟺∀∈⇒
+4 | False | Calibri | calibrii.ttf | ⟺∀∈⇒
+4 | False | Calibri Light | calibril.ttf | ⟺∀∈⇒
+4 | False | Calibri Light | calibrili.ttf | ⟺∀∈⇒
+4 | False | Calibri | calibriz.ttf | ⟺∀∈⇒
+4 | False | Cambria | cambriab.ttf | ⟺∀∈⇒
+4 | False | Cambria | cambriai.ttf | ⟺∀∈⇒
+4 | False | Cambria | cambriaz.ttf | ⟺∀∈⇒
+4 | False | Lato | Lato-Regular.ttf | ⟺∀∈⇒
+4 | False | Microsoft Sans Serif | micross.ttf | ⟺∀∈⇒
+4 | False | Segoe UI | segoeui.ttf | ⟺∀∈⇒
+4 | False | Segoe UI | segoeuib.ttf | ⟺∀∈⇒
+4 | False | Segoe UI | segoeuii.ttf | ⟺∀∈⇒
+4 | False | Segoe UI Light | segoeuil.ttf | ⟺∀∈⇒
+4 | False | Segoe UI Semilight | segoeuisl.ttf | ⟺∀∈⇒
+4 | False | Segoe UI | segoeuiz.ttf | ⟺∀∈⇒
+4 | False | Segoe UI Black | seguibl.ttf | ⟺∀∈⇒
+4 | False | Segoe UI Black | seguibli.ttf | ⟺∀∈⇒
+4 | False | Segoe UI Light | seguili.ttf | ⟺∀∈⇒
+4 | False | Segoe UI Semibold | seguisb.ttf | ⟺∀∈⇒
+4 | False | Segoe UI Semibold | seguisbi.ttf | ⟺∀∈⇒
+4 | False | Segoe UI Semilight | seguisli.ttf | ⟺∀∈⇒
+4 | False | Segoe UI Variable | SegUIVar.ttf | ⟺∀∈⇒
+4 | False | Tahoma | tahoma.ttf | ⟺∀∈⇒
+4 | False | Tahoma | tahomabd.ttf | ⟺∀∈⇒
+4 | False | Times New Roman | times.ttf | ⟺∀∈⇒
+4 | False | Times New Roman | timesbd.ttf | ⟺∀∈⇒
+4 | False | Times New Roman | timesbi.ttf | ⟺∀∈⇒
+4 | False | Times New Roman | timesi.ttf | ⟺∀∈⇒
+5 | False | Impact | impact.ttf | ᵢ⟺∀∈⇒
+6 | True | Courier New | cour.ttf | ⟺⁶∀∈⇒⁴
+6 | True | Courier New | courbd.ttf | ⟺⁶∀∈⇒⁴
+6 | True | Courier New | courbi.ttf | ⟺⁶∀∈⇒⁴
+6 | True | Courier New | couri.ttf | ⟺⁶∀∈⇒⁴
+6 | False | Arial Black | ariblk.ttf | ᵢ⟺⁶∀∈⇒
+6 | False | Franklin Gothic Medium | framd.ttf | ᵢ⟺⁶∀∈⇒
+6 | False | Franklin Gothic Medium | framdit.ttf | ᵢ⟺⁶∀∈⇒
+6 | False | Palatino Linotype | pala.ttf | ᵢ⟺↔∀∈⇒
+6 | False | Palatino Linotype | palab.ttf | ᵢ⟺↔∀∈⇒
+---- FONTS COVERING ALL (mono first) ----

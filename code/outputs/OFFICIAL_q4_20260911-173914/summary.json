@@ -1,0 +1,170 @@
+{
+  "problem": "q4",
+  "entered": true,
+  "n_cleared": 16,
+  "clear_ratio_of_detected": 1.0,
+  "t_v_total": 12661.586,
+  "t_v_avg": 791.349,
+  "t_real_program_s": 9.783,
+  "n_requests": 938,
+  "n_stations": 46,
+  "n_detected_channels": 16,
+  "cleared_channels": [
+    19,
+    12,
+    4,
+    1,
+    8,
+    3,
+    7,
+    20,
+    18,
+    13,
+    6,
+    11,
+    16,
+    10,
+    2,
+    15
+  ],
+  "fail_channels": [],
+  "degraded": false,
+  "budget_s": 1200,
+  "guard": {
+    "budget_s": 1200.0,
+    "elapsed_s": 9.744245500001853,
+    "remaining_s": 1190.2557530999984,
+    "safety": 1.5,
+    "degraded": false,
+    "n_events": 0
+  },
+  "locate_info": {
+    "1": {
+      "d": 15.75575585603949,
+      "n_obs": 4,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 7.907489090501831
+    },
+    "2": {
+      "d": 13.109071369249174,
+      "n_obs": 11,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 6.702372574789835
+    },
+    "3": {
+      "d": 20.374494964144883,
+      "n_obs": 5,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 10.187247482072442
+    },
+    "4": {
+      "d": 14.266084098648184,
+      "n_obs": 12,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 7.1742938566795775
+    },
+    "6": {
+      "d": 18.43536365241517,
+      "n_obs": 3,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 9.217681826207585
+    },
+    "7": {
+      "d": 15.329068894101667,
+      "n_obs": 14,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 7.677517873289609
+    },
+    "8": {
+      "d": 14.67072977928192,
+      "n_obs": 7,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 7.358351526316035
+    },
+    "10": {
+      "d": 19.14077692111691,
+      "n_obs": 5,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 9.623819549243933
+    },
+    "11": {
+      "d": 19.052305818663474,
+      "n_obs": 10,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 9.526298600817862
+    },
+    "12": {
+      "d": 13.017253189249056,
+      "n_obs": 14,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 6.508626594624528
+    },
+    "13": {
+      "d": 20.041737610608713,
+      "n_obs": 7,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 10.020868805304357
+    },
+    "15": {
+      "d": 22.37406447143557,
+      "n_obs": 6,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 11.187032235717785
+    },
+    "16": {
+      "d": 10.100775888481307,
+      "n_obs": 11,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 5.099379362638435
+    },
+    "18": {
+      "d": 24.14157848907027,
+      "n_obs": 10,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 12.070789244535135
+    },
+    "19": {
+      "d": 20.43971394984275,
+      "n_obs": 7,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 10.219856974921376
+    },
+    "20": {
+      "d": 16.051170568691397,
+      "n_obs": 12,
+      "n_extra": 0,
+      "source": "intersection",
+      "r_star": 8.025585284345699
+    }
+  },
+  "exit": {
+    "accepted": true,
+    "http_status": 200,
+    "exit_reason": "user_exit",
+    "virtual_time_s": 12661.585542
+  },
+  "run_tag": "OFFICIAL_q4_20260911-173914",
+  "problem_name": "问题4 LSC 三环 46 站位（800×8 + 1300×14 + 1850×24）",
+  "base_url": "http://127.0.0.1:2026",
+  "robot_id": "<参赛队号>",
+  "rehearsal": false,
+  "d_gate": 40.0,
+  "d_gate_design": 34.64101615137754,
+  "max_extra": 2,
+  "tour": false
+}

@@ -1,0 +1,5 @@
+case,truth,decided,correct,psi_deg,detail
+no_source,no_source_tentative,no_source_tentative,True,,"{'channel': 5, 'probe_results': ['no_signal', 'no_signal', 'no_signal']}"
+distance_beyond_R,distance_beyond_R,distance_beyond_R,True,0.0,"{'far': 'no_signal', 'near': 'direction'}"
+coverage_psi180,coverage_blind_spot,coverage_blind_spot,True,180.0,"{'behind': 'no_signal', 'front': 'direction'}"
+coverage_psi60_counterexample,coverage_blind_spot,no_source_tentative,False,60.0,"{'p20': 'no_signal', 'p80': 'no_signal'}"

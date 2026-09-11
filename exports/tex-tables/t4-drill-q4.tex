@@ -1,0 +1,54 @@
+% ============================================================
+%  问题 4 演练结果（LSC 三环 46 站位）+ 漏检率方案对照
+%  证据：code/outputs/R04_q4_search/summary.json
+%        result_registry.csv RES030 / RES031 / RES033 / RES034 / RES035 / RES036
+% ============================================================
+
+\begin{table}[H]
+  \centering
+  \caption{问题 4 演练测试结果（LSC 三环 46 站位，含 5 个定向源的 16 源混合场景）}
+  \label{tab:q4-drill}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lrrl}
+    \toprule
+    指标 & 数值 & 单位 & 证据 \\
+    \midrule
+    LSC 站位方案（环半径 / 站数 / 起始角） & $800/8/0^\circ$，$1300/14/12^\circ$，$1850/24/0^\circ$ & -- & R04/summary \\
+    探测站位总数 $m$                      & 46       & 个   & R04/summary \\
+    LSC 局部环绕通过率（21601 点采样）    & 1.000000 & --   & RES031 \\
+    被清除源个数 $n_{\mathrm{clr}}$       & 16       & 个   & R04/summary \\
+    清除比例                              & 1.0000   & --   & R04/summary \\
+    定位清除总时间 $t_v^{\mathrm{tot}}$   & 12853.0  & s    & RES035 \\
+    平均定位清除时间 $\bar t_v$           & 803.313  & s    & 由 $t_v^{\mathrm{tot}}/n_{\mathrm{clr}}$ 计算 \\
+    请求次数                              & 937      & 次   & R04/summary \\
+    复访已清除源次数                      & 0        & 次   & RES036 \\
+    漏检源个数（定向源，200 次蒙卡）      & 0        & 个   & R04/summary \\
+    巡游总长度 $L$                        & 27312.934 & m   & R04/summary \\
+    程序运行时间 $t_{\mathrm{real}}$      & $5.055\times10^{-3}$ & s & R04/summary \\
+    \bottomrule
+  \end{tabular}}
+  \par\smallskip
+  {\footnotesize 注：定向源占比 $5/16=0.3125$。复访次数为 0 说明守护集合 $\mathcal{U}$ 的
+  记录机制生效，未浪费虚拟时间。\emph{本表为演练值（E1），不是表 2 的正式测试值。}}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{定向源漏检率：站点数相同（$m$ 相近）但几何排布不同时的对照}
+  \label{tab:q4-fn}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lrrrl}
+    \toprule
+    站位方案 & 站位数 & 漏检率 & 覆盖角内核验 & 证据 \\
+    \midrule
+    问题 3 设计的正七边形（7 站，$r=1122.9558$ m） & 7 & 0.1950 & 未核验 & RES033 \\
+    基线两环方案（12 站位，局部环绕未通过）        & 12 & 0.0400 & $\mathrm{LSC}$ 通过率 0.461830 & R04/summary / RES030 \\
+    本文 LSC 三环方案                              & 46 & 0.0000 & $\mathrm{LSC}$ 通过率 1.000000 & RES034 / RES031 \\
+    \bottomrule
+  \end{tabular}}
+  \par\smallskip
+  {\footnotesize 注：漏检率的定义域为\textbf{定向源}（全向源不受朝向影响）。三种方案的比较说明：
+  漏检率由覆盖角的几何排布决定，而非站点数量；$\mathrm{LSC}$ 通过率与实测漏检率同向
+  （$0.4618\!\to\!0.0400$，$1.0000\!\to\!0.0000$），可作为方案筛选的\textbf{先验代理指标}。
+  定向源朝向未知，故上游接口无法预筛，漏检率只能在勘测后由覆盖角内核验。}
+\end{table}

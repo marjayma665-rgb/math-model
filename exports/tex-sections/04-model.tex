@@ -1,0 +1,387 @@
+% ============================================================
+%  四、模型的建立
+%  素材来源：artifacts/handoff/model_handoff.md（§1–§4）+ assumptions.md（A1–A22）
+%            figures/figure_evidence.csv（FIG-01–FIG-11 与 claim 绑定）
+%  纪律：公式可逐行复核（量纲/边界/符号）；引用假设写编号；
+%        不使用 candidate/待定 措辞；数值一律出自冻结登记表
+% ============================================================
+
+\section{模型的建立}
+\label{sec:model}
+
+\subsection{问题分析与建模思路}
+
+四问共享同一内核：\textbf{交会定位几何}——由若干条带误差的示向度确定一个凸定位区域
+$\mathcal{D}$ 并计算其度量。在此内核上分别叠加不同的层：
+问题一解决「定位区域的构造与直径计算、以及覆盖性判定」；
+问题二在其上叠加「定位效果度量与第二检测点选址」；
+问题三叠加「保证式覆盖探测与序贯清除决策」；
+问题四再叠加「角度覆盖判别与不漏源的完备性论证」。
+整体技术路线见图 \ref{fig:flow}。
+
+一个贯穿全文的结构性事实是：\textbf{移动没有独立指令}（假设 A4），
+任何位移都必须挂载在一次检测或清除请求上。由此得到本文最基本的代价换算率——
+一次 $20$ 频道顺序扫描耗时 $5+19\times6=119$ s，等效移动 $119\times5=595$ m，
+即「多听一次」与「多走 $595$ m」在同一标尺下可比。全部策略比较均以此为基础。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\textwidth]{fig_flow_overview.pdf}
+  \caption{整体技术路线与四问依赖关系。内核为交会定位几何（定位区域
+  $\mathcal{D}$、直径 $d$ 与最小覆盖圆半径 $R^{*}$），问题二至问题四在其上依次叠加
+  度量与选址、覆盖与序贯决策、角度覆盖与完备性判据。}
+  \label{fig:flow}
+\end{figure}
+
+\subsection{搜索过程的数学描述}
+
+按假设 A3，以\textbf{虚拟时间} $t_v$ 为唯一效能口径，状态取为
+\begin{equation}
+x_k=\big(\mathbf q_k,\ c_m,\ \mathcal{U}_k,\ \mathcal{O}_k,\ t_v,\ t_{\mathrm{real}}\big),
+\label{eq:state}
+\end{equation}
+其中 $\mathbf q_k$ 为机器狗位置，$c_m$ 为测向机当前频道，$\mathcal{U}_k\subseteq\{1,\dots,20\}$
+为未清除频道集合，$\mathcal{O}_k$ 为各频道的历史观测序列，$t_{\mathrm{real}}$ 为现实程序运行时间。
+动作 $a_k\in\{\texttt{/measure},\ \texttt{/clear}\}$ 并\textbf{隐含一次位移}。
+按题面动作表（假设 A4、A17），单次动作的虚拟耗时为
+\begin{equation}
+\tau_{\mathrm{move}}=\frac{\lvert\Delta \mathbf q\rvert}{v},\quad
+\tau_{\mathrm{switch}}=1\cdot\mathbf 1[c\ne c_m],\quad
+\tau_{\mathrm{meas}}=5,\quad
+\tau_{\mathrm{locate}}=3,\quad
+\tau_{\mathrm{clr}}=2\cdot\mathbf 1[\text{清除成功}],
+\label{eq:tau}
+\end{equation}
+累计虚拟时间为各项之和
+\begin{equation}
+t_v=\sum \tau_{\mathrm{move}}+\sum \tau_{\mathrm{switch}}+\sum \tau_{\mathrm{meas}}
+    +\sum \tau_{\mathrm{locate}}+\sum \tau_{\mathrm{clr}}\qquad[\mathrm{s}],
+\label{eq:cost}
+\end{equation}
+其中 $v=5$ m/s。式 \eqref{eq:cost} 的量纲为
+$\mathrm{m/(m\,s^{-1})+s+s+s+s}=\mathrm{s}$。由「移动无独立指令」得结构性约束
+\begin{equation}
+\text{任意位移必须挂载于一次 } \texttt{/measure} \text{ 或 } \texttt{/clear}
+\ \Longrightarrow\ \text{不存在「纯赶路」} .
+\label{eq:nodetour}
+\end{equation}
+式 \eqref{eq:nodetour} 使每次重定位至少附带 $5$ s（检测）或 $3$ s（清除落空）的额外成本，
+是后续策略设计必须显式计入的约束。
+
+\subsection{目标函数与约束条件}
+
+问题三、四的目标是「在确保全部清除的前提下使时间尽量短」（假设 A3、A20）：
+\begin{equation}
+\begin{aligned}
+&\min_{\pi}\ \Phi(\pi)=\mathbb{E}\big[t_v(\pi)\big]\\
+&\text{s.t.}\quad \forall\,\text{源}\ \exists k:\ \text{清除成功},\quad
+t_{\mathrm{real}}\le\min\big(1200,\ \texttt{remaining\_real\_duration\_s}\big),
+\end{aligned}
+\label{eq:obj}
+\end{equation}
+其中「全部清除」为\textbf{硬约束}（不得以放弃部分源换取平均时间更优），
+现实时间上限取 $1200$ s 与任务剩余时间之较早者且不得固定为 $1200$（假设 A20）。
+探测阶段的可行约束为
+\begin{equation}
+\lvert\mathbf q-\mathbf p\rvert\le R,\qquad
+\angle(\mathbf p\to\mathbf q)-D_s \bmod 360^\circ\in\Omega(D_s),
+\qquad R\in[1000,1500],
+\label{eq:probe}
+\end{equation}
+即「在有效接收半径内且位于覆盖角内」才可能收到信号；保证性论证一律取最坏值
+$R_{\min}=1000$ m（假设 A13）。此外虚拟时间须满足 $t_v\le T_v^{\max}=3.6\times10^{5}$ s。
+问题二的度量按最坏情形聚合（假设 A5、A12）：
+\begin{equation}
+\begin{aligned}
+J_{\mathrm{diam}}(B)&=\max_{\rho\in[5,1500]}\operatorname{diam}\mathcal{D}(B,\rho)\quad(\text{主度量}),\\
+J_{\mathrm{area}}(B)&=\max_{\rho\in[5,1500]}\operatorname{area}\mathcal{D}(B,\rho)\quad(\text{辅度量}).
+\end{aligned}
+\label{eq:worst}
+\end{equation}
+
+\subsection{关键子问题的解}
+
+\subsubsection{问题一：定位区域、直径算法与覆盖性判定}
+
+设第 $i$ 个检测点位置为 $\mathbf s_i$、测得示向度为 $\varphi_i$、误差界为 $\delta=1^\circ$。
+按假设 A8、A10，第 $i$ 条示向度的误差带给出一个楔形
+\begin{equation}
+W_i=\big\{X:\ \angle(\mathbf s_i\to X)\in[\varphi_i-\delta,\ \varphi_i+\delta]\big\},
+\qquad
+\mathcal{D}=\bigcap_{i=1}^{n}W_i .
+\label{eq:wedge}
+\end{equation}
+记 $\mathbf n_i^{L}=(\cos(\varphi_i-\delta),\sin(\varphi_i-\delta))$、
+$\mathbf n_i^{R}=(\cos(\varphi_i+\delta),\sin(\varphi_i+\delta))$，
+则 $W_i$ 可精确写成\textbf{两个以 $\mathbf s_i$ 为公共边界点的半平面之交}：
+\begin{equation}
+W_i=\big\{X:\ \mathbf e_z\!\cdot\!\big((X-\mathbf s_i)\times\mathbf n_i^{L}\big)\le 0\big\}
+\cap
+\big\{X:\ \mathbf e_z\!\cdot\!\big((X-\mathbf s_i)\times\mathbf n_i^{R}\big)\ge 0\big\}.
+\label{eq:halfplane}
+\end{equation}
+因此 $\mathcal{D}$ 是 $2n$ 个半平面之交，是\textbf{凸集}。
+\textbf{不采用「交点凸包」的理由}：两条纯方位射线的交点只是 $\mathcal{D}$ 的一个角点候选，
+其凸包是 $\mathcal{D}$ 的\textbf{超集}，会把受角约束排除的物理不可能位置计入，
+系统性高估定位不确定度。退化情形（空交、无界、近平行）须显式判定并触发补测（假设 A21）。
+
+\textbf{算法}：按极角排序后以双端队列增量求半平面交得 $\mathcal{D}$ 的顶点序列，
+用旋转卡壳求最远点对得直径 $d$，用 Welzl 算法求最小覆盖圆半径 $R^{*}$。
+排序主导，其余为线性或期望线性，故总复杂度为 $O(n\log n)$ 时间、$O(n)$ 空间；
+本题 $n\le10$，规模可忽略。定位区域几何与直径示意见图 \ref{fig:q1-region}。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\textwidth]{fig_q1_region_geometry.pdf}
+  \caption{两条示向度的 $\pm\delta$ 楔形误差带及其交集。$\mathcal{D}=\bigcap_i W_i$
+  为凸多边形，其直径 $d$ 由旋转卡壳在顶点序列上求得。}
+  \label{fig:q1-region}
+\end{figure}
+
+\begin{theorem}[覆盖性充要条件]
+设 $d=\operatorname{diam}\mathcal{D}$，$R^{*}$ 为 $\mathcal{D}$ 的最小覆盖圆半径，则
+\begin{equation}
+\text{以 }d\text{ 为直径的圆能覆盖 }\mathcal{D}\iff R^{*}=\tfrac{d}{2}
+\iff \operatorname{diam}(\text{最小覆盖圆})=\operatorname{diam}(\mathcal{D}).
+\label{eq:cover}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+（$\Rightarrow$）设圆 $C$ 的直径为 $d$ 且 $\mathcal{D}\subseteq C$。取实现直径的点对
+$P,Q\in\mathcal{D}$（$\lvert PQ\rvert=d$）。任何覆盖 $P,Q$ 的圆半径不小于 $d/2$，
+而 $C$ 的半径恰为 $d/2$，故 $C$ 是覆盖 $\mathcal{D}$ 的最小覆盖圆之一，$R^{*}=d/2$。
+（$\Leftarrow$）设 $R^{*}=d/2$，取最小覆盖圆 $C^{*}$，其直径为 $d$ 且
+$\mathcal{D}\subseteq C^{*}$，即存在一个以 $d$ 为直径的圆覆盖 $\mathcal{D}$。
+\end{proof}
+
+\begin{corollary}[Jung 界]
+平面上几何跨度为 $d$ 的集合必含于半径不超过 $d/\sqrt3$ 的圆内，故
+\begin{equation}
+\frac{1}{2}\ \le\ \frac{R^{*}}{d}\ \le\ \frac{1}{\sqrt3}\approx0.5774 .
+\label{eq:jung}
+\end{equation}
+\end{corollary}
+
+\textbf{覆盖一般不成立}——只要 $R^{*}>d/2$ 即被否证。
+\textbf{最小反例}取边长 $d$ 的等边三角形：其直径仍为 $d$，最小覆盖圆为外接圆，
+$R^{*}=d/\sqrt3\approx0.577d>d/2$，故以 $d$ 为直径的圆\textbf{不能}覆盖；
+等宽曲线（Reuleaux 三角形）同样取到该紧界。判据的随机核验见图 \ref{fig:q1-cover}。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\textwidth]{fig_q1_cover_criterion.pdf}
+  \caption{覆盖判据 $2R^{*}/d$ 的取值区间与反例。左端 $1$ 对应退化线段（覆盖成立），
+  右端 $2/\sqrt3\approx1.1547$ 由等边三角形取到（覆盖不成立）；判据量
+  $2R^{*}/d=1$ 是覆盖成立的充要标志。}
+  \label{fig:q1-cover}
+\end{figure}
+
+\subsubsection{问题二：最坏情形度量、第二检测点与候选区域}
+
+第一检测点固定为起点 $A=\mathbf s_1=(0,0)$，源位于第一条示向度方向上未知距离 $\rho$ 处，
+即 $\mathbf p=\rho(\cos\varphi_1,\sin\varphi_1)$（$\rho$ 未知，假设 A5）。
+第二检测点 $B=\mathbf s_2$ 为决策变量（假设 A6）。记 $\alpha=\varphi_1$、
+$\eta=\angle(B\to\mathbf p)$、$\alpha^{\pm}=\alpha\pm\delta$、$\eta^{\pm}=\eta\pm\delta$，
+则 $\mathcal{D}(B,\rho)=W_1\cap W_2(B)$ 为四边形，其四个顶点由同侧边界射线相交给出：
+\begin{equation}
+V_{++}=\mathrm{ray}(A,\alpha^{+})\cap\mathrm{ray}(B,\eta^{+}),\quad
+V_{+-}=\mathrm{ray}(A,\alpha^{+})\cap\mathrm{ray}(B,\eta^{-}),
+\quad
+V_{-+},\ V_{--}\ \text{同理},
+\label{eq:quad}
+\end{equation}
+取靠近源的一支（满足两楔形约束的有界四边形）。度量按式 \eqref{eq:worst} 的最坏情形聚合。
+
+第二检测点须由机器狗实际移动到达（假设 A4），故代价必含移动与一次检测。本文评估三种策略：
+\begin{equation}
+\begin{aligned}
+\text{P2-a（纯精度下界）}:\quad & \min_{B}\ J_{\mathrm{diam}}(B);\\
+\text{P2-b（精度--成本权衡，推荐）}:\quad & \min_{B}\ \big[\,J_{\mathrm{diam}}(B)+\lambda\,\tau_{\mathrm{move}}(B)\,\big],
+\quad \lambda=v=5\ \mathrm{m\cdot s^{-1}};\\
+\text{P2-c（约束式）}:\quad & \min_{B}\ \tau_{\mathrm{move}}(B)\quad \text{s.t.}\ J_{\mathrm{diam}}(B)\le\varepsilon .
+\end{aligned}
+\label{eq:strategies}
+\end{equation}
+式 \eqref{eq:strategies} 中 $\lambda\tau_{\mathrm{move}}$ 的量纲为
+$\mathrm{m\cdot s^{-1}\cdot s}=\mathrm{m}$，故 P2-b 的目标可解释为「含移动代价的等效距离」。
+需要注意，高斯误差下「交会角趋近 $90^\circ$ 最优」的经典结论在\textbf{有界误差}下不成立：
+数值反例显示交会角越小 $d$ 越大，故本文不采用该结论，
+而以二维扫描求 $J_{\mathrm{diam}}$ 等值线（图 \ref{fig:q2-bscan}）。
+同时\textbf{面积最优与直径最优的第二点未必相同}，两度量不一致时须同时报告（假设 A12）。
+
+候选区域按效果度量的水平集给出：
+\begin{equation}
+\mathcal{C}_{\varepsilon}=\big\{B:\ J_{\mathrm{diam}}(B)\le\varepsilon\big\}
+\ \cap\ \big\{B:\ \lvert B\rvert\le\rho_{\max}+R_{\max}\big\},
+\label{eq:cand}
+\end{equation}
+第二项是最坏情形可探测的\textbf{必要条件}（外逼近），由
+$\lvert B\rvert\le\lvert B-\mathbf p\rvert+\lvert\mathbf p\rvert\le R_{\max}+\rho_{\max}$ 得到，
+\textbf{域内点不保证可测}，不得当作充要条件。$\varepsilon$ 的基准值 $\varepsilon_0$
+由「域内存在可行解、域外平均 $J$ 至少劣化 $20\%$」标定，并做 $\pm40\%$ 扰动。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.56\textwidth]{fig_q2_bscan_map.pdf}
+  \caption{第二检测点 $B$ 的二维扫描热图：横、纵轴为极角 $\theta_B$ 与半径 $\lvert B\rvert$，
+  色标为最坏情形主度量 $J_{\mathrm{diam}}(B)$。三种策略的最优点（P2-a/P2-b/P2-c）位置互不相同。}
+  \label{fig:q2-bscan}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.56\textwidth]{fig_q2_candidate_region.pdf}
+  \caption{候选区域 $\mathcal{C}_{\varepsilon_0}$：以 $A$ 为心的水平集水平截线。
+  阈值 $\varepsilon_0$ 决定候选区域的形状与面积。}
+  \label{fig:q2-cand}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.56\textwidth]{fig_q2_rho_scan.pdf}
+  \caption{源距离 $\rho$ 扫描下的最坏情形度量曲线。曲线在 $\rho$ 小端出现无界区间，
+  整体\textbf{非单峰}，故最坏情形不能只取端点，必须做全区间扫描。}
+  \label{fig:q2-rho}
+\end{figure}
+
+\subsubsection{问题三：两阶段解耦、探测环半径与清除门限}
+
+问题三采用「\textbf{保证式扫描探测} $\to$ \textbf{交会定位与确认} $\to$ \textbf{清除巡游}」
+三段式结构（假设 A18）。
+
+\textbf{阶段 I（保证式扫描探测）}：取探测半径最坏值 $R_{\min}=1000$ m。
+要使区域外无死角，须让所有检测点的 $R_{\min}$ 邻域之并覆盖全盘 $\mathcal{T}$。
+采用 $7$ 站位方案：$1$ 个站位在原点，另 $6$ 个站位在半径 $r_{\mathrm{ring}}$ 处 $60^\circ$ 均布，
+其中 $r_{\mathrm{ring}}$ 由「环上相邻站位之间、位于 $r=1800$ m 处的最坏点恰被覆盖」解出：
+\begin{equation}
+1800^{2}+r_{\mathrm{ring}}^{2}-2\cdot1800\cdot r_{\mathrm{ring}}\cos30^\circ=1000^{2}
+\ \Longrightarrow\ r_{\mathrm{ring}}^{*}=1122.9558\ \text{m}.
+\label{eq:ring}
+\end{equation}
+
+\begin{theorem}[阶段 I 的覆盖性]
+若 $\bigcup_{\mathbf q\in\mathcal{S}}\mathrm{B}(\mathbf q,R_{\min})\supseteq\mathcal{T}$，
+则区域内任一全向源至少在某个检测点被检出。
+\end{theorem}
+\begin{proof}
+设源位于 $\mathbf p\in\mathcal{T}$。由覆盖条件存在 $\mathbf q\in\mathcal{S}$ 使
+$\lvert\mathbf p-\mathbf q\rvert\le R_{\min}\le R$。全向源的探测与方位无关，
+故在 $\mathbf q$ 处的检测必返回示向度或近距标志，即被检出。
+\end{proof}
+把区域按角向分为 $6$ 个 $60^\circ$ 扇区，扇区内最坏点为 $r=1800$ m 处的环间角平分线方向，
+其到最近环站位距离恰为 $1000$ m（由式 \eqref{eq:ring} 定义），其余点距离更小；
+圆心区由原点站位的 $R_{\min}$ 邻域覆盖，故式 \eqref{eq:ring} 的 $7$ 站位满足定理条件
+（图 \ref{fig:q3-ring}）。
+
+\textbf{阶段 II（交会定位与确认）}：对每个有信号的频道收集多条示向度，
+调用问题一的 $\mathcal{D}$、$d$ 与 $R^{*}$，清除判据为
+\begin{equation}
+\begin{aligned}
+R^{*}\le r_{\mathrm{clr}}&\ \Longrightarrow\ \text{到最小覆盖圆圆心执行 }\texttt{/clear};\\
+R^{*}>r_{\mathrm{clr}}&\ \Longrightarrow\ \text{追加检测点或继续逼近}.
+\end{aligned}
+\label{eq:gate}
+\end{equation}
+式 \eqref{eq:gate} 的\textbf{精确判据}是 $R^{*}\le r_{\mathrm{clr}}=20$ m：
+因源含于 $\mathcal{D}$ 而 $\mathcal{D}\subseteq\mathrm{B}(\text{圆心},R^{*})$，
+故到圆心直清必成。由 Jung 界 $R^{*}\le d/\sqrt3$ 得\textbf{保守充分}条件
+\begin{equation}
+d\le d_{\mathrm{gate}}=\sqrt3\,r_{\mathrm{clr}}=34.6410\ \text{m}.
+\label{eq:gate-d}
+\end{equation}
+需要强调，旧的 $d\le2r_{\mathrm{clr}}=40$ m 隐含了 $R^{*}=d/2$（仅当 $\mathcal{D}$
+退化为线段时成立），本文\textbf{不采用}。数值上，两站交会即使在最优交会角下也给出
+$R^{*}=37.039$ m $>20$ m（$\rho=1500$ m），故\textbf{两站不足以直清}；
+须先逼近至源附近（环绕 $4$ 站于 $r=600$ m 得 $R^{*}=14.557$ m）再交会，
+或继续逼近至近距后直清（图 \ref{fig:q3-gate}）。
+
+\textbf{阶段 III（清除巡游）}：已定位的源构成巡游点集，按最近邻加 $2$-opt 求近似最短巡游序，
+每到一个源执行一次清除。已判「无信号」的频道永久降权、已清除频道移出 $\mathcal{U}$，
+使后续检测次数单调下降。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.60\textwidth]{fig_q3_ring_coverage.pdf}
+  \caption{阶段 I 的 $7$ 站位探测方案与覆盖。原点站位加半径 $r_{\mathrm{ring}}^{*}=1122.9558$ m
+  处 $60^\circ$ 均布的 $6$ 个站位，其 $R_{\min}=1000$ m 邻域之并覆盖半径 $1800$ m 的全盘。}
+  \label{fig:q3-ring}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.60\textwidth]{fig_q3_gate_criterion.pdf}
+  \caption{清除门限对照。精确判据为 $R^{*}\le r_{\mathrm{clr}}=20$ m，保守充分判据为
+  $d\le\sqrt3 r_{\mathrm{clr}}=34.6410$ m；两站交会与环绕多站方案的 $R^{*}$ 对比显示
+  「逼近 $+$ 环绕」是达标的关键。}
+  \label{fig:q3-gate}
+\end{figure}
+
+\subsubsection{问题四：角度覆盖判别、可辨识性与不漏源判据}
+
+问题四复用问题三的三段式框架，唯一的结构性增量是\textbf{覆盖角判别}
+与\textbf{定向源不漏源的完备性论证}（假设 A14、A16）。
+定向源的探测函数为
+\begin{equation}
+b(\mathbf q;\mathbf p,D_s)=\mathbf 1\big[\lvert\mathbf q-\mathbf p\rvert\le R\big]\cdot
+\mathbf 1\big[\angle(\mathbf p\to\mathbf q)-D_s \bmod 360^\circ\in[-90^\circ,90^\circ]\big].
+\label{eq:dirsrc}
+\end{equation}
+「无信号」有且仅有三种成因，对应的判别实验见表 \ref{tab:q4-fn} 的说明：
+同方位缩短距离后复测出现信号 $\Rightarrow$ 超距（并给出 $R$ 的下界估计）；
+换方位（保持相近距离）后出现信号 $\Rightarrow$ 覆盖角；多方位多距离恒无信号 $\Rightarrow$ 暂定无源，
+须主动复访后方可升级为结论。
+
+\textbf{可辨识性条件}：记两次观测点由源看去的方向差为 $\psi$。
+若 $\psi<180^\circ$，则存在一个覆盖角半平面可同时排除两点，
+故两次观测不足以判定「覆盖角」成因；可辨识的必要条件是
+$\psi$\textbf{严格等于 $180^\circ$}（两点与源共线、源居其间），
+实践上取尽可能接近 $180^\circ$ 者（建议 $\psi\ge170^\circ$），并把 $\psi$ 作为判别置信度的自变量。
+
+定向源朝向任意未知时，单一站位集合无法先验保证探测，故给出\textbf{局部环绕判据}（LSC）：
+\begin{equation}
+\forall\,\mathbf p\in\mathcal{T}:\quad
+\mathbf p\in\operatorname{int}\Big(\operatorname{conv}\big(\mathcal{S}\cap \mathrm{B}(\mathbf p,R_{\min})\big)\Big).
+\label{eq:lsc}
+\end{equation}
+
+\begin{theorem}[LSC 的充分性]
+若式 \eqref{eq:lsc} 成立，则对\textbf{任意}朝向 $D_s$，源 $(\mathbf p,D_s)$ 必在某检测点被检出。
+\end{theorem}
+\begin{proof}
+固定 $\mathbf p$，记 $\mathcal{S}_{\mathbf p}=\mathcal{S}\cap\mathrm{B}(\mathbf p,R_{\min})$。
+反设源在所有检测点处均不可见。可见性要求检测点落在覆盖角内，
+而覆盖角 $\Omega(D_s)$ 是过 $\mathbf p$ 的\textbf{闭半平面}，故
+$\mathcal{S}_{\mathbf p}$ 全落在其互补开半平面 $H^{-}$ 内，
+从而 $\operatorname{conv}(\mathcal{S}_{\mathbf p})\subseteq\overline{H^{-}}$。
+但 $H^{-}$ 过 $\mathbf p$，且式 \eqref{eq:lsc} 要求 $\mathbf p$ 是
+$\operatorname{conv}(\mathcal{S}_{\mathbf p})$ 的内点，其某个邻域必越出 $H^{-}$，矛盾。
+故至少一个检测点可见，源被检出。
+\end{proof}
+
+LSC 同时是「最坏情形 $R\equiv R_{\min}$」下的充要条件：若 $\mathbf p$ 不是
+$\operatorname{conv}(\mathcal{S}_{\mathbf p})$ 的内点，则由分离定理存在过 $\mathbf p$ 的
+闭半平面包含 $\mathcal{S}_{\mathbf p}$，取反向朝向即得一处永不被探测的源。
+此外，仅取两个相对点只能使 $\operatorname{conv}$ 退化为一维线段，
+对连续的 $\mathbf p$ 仅覆盖零测集，故\textbf{必须用至少 $3$ 个非共线站位}形成含 $\mathbf p$ 的二维邻域。
+
+据此采用\textbf{三环 $46$ 站位}设计：内、中、外环半径约为 $800/1300/1850$ m、角向交错，
+环上站位数为 $8+14+24=46$，使区域任一点的 $R_{\min}$ 邻域内至少含 $3$ 个非共线站位
+（图 \ref{fig:q4-lsc}）。基线两环 $12$ 站位方案因外环处凸包退化为近一维而被否证。
+可辨识性与漏检率的关系见图 \ref{fig:q4-ident}。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.60\textwidth]{fig_q4_lsc_design.pdf}
+  \caption{问题四的三环 $46$ 站位 LSC 设计。三环角向交错，使区域内任一点的
+  $R_{\min}$ 邻域内至少含三个非共线站位，从而满足局部环绕判据 \eqref{eq:lsc}。}
+  \label{fig:q4-lsc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.60\textwidth]{fig_q4_identifiability.pdf}
+  \caption{可辨识性与漏检率。左：两观测方向差 $\psi$ 越大、相容朝向解集越小
+  （$\psi=180^\circ$ 时唯一）；右：不同站位设计的定向源漏检率对比。}
+  \label{fig:q4-ident}
+\end{figure}

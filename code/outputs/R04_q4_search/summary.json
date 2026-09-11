@@ -1,0 +1,242 @@
+{
+  "seed": 20260910,
+  "lsc": {
+    "baseline_two_ring": {
+      "n_points": 21601,
+      "n_pass": 9976,
+      "pass_rate": 0.4618304708115365,
+      "n_fail": 11625,
+      "r_min": 1000.0,
+      "dr": 10.0,
+      "dtheta": 3.0
+    },
+    "recommended_three_ring": {
+      "n_points": 21601,
+      "n_pass": 21601,
+      "pass_rate": 1.0,
+      "n_fail": 0,
+      "r_min": 1000.0,
+      "dr": 10.0,
+      "dtheta": 3.0
+    },
+    "spec": [
+      [
+        800.0,
+        8,
+        0.0
+      ],
+      [
+        1300.0,
+        14,
+        12.0
+      ],
+      [
+        1850.0,
+        24,
+        0.0
+      ]
+    ],
+    "tour_length_m": 27312.933961401566,
+    "baseline_fail_radius_hist": {
+      "0-200m": 0,
+      "200-400m": 0,
+      "400-600m": 0,
+      "600-800m": 1926,
+      "800-1000m": 1947,
+      "1000-1200m": 1452,
+      "1200-1400m": 1764,
+      "1400-1600m": 2046,
+      "1600-1800m": 2490
+    }
+  },
+  "identifiability": [
+    {
+      "psi_deg": 30.0,
+      "frac_consistent": 0.41388888888888886,
+      "theory": 0.4166666666666667,
+      "identifiable": false
+    },
+    {
+      "psi_deg": 60.0,
+      "frac_consistent": 0.33055555555555555,
+      "theory": 0.3333333333333333,
+      "identifiable": false
+    },
+    {
+      "psi_deg": 90.0,
+      "frac_consistent": 0.24722222222222223,
+      "theory": 0.25,
+      "identifiable": false
+    },
+    {
+      "psi_deg": 120.0,
+      "frac_consistent": 0.16666666666666666,
+      "theory": 0.16666666666666666,
+      "identifiable": false
+    },
+    {
+      "psi_deg": 150.0,
+      "frac_consistent": 0.08055555555555556,
+      "theory": 0.08333333333333333,
+      "identifiable": false
+    },
+    {
+      "psi_deg": 170.0,
+      "frac_consistent": 0.025,
+      "theory": 0.027777777777777776,
+      "identifiable": false
+    },
+    {
+      "psi_deg": 180.0,
+      "frac_consistent": 0.0,
+      "theory": 0.0,
+      "identifiable": true
+    }
+  ],
+  "false_negative": {
+    "seven_station": {
+      "n_mc": 200,
+      "kind": "dir",
+      "n_miss": 39,
+      "miss_rate": 0.195,
+      "n_stations": 7
+    },
+    "lsc_three_ring": {
+      "n_mc": 200,
+      "kind": "dir",
+      "n_miss": 0,
+      "miss_rate": 0.0,
+      "n_stations": 46
+    },
+    "two_ring_baseline": {
+      "n_mc": 200,
+      "kind": "dir",
+      "n_miss": 8,
+      "miss_rate": 0.04,
+      "n_stations": 12
+    }
+  },
+  "branch_discrimination": {
+    "cases": [
+      {
+        "case": "no_source",
+        "truth": "no_source_tentative",
+        "detail": {
+          "channel": 5,
+          "probe_results": [
+            "no_signal",
+            "no_signal",
+            "no_signal"
+          ]
+        },
+        "decided": "no_source_tentative",
+        "psi_deg": null,
+        "correct": true
+      },
+      {
+        "case": "distance_beyond_R",
+        "truth": "distance_beyond_R",
+        "detail": {
+          "far": "no_signal",
+          "near": "direction"
+        },
+        "decided": "distance_beyond_R",
+        "psi_deg": 0.0,
+        "correct": true
+      },
+      {
+        "case": "coverage_psi180",
+        "truth": "coverage_blind_spot",
+        "detail": {
+          "behind": "no_signal",
+          "front": "direction"
+        },
+        "decided": "coverage_blind_spot",
+        "psi_deg": 180.0,
+        "correct": true
+      },
+      {
+        "case": "coverage_psi60_counterexample",
+        "truth": "coverage_blind_spot",
+        "detail": {
+          "p20": "no_signal",
+          "p80": "no_signal"
+        },
+        "decided": "no_source_tentative",
+        "psi_deg": 60.0,
+        "correct": false
+      }
+    ],
+    "n_cases": 4,
+    "n_correct": 3,
+    "designed_cases_correct": 3,
+    "designed_cases_total": 3,
+    "counterexample_mismatch_as_expected": true
+  },
+  "episode_lsc": {
+    "seed": 20260910,
+    "n_sources": 16,
+    "degraded": false,
+    "n_cleared": 16,
+    "clear_ratio": 1.0,
+    "t_v_total": 12853.017083136356,
+    "t_v_audit": 12853.017083136356,
+    "audit_abs_diff": 0.0,
+    "t_v_avg": 803.3135676960222,
+    "n_requests": 937,
+    "t_real_program_s": 0.005054499953985214,
+    "guard": {
+      "budget_s": 1200.0,
+      "elapsed_s": 0.005055299960076809,
+      "remaining_s": 1199.9949443000369,
+      "safety": 1.5,
+      "degraded": false,
+      "n_events": 0
+    },
+    "cleared_channels": [
+      12,
+      15,
+      11,
+      2,
+      13,
+      4,
+      14,
+      20,
+      16,
+      10,
+      7,
+      9,
+      6,
+      3,
+      5,
+      19
+    ],
+    "fail_channels": [],
+    "detected_channels": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      19,
+      20
+    ],
+    "n_stations": 46,
+    "n_signal_true": 16,
+    "n_detected_channels": 16,
+    "n_false_negative": 0,
+    "ls_check_pass_rate": 1.0,
+    "revisit_count": 0,
+    "revisit_note": "LSC 设计已巡遍全部覆盖站位，复访非必需（复访次数=0 为设计结论）",
+    "n_dir_sources": 5
+  }
+}

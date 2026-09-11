@@ -1,0 +1,111 @@
+% ============================================================
+%  五、模型的求解
+%  素材来源：code/src/*.py（算法实现）、paper/tables/t1–t5、
+%            artifacts/registries/result_registry.csv（冻结值）
+%  纪律：所有数值均出自冻结登记表或带 run_id 的过程量；
+%        E2 正式测试格留空（不得以演练值填充）
+% ============================================================
+
+\section{模型的求解}
+\label{sec:solution}
+
+\subsection{算法设计}
+
+全部算法以 Python 3 与 NumPy 实现；几何内核算子（半平面交、旋转卡壳、Welzl 最小覆盖圆）
+由 \texttt{geom.py} 自实现，以保证跨机器结果一致并避免外部几何库的版本差异。
+随机种子一律由命令行传入（不在脚本内写死），一键复现入口为 \texttt{code/reproduce\_all.py}。
+
+\textbf{（1）问题一：定位区域、直径与覆盖判定。}
+\texttt{q1\_diameter.py} 按下列步骤执行：
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=1pt]
+  \item 对每个检测点生成 $2$ 个半平面（过该点、法向由 $\varphi_i\pm\delta$ 给出）；
+  \item 按极角排序后以双端队列增量求半平面交，得 $\mathcal{D}$ 的逆时针顶点序列并去共线点；
+  \item 顶点数大于 $1$ 时用旋转卡壳求最远点对得 $d$，否则 $d\leftarrow0$；
+  \item 用 Welzl 算法求最小覆盖圆半径 $R^{*}$；
+  \item 输出 $(\mathcal{D},d,A_{\mathcal{D}},R^{*},$ 是否无界$)$，并按式 \eqref{eq:cover} 判定覆盖性。
+\end{enumerate}
+退化分支（空交、无界、近平行）显式处理：无界记为 $d=\infty$ 并触发补测，
+空交报「量测不相容」，近平行边界先行归并。
+
+\textbf{（2）问题二：最坏情形度量与第二检测点扫描。}
+\texttt{q2\_second\_point.py} 以极角 $\theta_B$ 步长 $1^\circ$、半径 $\lvert B\rvert$ 步长 $25$ m
+做二维网格扫描；对每个 $B$ 先在 $\rho\in[5,1500]$ m 的 $51$ 点网格上求
+$J_{\mathrm{diam}}$ 与 $J_{\mathrm{area}}$，再对三种策略 \eqref{eq:strategies} 分别取最优，
+并输出水平集 $\mathcal{C}_{\varepsilon}$ 的等值折线坐标表与面积。
+
+\textbf{（3）问题三：三段式搜索与清除。}
+\texttt{q3\_search.py} 严格执行
+「探测 $\to$ 定位确认 $\to$ 清除巡游」：探测阶段按式 \eqref{eq:ring} 的 $7$ 站位全频道扫描；
+定位阶段对每个有信号频道累计示向度记录并调用问题一内核；
+清除阶段按最近邻加 $2$-opt 的巡游序依次清除。全过程中
+\textbf{每一次位移都挂载在检测或清除请求上}（式 \eqref{eq:nodetour}）。
+\texttt{guard.py} 实现现实时间守卫：每次进入任务后读取
+\texttt{remaining\_real\_duration\_s}，以 $\min(1200,\cdot)$ 为真实预算，
+余量不足时立即降级为「就近清除 $+$ 安全退出」并写日志（假设 A20）。
+
+\textbf{（4）问题四：三分支判别与 LSC 校验。}
+\texttt{q4\_search.py} 在问题三框架上增加覆盖角判别：
+对无信号频道做「同方位缩短距离复测」与「换方位复测」，
+据此区分超距、覆盖盲区与暂定无源；\texttt{lsc.py} 对网格点逐点校验式 \eqref{eq:lsc}
+（凸包包含判定），并输出未通过点的比例与分布。
+
+\subsection{求解结果}
+
+四问的关键结果汇总于表 \ref{tab:key-results}。
+
+\input{tables/t5-key-results}
+
+\textbf{问题一。}两站交会算例给出 $d=7986.178952$ m、$R^{*}=3993.089476$ m，
+判据量 $2R^{*}/d=1.000000$，故以 $d$ 为直径的圆可覆盖定位区域（覆盖成立）。
+该算例的定位区域为极细长的四边形，$\mathcal{D}$ 趋近线段，故 $R^{*}\to d/2$；
+但这是数值结论而非定理，一般凸多边形只能保证 $R^{*}/d\in[1/2,1/\sqrt3]$（式 \eqref{eq:jung}）。
+
+\textbf{问题二。}三种策略的最优第二检测点互不相同（这也是假设 A12 要求「主辅度量同时报告」的原因）：
+精度优先（P2-a）取极角 $132^\circ$、半径 $1550$ m，$J_{\mathrm{diam}}=78.363546$ m；
+精度--成本权衡（P2-b，推荐）取 $24^\circ$、$425$ m，$J_{\mathrm{diam}}=360.146076$ m，
+等效目标 $\mathrm{obj}=J_{\mathrm{diam}}+5\,\tau_{\mathrm{move}}=785.146076$ m；
+约束式（P2-c）取 $49^\circ$、$1075$ m，$J_{\mathrm{diam}}=112.393097$ m。
+阈值标定为 $\varepsilon_0=112.564806$ m，对应候选区域面积
+$3.235333\times10^{6}\ \mathrm{m}^2$；在 $\pm40\%$ 扰动下面积随 $\varepsilon$ 单调不减。
+需要说明，$\rho$ 扫描显示 $J_{\mathrm{diam}}(\rho)$ \textbf{非单峰}（$0/3$ 个算例单峰），
+故不能只取端点，必须做全区间扫描——此为实现中一处\textbf{被数值否证后修正}的结论。
+
+\textbf{问题三。}单次演练（$16$ 个全向源）得
+$r_{\mathrm{ring}}^{*}=1122.9558$ m、覆盖率 $1.000000$、
+清除个数 $16$、清除比例 $1.0000$、总时间 $t_v^{\mathrm{tot}}=6879.9$ s、
+平均时间 $\bar t_v=429.994$ s（表 \ref{tab:q3-drill}）。
+$30$ 次蒙特卡洛显示清除比例\textbf{恒为} $1.0000$，总时间均值 $7952.4$ s、
+标准差 $1088.4$ s、$P_{95}=9340.7$ s（表 \ref{tab:q3-mc} 与图 \ref{fig:q3-mc}），
+说明策略在随机布局下稳定达标。清除门限经订正为 $R^{*}\le r_{\mathrm{clr}}$（精确）
+或 $d\le34.6410$ m（充分）。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\textwidth]{fig_q3_tv_montecarlo.pdf}
+  \caption{问题三策略的蒙特卡洛稳健性（同一 $16$ 源场景重复 $30$ 次）。
+  总时间 $\mathbb{E}[t_v^{\mathrm{tot}}]=7952.4$ s、$P_{95}=9340.7$ s，
+  清除比例在全部重复中恒为 $1.0000$。}
+  \label{fig:q3-mc}
+\end{figure}
+
+\input{tables/t2-drill-q3}
+\input{tables/t3-mc-q3}
+
+\textbf{问题四。}LSC 三环 $46$ 站位在 $21601$ 点细网格上的通过率为 $1.000000$，
+而基线两环 $12$ 站位仅 $0.461830$（\textbf{被否证}）。
+定向源漏检率由问题三设计的 $0.1950$ 降至 $0.0000$（表 \ref{tab:q4-fn}）。
+混合场景（$16$ 源含 $5$ 个定向源）演练得
+总时间 $t_v^{\mathrm{tot}}=12853.0$ s、清除比例 $1.0000$、复访已清除源 $0$ 次、漏检 $0$ 个
+（表 \ref{tab:q4-drill}）。可辨识性上，两观测方向差 $\psi=180^\circ$ 时相容朝向解集占比为 $0$，
+$\psi=150^\circ$ 时残余 $0.0806$，故建议正式复访取 $\psi\ge170^\circ$。
+
+\input{tables/t4-drill-q4}
+
+\subsection{正式测试结果表（表 1 / 表 2）}
+
+按题面规定的列格式，问题三、问题四的正式测试结果表如下。
+\textbf{正式测试尚未执行}（正式测试每次运行均消耗竞赛时间、中止亦计入），
+故数据格一律留空并以「待填（E2）」标注，\textbf{不以演练值或估计值填充}；
+演练侧的对应统计值见表 \ref{tab:q3-drill}、表 \ref{tab:q3-mc} 与表 \ref{tab:q4-drill}。
+
+\input{tables/t1-official-test}

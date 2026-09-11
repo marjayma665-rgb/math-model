@@ -1,0 +1,38 @@
+% ============================================================
+%  问题 3 单次演练结果 + 守卫机制对照
+%  证据：code/outputs/R03_q3_search/summary.json
+%        result_registry.csv RES021 / RES022 / RES023
+%  口径：虚拟时间 t_v；清理动作与移动均计入
+% ============================================================
+
+\begin{table}[H]
+  \centering
+  \caption{问题 3 演练测试结果（7 站位探测环，16 个全向源）}
+  \label{tab:q3-drill}
+  \begin{tabular}{lrrl}
+    \toprule
+    指标 & 数值 & 单位 & 证据 \\
+    \midrule
+    探测站位个数 $m$                     & 7        & 个   & R03/summary \\
+    探测环半径 $r_{\mathrm{ring}}^{*}$    & 1122.9558 & m   & RES020 \\
+    覆盖性核验（$10^{5}$ 点采样通过率）   & 1.000000 & --   & RES021 \\
+    被清除源个数 $n_{\mathrm{clr}}$       & 16       & 个   & R03/summary \\
+    清除比例                              & 1.0000   & --   & RES023 \\
+    定位清除总时间 $t_v^{\mathrm{tot}}$   & 6879.9   & s    & RES022 \\
+    平均定位清除时间 $\bar t_v$           & 429.994  & s    & 由 $t_v^{\mathrm{tot}}/n_{\mathrm{clr}}$ 计算 \\
+    请求次数（\texttt{/measure}+\texttt{/clear}） & 169 & 次 & R03/summary \\
+    程序运行时间 $t_{\mathrm{real}}$      & $3.931\times10^{-3}$ & s & R03/summary \\
+    \midrule
+    \multicolumn{4}{@{}l}{\emph{守卫机制演示（虚拟时间余量不足场景，A20 / B-02）}} \\
+    \quad 被清除源个数                    & 6        & 个   & R03/summary \\
+    \quad 清除比例                        & 0.3750   & --   & R03/summary \\
+    \quad 定位清除总时间 $t_v^{\mathrm{tot}}$ & 3293.653 & s  & R03/summary \\
+    \quad 平均定位清除时间 $\bar t_v$     & 548.942  & s    & R03/summary \\
+    \quad 请求次数                        & 419      & 次   & R03/summary \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize 注：上段为性能指标（源数 16、$t_v$ 口径）；下段为守卫机制演示，
+  用于说明「时间余量不足时主动降级而非超时崩溃」，\textbf{不作为效能指标引用}。
+  请求次数为过程量，未登记为冻结结果行，仅由运行日志汇总。}
+\end{table}

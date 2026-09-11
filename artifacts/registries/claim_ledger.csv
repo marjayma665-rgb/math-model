@@ -1,0 +1,13 @@
+claim_id,claim_text,claim_type,source_type,source_ref,verified,tier,owner
+PR-01,两站交会定位区域直径 d = 7986.178952 m；最小覆盖圆半径 R* = 3993.089476 m；判据量 2R*/d = 1.000000（覆盖成立）,结论,result_registry,RES001–RES003 · R01_q1_diameter,Y,T1,math-code
+PR-02,覆盖性充要条件 R* = d/2 在 5000 个随机凸多边形上复算不一致数为 0；等边三角形成最小反例（R*/d = 1/√3 ≈ 0.5774）,结论,numerical_diagnostics+math_verification,D004 · V80,Y,T1,math-code
+PR-03,几何内核三重互校：半平面交↔解析、旋转卡壳↔暴力、Welzl↔暴力 偏差均为 0；面积低差异采样相对误差 1.429e-06（阈值 1e-3）,验证,numerical_diagnostics+poc_registry,D001–D003 · POC-03,Y,T2,math-code
+PR-04,三种偏好最优第二检测点互不相同：精度优先 θ*=132° r*=1550 m J_diam = 78.363546 m；行走优先 θ*=24° r*=425 m J_diam = 360.146076 m；有约束 θ*=49° r*=1075 m J_diam = 112.393097 m,结论,result_registry,RES010–RES013 · D015,Y,T1,math-code
+PR-05,候选区域阈值标定 ε₀ = 112.564806 m；C_ε 面积 3.235333×10⁶ m²；±40% 扰动下面积随 ε 单调不减（0 / 3.235333×10⁶ / 8.687889×10⁶ m²）,结论,result_registry,RES014–RES015 · D013/D014,Y,T1,math-code
+PR-06,移动代价等价形 τ_move = r/5（425 m→85 s、1075 m→215 s）；obj = J_diam + 5·τ_move = 785.146076 m（量纲齐次性已核验）,模型,math_verification,R02_q2_second_point · V76/V84/V85,Y,T2,math-code
+PR-07,7 站位环方案环半径闭式解 ρ* = 1122.9558 m（相切临界）；对半径 1800 m 圆域按 R_min = 1000 m 覆盖率 1.000000（1×10⁵ 采样 未覆盖 0 点 最远点距 997.206 m）,结论,result_registry,RES020/RES021 · D020/D021,Y,T1,math-code
+PR-08,16 源演练 单次 t_v = 6879.9 s、清除率 1.0000；30 次蒙特卡洛均值 7952.4 ± 1088.4 s、P95 = 9340.7 s、清除率 1.0000；t_v 逐项审计偏差 0,结果,result_registry,RES022–RES026 · D022/D024/D026,Y,T1,math-code
+PR-09,清除门限订正为 R* ≤ r_clr（精确）/ d ≤ √3·r_clr = 34.6410 m（充分）；两站 β=90° ρ=1500 m 时 R* = 37.039 m 不达标；环绕 4 站 r=600 m 时 R* = 14.557 m 达标 ⇒ 须 ≥3 站；旧式 d ≤ 2r_clr = 40 m 已弃用,结论,result_registry,D050–D053 · V86,Y,T1,math-code
+PR-10,LSC 判据数值校验：推荐三环 46 站位设计在 21601 点（Δr = 10 m Δθ = 3°）通过率 1.000000、未通过 0 点；基线两环 12 站位通过率 0.461830 被否证,结论,result_registry,RES030/RES031 · D030/D031/D044 · POC-05,Y,T1,math-code
+PR-11,定向源漏检率对照：7 站位设计 0.1950（200 次蒙特卡洛）vs LSC 三环 0.0000；混合源演练 t_v = 12853.0 s、清除率 1.0000、漏检 0、复访 0,结论,result_registry,RES033–RES036 · D034/D035/D038/D039,Y,T1,math-code
+PR-12,可辨识性条件：ψ = 180° 相容解集占比 0（完全可辨识）；ψ = 150° 残余歧义 0.0806（< 0.10）；与解析式 (180°−ψ)/360° 最大偏差 2.8e-3 ⇒ 正式复访建议 ψ ≥ 170°,结论,result_registry,RES032 · D032/D033/D036/D037 · V87,Y,T1,math-code

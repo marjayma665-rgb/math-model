@@ -1,0 +1,27 @@
+﻿result_id,subquestion,metric,value,unit,scenario,script,run_id,verified,freeze_ver,status
+RES001,Q1,两站交会区域直径 d,7986.178952,m,"C1_two_station（A=(0,0),φ1=90°,B=(1200,0)）",code/src/q1_diameter.py,R01_q1_diameter,Y,v1,frozen
+RES002,Q1,最小覆盖圆半径 R*,3993.089476,m,C1_two_station,code/src/q1_diameter.py,R01_q1_diameter,Y,v1,frozen
+RES003,Q1,覆盖比 2R*/d,1.000000,-,C1_two_station,code/src/q1_diameter.py,R01_q1_diameter,Y,v1,frozen
+RES010,Q2,"P2-a 精度优先最优 B（θ*, r*）","132.0,1550.0","deg,m","φ1=90°, A=(0,0)",code/src/q2_second_point.py,R02_q2_second_point,Y,v1,frozen
+RES011,Q2,P2-a 最坏情形 J_diam*,78.363546,m,φ1=90°,code/src/q2_second_point.py,R02_q2_second_point,Y,v1,frozen
+RES012,Q2,P2-b 行走优先最优 B,"24.0,425.0","deg,m","φ1=90°, 权重 w",code/src/q2_second_point.py,R02_q2_second_point,Y,v1,frozen
+RES013,Q2,P2-c 有约束最优 B,"49.0,1075.0","deg,m","φ1=90°, 约束集合",code/src/q2_second_point.py,R02_q2_second_point,Y,v1,frozen
+RES014,Q2,ε₀,112.564806,m,φ1=90°,code/src/q2_second_point.py,R02_q2_second_point,Y,v1,frozen
+RES015,Q2,C_ε 面积,3235333.197,m²,φ1=90°,code/src/q2_second_point.py,R02_q2_second_point,Y,v1,frozen
+RES020,Q3,站位环半径 ρ*,1122.9558,m,"φ1=90°, 60° 均布 6 站 + 原点",code/src/q3_search.py,R03_q3_search,Y,v1,frozen
+RES021,Q3,覆盖率（1e5 采样）,1.000000,-,100000 点,code/src/q3_search.py,R03_q3_search,Y,v1,frozen
+RES022,Q3,单次演练 t_v,6879.9,s,16 源,code/src/q3_search.py,R03_q3_search,Y,v1,frozen
+RES023,Q3,单次演练清除率,1.0000,-,16 源,code/src/q3_search.py,R03_q3_search,Y,v1,frozen
+RES024,Q3,蒙卡 t_v 均值,7952.4,s,30 次,code/src/q3_search.py,R03_q3_search,Y,v1,frozen
+RES025,Q3,蒙卡 t_v P95,9340.7,s,30 次,code/src/q3_search.py,R03_q3_search,Y,v1,frozen
+RES026,Q3,蒙卡清除率,1.0000,-,30 次,code/src/q3_search.py,R03_q3_search,Y,v1,frozen
+RES030,Q4,LSC 基线两环通过率,0.461830,-,21601 点,code/src/q4_search.py,R04_q4_search,Y,v1,frozen
+RES031,Q4,LSC 推荐三环通过率,1.000000,-,21601 点 / 46 站位,code/src/q4_search.py,R04_q4_search,Y,v1,frozen
+RES032,Q4,ψ=150° 残余歧义,0.0806,-,两探测点夹角,code/src/q4_search.py,R04_q4_search,Y,v1,frozen
+RES033,Q4,7 站位定向源漏检率,0.1950,-,200 次蒙卡,code/src/q4_search.py,R04_q4_search,Y,v1,frozen
+RES034,Q4,LSC 设计定向源漏检率,0.0000,-,200 次蒙卡,code/src/q4_search.py,R04_q4_search,Y,v1,frozen
+RES035,Q4,混合源演练 t_v,12853.0,s,16 源（定向 5）,code/src/q4_search.py,R04_q4_search,Y,v1,frozen
+RES036,Q4,混合源演练复访次数,0,次,LSC 设计巡遍全部站位,code/src/q4_search.py,R04_q4_search,Y,v1,frozen
+RES050,Q3,清除门限 d_gate=√3·r_clr,34.6410,m,"ρ=1500 m, δ=1°",code/src/q3_search.py,R03_q3_search,Y,v1,frozen
+RES051,Q3,两站 β=90° 的 R*,37.039,m,ρ=1500 m,code/src/q3_search.py,R03_q3_search,Y,v1,frozen
+RES052,Q3,环绕 4 站 r=600 的 R*,14.557,m,ρ=1500 m,code/src/q3_search.py,R03_q3_search,Y,v1,frozen

@@ -1,0 +1,75 @@
+% ============================================================
+%  逐问关键结果汇总表（正文"求解结果"小节主表）
+%  证据来源：result_registry.csv（RES###，冻结值原样引用）
+%            numerical_diagnostics.csv（D###，含阈值与实测）
+%            code/outputs/R0*/summary.json（过程量，非冻结行）
+%  记法：一律采用 paper/sections/03-notation.tex 的规范记法
+%  说明：本表较长，用 longtable 允许跨页，避免 [H] 强制置顶造成页面溢出
+% ============================================================
+
+{\small
+\begin{longtable}{@{}p{0.20\textwidth}p{0.50\textwidth}p{0.24\textwidth}@{}}
+  \caption{逐问关键结果汇总}
+  \label{tab:key-results}\\
+  \toprule
+  关键量 & 数值 & 证据 \\
+  \midrule
+  \endfirsthead
+  \multicolumn{3}{@{}l}{\small\emph{（续）表 \ref{tab:key-results}：逐问关键结果汇总}}\\
+  \toprule
+  关键量 & 数值 & 证据 \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+    \multicolumn{3}{@{}l}{\emph{问题 1：定位区域的几何刻画}}\\
+    定位区域直径 $d$            & $7986.178952$ m & RES001 \\
+    最小覆盖圆半径 $R^{*}$      & $3993.089476$ m & RES002 \\
+    覆盖比 $2R^{*}/d$           & $1.000000$（覆盖成立） & RES003 \\
+    几何内核互校                & 卡壳$\leftrightarrow$暴力、Welzl$\leftrightarrow$暴力：最大相对误差 $0$（4 算例） & D002 / D003 \\
+    覆盖判据随机核验            & 5000 个随机凸多边形不一致数 $0$ & D004 \\
+    退化分支                    & 无界 / 为空 / 近平行有界：$3/3$ 符合预期 & D005 \\
+    \midrule
+    \multicolumn{3}{@{}l}{\emph{问题 2：第二检测点的确定}}\\
+    P2-a 精度优先 $\theta^{*},r^{*}$ & $132.0^\circ,\ 1550.0$ m & RES010 \\
+    P2-a 最坏情形主度量 $J^{*}_{\mathrm{diam}}$ & $78.363546$ m & RES011 \\
+    P2-a 最优第二检测点 $B^{*}$ & $(-1037.152,\ 1151.874)$ m & R02/summary（过程量）\\
+    P2-b 行走优先 $\theta^{*},r^{*}$ & $24.0^\circ,\ 425.0$ m（位移耗时 $85$ s）& RES012 \\
+    P2-b 含移动代价等效目标 & $785.146$ m（$=360.146$ m $+5\ \mathrm{m/s}\times85$ s）& R02/summary（过程量）\\
+    P2-c 有约束 $\theta^{*},r^{*}$ & $49.0^\circ,\ 1075.0$ m（位移耗时 $215$ s）& RES013 \\
+    辅助度量最小解 & $J_{\mathrm{area}}=0$ @ $\theta=89.0^\circ,\ r=1225.0$ m，与主度量\textbf{冲突} & R02/summary（过程量）\\
+    候选阈值 $\varepsilon_0$ & $112.564806$ m & RES014 \\
+    候选区域面积 $A_{\mathcal{C}}$ & $3.235333\times10^{6}$ m$^2$ & RES015 \\
+    解析$\leftrightarrow$半平面交互校 & 最大相对误差 $0$（200 例）& D010 \\
+    解析$\leftrightarrow$蒙特卡洛面积 & 最大相对误差 $5.705\times10^{-3}$（30 例，阈值 $0.01$）& D011 \\
+    \midrule
+    \multicolumn{3}{@{}l}{\emph{问题 3：探测站位的布置与效能}}\\
+    站位方案 & $\varphi_1=90^\circ$，6 站按 $60^\circ$ 均布于半径 $r_{\mathrm{ring}}^{*}$ 的环上，加原点共 $7$ 站位 & RES020（场景）\\
+    环半径 $r_{\mathrm{ring}}^{*}$ & $1122.9558$ m（闭式小根 $\leftrightarrow$ 配置站位一致）& RES020 / D021 \\
+    探测覆盖率（$10^{5}$ 点采样）& $1.000000$ & RES021 / D020 \\
+    单次演练 & 清除 $16/16$，$t_v^{\mathrm{tot}}=6879.9$ s & RES022 / RES023 / D026 \\
+    蒙特卡洛（30 次）& $t_v^{\mathrm{tot}}=7952.4\pm1088.4$ s，$P_{95}=9340.7$ s，清除率 $1.0000$ & RES024 / RES025 / RES026 / D024 \\
+    虚拟时间审计 & 逐项复算 $\lvert\Delta t_v\rvert=0$（阈值 $10^{-6}$ s）& D022 \\
+    守卫降级演示 & 强制降级时清除 $6$ 个（满预算 $16$ 个）& D025 \\
+    \midrule
+    \multicolumn{3}{@{}l}{\emph{问题 3/4 接口：清除门限（registry 记为 Q3）}}\\
+    保守充分门限 $d_{\mathrm{gate}}=\sqrt3 r_{\mathrm{clr}}$ & $34.6410$ m（Jung 界 $d\le\sqrt3R^{*}$ 全算例成立）& RES050 / D050 / D053 \\
+    两站 $\beta=90^\circ$ @$\rho=1500$ m & $R^{*}=37.039$ m $>20$ m $\Rightarrow$ \textbf{不足} & RES051 / D051 \\
+    环绕 4 站 $r=600$ m & $R^{*}=14.557$ m $\le20$ m $\Rightarrow$ \textbf{达标} & RES052 / D052 \\
+    \midrule
+    \multicolumn{3}{@{}l}{\emph{问题 4：可辨识性与 LSC 站位设计}}\\
+    可辨识性 $\psi=180^\circ$ & 相容朝向占比 $0.0000$（唯一可辨识），$\psi=150^\circ$ 为 $0.0806$ & D032 / D033 \\
+    分支判别 & 构造三例 $3/3$ 正确 + $\psi=60^\circ$ 反例按预期误判 & D036 / D037 \\
+    LSC 通过率：基线两环 $12$ 站位 & $0.461830$ @ 21601 点 $\Rightarrow$ 判定\textbf{不满足} & RES030 / D030 \\
+    LSC 通过率：三环 $46$ 站位 & $1.000000$ @ 21601 点 & RES031 / D031 \\
+    定向源漏检率（$m$ 与几何对照）& $0.1950$（7 站位）/ $0.0400$（基线两环）/ $0.0000$（LSC 三环）& RES033 / RES034 / R04/summary \\
+    混合源演练（16 源，含定向 5）& 清除 $16/16$，漏检 $0$，复访 $0$，$t_v^{\mathrm{tot}}=12853.0$ s & RES035 / RES036 / D038 / D039 \\
+\end{longtable}
+}
+
+\par\smallskip
+\begin{sloppypar}
+{\footnotesize 注：「RES$\cdot$」为 \texttt{result\_registry.csv} 冻结行（\texttt{status=frozen}、\texttt{verified=Y}）；
+「D$\cdot$」为 \texttt{numerical\-\_diagnostics.csv} 检查项（含阈值与实测值）；标注「过程量」者未登记为冻结结果行，
+仅由运行输出直接引用，正文引用时须同时给出 \texttt{run\_id}。}
+\end{sloppypar}

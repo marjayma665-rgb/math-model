@@ -1,0 +1,54 @@
+% ============================================================
+%  附录：冻结结果全表（26 条，逐字对应 result_registry.csv）
+%  说明：本表的 metric 列\textbf{照抄 registry 原文}（含其旧记法），以保证逐字可复算；
+%        正文一律使用 paper/sections/03-notation.tex 的规范记法，
+%        旧→新映射见 artifacts/reports/notation_audit.md。
+%  冻结口径：status = frozen 且 verified = Y（即论文级结果）。
+% ============================================================
+
+\begin{longtable}{@{}p{0.08\textwidth}p{0.05\textwidth}p{0.32\textwidth}p{0.18\textwidth}p{0.07\textwidth}p{0.14\textwidth}@{}}
+  \caption{全部 26 条冻结结果（\texttt{result\_registry.csv}，\texttt{status=frozen}、\texttt{verified=Y}）}
+  \label{tab:frozen-all}\\
+  \toprule
+  编号 & 分问 & 量（registry 原文）& 数值 & 单位 & 运行编号 \\
+  \midrule
+  \endfirsthead
+  \multicolumn{6}{@{}l}{\small\emph{（续）表 \ref{tab:frozen-all}：全部 26 条冻结结果}}\\
+  \toprule
+  编号 & 分问 & 量（registry 原文）& 数值 & 单位 & 运行编号 \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  RES001 & Q1 & 两站交会区域直径 $d$ & 7986.178952 & m & R01 \\
+  RES002 & Q1 & 最小覆盖圆半径 $R^{*}$ & 3993.089476 & m & R01 \\
+  RES003 & Q1 & 覆盖比 $2R^{*}/d$ & 1.000000 & -- & R01 \\
+  RES010 & Q2 & P2-a 精度优先最优 $B$（$\theta^{*},r^{*}$）& 132.0, 1550.0 & $^\circ$, m & R02 \\
+  RES011 & Q2 & P2-a 最坏情形 $J_{\mathrm{diam}}^{*}$ & 78.363546 & m & R02 \\
+  RES012 & Q2 & P2-b 行走优先最优 $B$ & 24.0, 425.0 & $^\circ$, m & R02 \\
+  RES013 & Q2 & P2-c 有约束最优 $B$ & 49.0, 1075.0 & $^\circ$, m & R02 \\
+  RES014 & Q2 & $\varepsilon_0$ & 112.564806 & m & R02 \\
+  RES015 & Q2 & $A_{\mathcal{C}}$（原记法 C\_$\varepsilon$ 面积）& 3235333.197 & m$^2$ & R02 \\
+  RES020 & Q3 & 站位环半径（原记法 $\rho^{*}$）& 1122.9558 & m & R03 \\
+  RES021 & Q3 & 覆盖率（$10^{5}$ 采样）& 1.000000 & -- & R03 \\
+  RES022 & Q3 & 单次演练 $t_v$ & 6879.9 & s & R03 \\
+  RES023 & Q3 & 单次演练清除率 & 1.0000 & -- & R03 \\
+  RES024 & Q3 & 蒙卡 $t_v$ 均值 & 7952.4 & s & R03 \\
+  RES025 & Q3 & 蒙卡 $t_v$ $P_{95}$ & 9340.7 & s & R03 \\
+  RES026 & Q3 & 蒙卡清除率 & 1.0000 & -- & R03 \\
+  RES030 & Q4 & LSC 基线两环通过率 & 0.461830 & -- & R04 \\
+  RES031 & Q4 & LSC 推荐三环通过率 & 1.000000 & -- & R04 \\
+  RES032 & Q4 & $\psi=150^\circ$ 残余歧义 & 0.0806 & -- & R04 \\
+  RES033 & Q4 & 7 站位定向源漏检率 & 0.1950 & -- & R04 \\
+  RES034 & Q4 & LSC 设计定向源漏检率 & 0.0000 & -- & R04 \\
+  RES035 & Q4 & 混合源演练 $t_v$ & 12853.0 & s & R04 \\
+  RES036 & Q4 & 混合源演练复访次数 & 0 & 次 & R04 \\
+  RES050 & Q3 & 清除门限 $d_{\mathrm{gate}}=\sqrt3 r_{\mathrm{clr}}$ & 34.6410 & m & R03 \\
+  RES051 & Q3 & 两站 $\beta=90^\circ$ 的 $R^{*}$ & 37.039 & m & R03 \\
+  RES052 & Q3 & 环绕 4 站 $r=600$ 的 $R^{*}$ & 14.557 & m & R03 \\
+\end{longtable}
+
+\par\smallskip
+{\footnotesize 注：「数值」列对 RES010/RES012/RES013 为 $(\theta^{*},\,r^{*})$ 两个数，顺序与「单位」列一致；
+其余各列为单值。全表数值与 \texttt{result\_registry.csv} 逐字一致，未做四舍五入或扩位；
+计量单位为 m、s、$^\circ$、m$^2$、--（无量纲）与「次」。}

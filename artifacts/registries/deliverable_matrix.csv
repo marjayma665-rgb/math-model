@@ -1,0 +1,24 @@
+sub,deliverable,status,deliverable_id,category,must_have,evidence_ref,artifact_path,acceptance_criteria
+问题1,交会定位法计算多边形定位区域直径的算法,done,D1-01,算法,Y,model_handoff.md §1.2 + numerical_diagnostics.csv D002/D003 + code/outputs/R01_q1_diameter/verification.json,code/src/q1_diameter.py,给定检测点与示向度可算出定位区域多边形及其直径且与几何构造一致；构造规则按Q2取楔形误差带交集直径用旋转卡壳；已由旋转卡壳↔暴力直径与Welzl↔暴力最小覆盖圆双路复算一致（偏差 0）
+问题1,定位区域多边形的构造定义与直径度量说明,done,D1-02,模型,Y,model_handoff.md §1.1,paper/sections/04-model.tex,明确检测点数大于2时的构造规则并按Q2取楔形误差带交集且说明否决交点凸包的理由；须讨论空交与无界两种退化；模型层已就绪但论文段落已落地（paper/sections/04-model.tex，问题1 模型节）
+问题1,以直径为直径的圆能否覆盖定位区域的判定,done,D1-03,结论,Y,model_handoff.md §1.3 + numerical_diagnostics.csv D004,paper/sections/04-model.tex,按Q4给出充要条件即最小覆盖圆半径R*=d/2并附证明与等边三角形反例且引用Jung上界d除根号3；5000随机凸多边形复算不一致数为0；论文段落已落地
+问题1,算法伪代码与复杂度分析,done,D1-04,算法说明,Y,model_handoff.md §1.2,paper/sections/05-solution.tex,含伪代码与时间空间复杂度；论文段落已落地（paper/sections/05-solution.tex）
+问题1,小规模算例与独立方法比对验证,done,D1-05,验证,Y,numerical_diagnostics.csv D001–D005,code/outputs/R01_q1_diameter/verification.json,与暴力或解析结果偏差在声明阈值内；V-A面积低差异采样1.429e-06<1e-3、V-B/V-C偏差0、V-E退化分支3/3
+问题2,定位效果度量定义,done,D2-01,模型,Y,model_handoff.md §2.2,paper/sections/04-model.tex,按Q5主度量取定位区域直径辅度量取面积；源距离按最坏情形聚合且声明该口径；两度量给出的最优第二点若不一致须同时报告；模型层已就绪且论文段落已落地（paper/sections/04-model.tex）
+问题2,第二检测点选择策略,done,D2-02,模型,Y,model_handoff.md §2.3 + numerical_diagnostics.csv D015,paper/sections/04-model.tex,策略可执行且论证为何提升定位效果；目标函数须显式计入移动代价τ_move与移动无独立指令的结构性代价；三策略最优B互不相同已实测；论文段落已落地
+问题2,第二检测点候选区域,done,D2-03,结论,Y,model_handoff.md §2.4 + numerical_diagnostics.csv D013/D014,paper/sections/04-model.tex,按Q15定义为效果度量水平集{B:J(B)<=eps}；须给解析式或可计算等值线不接受仅一张示意图；eps须做灵敏度分析；ε₀=112.564806 m 已标定且±40%灵敏度已实测；论文段落已落地
+问题2,策略有效性数值验证,done,D2-04,验证,N,model_handoff.md §2.5 + numerical_diagnostics.csv D010–D015,code/outputs/R02_q2_second_point/,给出候选区域内外的对比数据；B二维扫描与ρ单峰性扫描已落盘（D012 判定为非单峰并已改为全区间扫描）
+问题3,机器狗自动搜索定位及清除策略,done,D3-01,模型,Y,model_handoff.md §3.2-3.4 + numerical_diagnostics.csv D020–D026,paper/sections/04-model.tex,在确保全部清除前提下最小化虚拟时间且说明不漏源论证；时间口径按Q14取虚拟时间t_v且不得与现实程序运行时间混用；模型层已就绪（含V09/V10/V16/V41订正）且论文段落已落地（paper/sections/04-model.tex）
+问题3,搜索与清除算法及程序实现,done,D3-02,算法,Y,model_handoff.md §5.2 + run_record.csv R03_q3_search,code/src/q3_search.py,可复现且通过模拟器4条指令完成全流程；端到端16源演练清除率1.0000且t_v逐项审计偏差0
+问题3,演练测试统计值,done,D3-03,结果,Y,result_registry.csv RES022–RES026,artifacts/registries/result_registry.csv,清除个数与比例与总时间与平均时间四项与日志一致；真值来源须标注为演练测试且不用于正式测试；已冻结16源清除率1.0000与t_v6879.9s与蒙卡30次均值7952.4s/P95 9340.7s
+问题3,三次正式测试结果表,pending,D3-04,结果,Y,,paper/sections/05-solution.tex,严格按表1格式含案例编码与清除个数与平均定位清除时间与程序运行时间；阻塞于E2外部资源（正式测试各3次且中止亦消耗）
+问题3,三次正式测试模拟器日志文件,pending,D3-05,支撑材料,Y,,exports/,3份日志齐全且文件名未被修改；阻塞于E2外部资源
+问题4,定向干扰源识别与no_signal三分支判别策略,done,D4-01,模型,Y,model_handoff.md §4.1 + numerical_diagnostics.csv D032/D033/D036/D037,paper/sections/04-model.tex,区分无该频道源与超有效接收半径与不在覆盖角内三种情形；须给出可辨识性条件即至少两个不同方位的观测；模型层已就绪（ψ=180°无歧义、ψ=150°残余0.0806）且论文段落已落地（paper/sections/04-model.tex）
+问题4,全向与定向混合的检测与清除策略及算法,done,D4-02,算法,Y,model_handoff.md §4.2 + result_registry.csv RES030/RES031 + numerical_diagnostics.csv D030/D031 + math_verification.csv V86,code/src/q4_search.py,复用问题3框架并正确处理定向源假阴性；须落实定向源不漏源判据LSC且在D4-02定稿前附LSC网格校验通过率百分之百；已验证推荐三环46站位21601点通过率1.000000（基线两环0.461830被否证）
+问题4,演练测试统计值,done,D4-03,结果,Y,result_registry.csv RES033–RES036,artifacts/registries/result_registry.csv,四项统计值与日志一致；真值来源须标注为演练测试；已冻结混合源t_v12853.0s与清除率1.0000与漏检0与7站位对照漏检率0.1950
+问题4,三次正式测试结果表,pending,D4-04,结果,Y,,paper/sections/05-solution.tex,格式与问题3表1一致；阻塞于E2外部资源
+问题4,三次正式测试模拟器日志文件,pending,D4-05,支撑材料,Y,,exports/,3份日志齐全且文件名未被修改；阻塞于E2外部资源
+全局,论文全文（摘要与模型与求解与检验与评价）,done,G-01,论文,Y,,paper/main.tex,覆盖问题1至问题4无遗漏小问；paper/sections/ 12 节已成文并由 XeLaTeX 渲染为 exports/CUMCM2026B-paper.pdf（44 页，0 错误 / 0 缺字 / 0 未定义引用，无 ≥5pt 溢出）；表1与表2 的正式测试单元格以「待填（E2）」显式标注并由 D3-04/D4-04 承接
+全局,支撑材料包（源程序与正式测试日志）,pending,G-02,支撑材料,Y,,exports/,结构符合官方要求且可复现；exports/ 已含论文 PDF（CUMCM2026B-paper.pdf）与全部源码；正式测试日志仍缺（依赖 E2）；另须修复 run_record.csv 中的本机绝对路径（B-07）
+全局,AI使用披露,pending,G-03,合规,Y,,artifacts/reports/,写入官方指定位置且不放进摘要与正文与图表；无上游依赖可立即产出；阻塞项 B-07
+全局,匿名性与模板残留自查,pending,G-04,合规,Y,model_quality_review.md §2 S0审查 + README.md,artifacts/reports/anonymity_check.md,无学校姓名队号且无旧竞赛数值与路径与场景残留；须复核 run_record.csv 的本机用户名路径；阻塞项 B-07（与一致性审计 artifacts/registries/consistency_audit.csv 相互独立）

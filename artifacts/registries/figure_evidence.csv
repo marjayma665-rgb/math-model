@@ -1,0 +1,12 @@
+figure_id,filename,claim_id,result_ref,fig_type,dpi,visual_check,placement,caption
+FIG-01,fig_flow_overview.pdf,PR-01;PR-04;PR-07;PR-10,R01-R04 + registries,flowchart,300,pass,正文 图1
+FIG-02,fig_q1_region_geometry.pdf,PR-01,R01_q1_diameter/cases.json,geometry,300,pass,正文 图2
+FIG-03,fig_q1_cover_criterion.pdf,PR-02,D004;V80,criterion,300,pass,正文 图3
+FIG-04,fig_q2_bscan_map.pdf,PR-04,RES010-RES013;D015,heatmap,300,pass,正文 图4
+FIG-05,fig_q2_candidate_region.pdf,PR-05,RES014-RES015;D013/D014,contour,300,pass,正文 图5
+FIG-06,fig_q2_rho_scan.pdf,PR-04,D012,curve,300,pass,正文 图6
+FIG-07,fig_q3_ring_coverage.pdf,PR-07,RES020/RES021;D020/D021,layout,300,pass,正文 图7
+FIG-08,fig_q3_tv_montecarlo.pdf,PR-08,RES022-RES026;D024,histogram,300,pass,正文 图8
+FIG-09,fig_q3_gate_criterion.pdf,PR-09,RES050-RES052;D050-D053,bar,300,pass,正文 图9
+FIG-10,fig_q4_lsc_design.pdf,PR-10,RES030/RES031;D030/D031/D044,layout,300,pass,正文 图10
+FIG-11,fig_q4_identifiability.pdf,PR-11;PR-12,RES032-RES036;D032-D035,curve+bar,300,pass,正文 图11

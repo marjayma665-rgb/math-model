@@ -1,0 +1,30 @@
+% ============================================================
+%  问题 3 蒙特卡洛稳健性（30 次）
+%  证据：code/outputs/R03_q3_search/summary.json（monte_carlo 段）
+%        result_registry.csv RES024 / RES025 / RES026
+% ============================================================
+
+\begin{table}[H]
+  \centering
+  \caption{问题 3 策略蒙特卡洛稳健性（同一 16 源场景重复 30 次）}
+  \label{tab:q3-mc}
+  \begin{tabular}{lrrl}
+    \toprule
+    统计量 & 数值 & 单位 & 证据 \\
+    \midrule
+    重复次数                              & 30       & 次   & R03/summary \\
+    定位清除总时间均值 $\mathbb{E}[t_v^{\mathrm{tot}}]$ & 7952.4 & s & RES024 \\
+    \quad 标准差                          & 1088.4   & s    & R03/summary \\
+    \quad 变异系数 $C_v$                  & 13.69    & \%   & 由均值/标准差计算 \\
+    \quad 中位数 $P_{50}$                 & 8187.2   & s    & R03/summary \\
+    \quad $P_{95}$                        & 9340.7   & s    & RES025 \\
+    \quad 最小值 / 最大值                 & 5200.7 / 9396.0 & s & R03/summary \\
+    平均请求次数                          & 169.9    & 次   & R03/summary \\
+    清除比例均值                          & 1.0000   & --   & RES026 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize 注：30 次重复中\textbf{清除比例恒为 1.0000}，波动只体现在耗时上，说明策略在随机
+  布局下稳定达标；$C_v\approx13.7\%$ 的来源是源间距离与频道顺序的随机性，而非策略失效。
+  单次演练值 $6879.9$ s 位于分布左侧（优于均值），故正文以 30 次统计为稳健性口径。}
+\end{table}

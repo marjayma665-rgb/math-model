@@ -1,0 +1,170 @@
+% ============================================================
+%  三、符号说明
+%  写作要点：全文符号唯一，单位明确。
+%   - 用三线表；符号按"集合 / 参数 / 变量 / 函数"分组
+%   - 单位统一（距离 m、时间 s、角度 deg/rad 需声明）
+%  接口：与 04-model、05-solution 中出现的符号必须完全一致；
+%       任何新增符号都要回到本表登记（否则触发一致性审计 N 项）。
+% ------------------------------------------------------------
+%  【由 math-table 技能统一生成 · 2026-09-10】
+%  本表是全文\textbf{唯一权威符号表}（canonical），机器可读副本见
+%    artifacts/handoff/notation_table.csv
+%  与 result_registry.csv 中 metric 文本的对应关系、以及被本表
+%  取代的旧记法（V / S / S* / P_i / B(c,r) / s_k / rho* / alpha_j …）
+%  见 artifacts/reports/notation_audit.md。
+% ============================================================
+
+\section{符号说明}
+\label{sec:notation}
+
+全文字母与算符按下表取值，\textbf{同一符号在全文中含义唯一}；正文、图注、表注与
+\verb|result_registry.csv| 的数值一律以本表记法书写。角度以度（$^\circ$）为正文口径，
+仅在解析式中出现的弧度值显式加下标（$\delta_{\mathrm{rad}}$）。向量与点用粗斜体
+（如 $\mathbf q$），集合用花体（如 $\mathcal S$）；闭圆盘用\textbf{正体} $\mathrm{B}(\cdot,\cdot)$，
+以区别于斜体点 $B$。
+
+\begin{table}[H]
+  \centering
+  \caption{符号说明（一）：集合、区域与几何对象}
+  \label{tab:notation-set}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    符号 & 含义 & 单位 \\
+    \midrule
+    $\mathcal{T}=\mathrm{B}(O,1800)$ & 目标区域（半径 1800 m 的闭圆盘；$O$ 为区域中心） & -- \\
+    $\mathrm{B}(c,r)$               & 以 $c$ 为圆心、$r$ 为半径的闭圆盘（正体算子）      & m \\
+    $\mathcal{S}=\{\mathbf s_j\}_{j=1}^{m}$ & 探测站位（检测点）集合；$m=\lvert\mathcal{S}\rvert$ 为站位数 & -- \\
+    $\mathbf s_j$                   & 第 $j$ 个检测点的位置向量                          & m \\
+    $\mathbf p$                     & 干扰源真实位置（未知，$\mathbf p\in\mathcal{T}$）   & m \\
+    $\mathbf q$                     & 机器狗当前位置                                     & m \\
+    $A,\ B$                         & 问题 2 中第一、第二检测点位置（$A=(0,0)$ 为起点）   & m \\
+    $W_i$                           & 第 $i$ 条示向度对应的 $\pm\delta$ 误差楔形（两半平面之交） & -- \\
+    $\mathcal{D}=\bigcap_i W_i$     & 定位区域（凸集，可为空或无界）                     & -- \\
+    $\mathcal{C}_{\varepsilon}$     & 候选区域 $\{\,B:J_{\mathrm{diam}}(B)\le\varepsilon\,\}$ & -- \\
+    $\Omega(D_s)$                   & 覆盖角集合：全向 $360^\circ$；定向为朝向两侧各 $90^\circ$（含边界） & $^\circ$ \\
+    $\mathcal{U}$                   & 未清除频道集合（$\subseteq\{1,\dots,20\}$）         & -- \\
+    $\mathcal{O}_c$                 & 频道 $c$ 的观测记录序列                            & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{符号说明（二）：题面参数与常量（均为题面给定值，不是拟合值）}
+  \label{tab:notation-param}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    符号 & 含义 & 取值 & 单位 \\
+    \midrule
+    $\delta$        & 示向度误差界（有界量；同点重复检测误差固定，不可平均） & $1$ & $^\circ$ \\
+    $\delta_{\mathrm{rad}}$ & $\delta$ 的弧度值（仅解析式用）              & $1.745\times10^{-2}$ & rad \\
+    $v$             & 机器狗移动速度                                     & $5$ & m/s \\
+    $R$             & 源的有效接收半径（接口不返回、各源不同）           & $[1000,1500]$ & m \\
+    $R_{\min}$      & 保证性论证采用的最坏接收半径                       & $1000$ & m \\
+    $R_{\max}$      & 接收半径上界                                       & $1500$ & m \\
+    $r_{\mathrm{clr}}$ & 清除半径（此半径内必成功，与源朝向无关）        & $20$ & m \\
+    $r_{\mathrm{near}}$ & 近距离阈值（$\le$ 该值返回 \texttt{near}，可直清） & $5$ & m \\
+    $N$             & 干扰源总数（未知；巡游点数另记 $n_\star$）         & $10$--$16$ & 个 \\
+    $c_m$           & 测向机当前频道（\texttt{/clear} 不改变它）          & $1$--$20$ & -- \\
+    $c_t$           & 清除目标频道                                       & $1$--$20$ & -- \\
+    $\tau_{\mathrm{move}}$   & 单次位移虚拟耗时（$\lvert\Delta\mathbf q\rvert/v$） & $0.2\lvert\Delta\mathbf q\rvert$ & s \\
+    $\tau_{\mathrm{switch}}$ & 单次换频虚拟耗时                            & $1$ & s \\
+    $\tau_{\mathrm{meas}}$   & 单次检测（\texttt{/measure}）虚拟耗时        & $5$ & s \\
+    $\tau_{\mathrm{locate}}$ & 光学精确定位虚拟耗时（随 \texttt{/clear} 发生） & $3$ & s \\
+    $\tau_{\mathrm{clr}}$    & 清除虚拟耗时（成功 $2$／落空 $0$）           & $2$ / $0$ & s \\
+    $\tau_{\mathrm{probe}}$  & 一次检测的总耗时 $\tau_{\mathrm{meas}}+\tau_{\mathrm{switch}}\mathbf 1[c\ne c_m]$ & $5$–$6$ & s \\
+    $T_v^{\max}$    & 虚拟时间上限（效能指标的可行域）                   & $3.6\times10^{5}$ & s \\
+    $T_{\mathrm{real}}^{\max}$ & 现实运行上限 $\min(1200,\ \texttt{remaining\_real\_duration\_s})$ & $\le1200$ & s \\
+    $\lambda$       & 精度--成本权重（策略 P2-b）                        & $5$ & m/s \\
+    \bottomrule
+  \end{tabular}}
+  \par\smallskip
+  {\footnotesize 注：一次成功的 \texttt{/clear} 合计 $5$ s（定位 $3$ + 清除 $2$），落空合计 $3$ s；
+  故「20 频道全扫描」耗时 $5+19\times6=119$ s，等效移动 $595$ m（$v=5$ m/s 下 $1$ s $\equiv$ $5$ m）。}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{符号说明（三）：决策变量与状态变量}
+  \label{tab:notation-var}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    符号 & 含义 & 单位 \\
+    \midrule
+    $x_k=(\mathbf q,\,c_m,\,\mathcal{U},\,\mathcal{O},\,t_v,\,t_{\mathrm{real}})$ & 第 $k$ 步状态 & -- \\
+    $a_k$                     & 第 $k$ 步动作（\texttt{/measure} 或 \texttt{/clear}，含隐含位移） & -- \\
+    $\pi$                     & 策略（动作序列）                                   & -- \\
+    $\Phi(\pi)=\mathbb{E}[t_v(\pi)]$ & 策略目标：清除全部源的虚拟时间期望          & s \\
+    $B$                       & 问题 2 的决策变量：第二检测点位置                  & m \\
+    $\rho$                    & 源到第一检测点 $A$ 的距离（未知）                  & m \\
+    $\alpha,\ \eta$           & 由 $A$、$B$ 看源的方位角（$\alpha=\varphi_1$）     & $^\circ$ \\
+    $\theta_{\mathrm{cross}}$ & 交会角 $\lvert\eta-\alpha\rvert$                   & $^\circ$ \\
+    $\kappa_j$                & 第 $j$ 次观测中「由源看向检测点」的方位角（源侧视角） & $^\circ$ \\
+    $\psi$                    & 源侧视角差 $\lvert\kappa_1-\kappa_2\rvert_{\mathrm{arc}}$（可辨识性自变量） & $^\circ$ \\
+    $\varepsilon$             & 候选区域阈值（$\varepsilon_0=112.564806$ m）       & m \\
+    $r_{\mathrm{ring}}$       & 问题 3 探测环半径（解出 $r_{\mathrm{ring}}^{*}=1122.9558$ m） & m \\
+    $r_{\mathrm{in}},r_{\mathrm{mid}},r_{\mathrm{out}}$ & 问题 4 LSC 三环半径（$800/1300/1850$ m，角向交错，$8+14+24=46$ 站位） & m \\
+    $D_s$                     & 定向源朝向（未知，仅问题 4）                       & $^\circ$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{符号说明（四）：度量、判据与代价量}
+  \label{tab:notation-metric}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    符号 & 含义 & 单位 \\
+    \midrule
+    $d=\operatorname{diam}\mathcal{D}$ & 定位区域直径（\textbf{主度量}）              & m \\
+    $A_{\mathcal{D}}$         & 定位区域面积（\textbf{辅度量}）                         & m$^2$ \\
+    $J_{\mathrm{diam}}(B)$    & 最坏情形主度量 $\max_{\rho}\operatorname{diam}\mathcal{D}(B,\rho)$ & m \\
+    $J_{\mathrm{area}}(B)$    & 最坏情形辅度量 $\max_{\rho}\operatorname{area}\mathcal{D}(B,\rho)$ & m$^2$ \\
+    $R^{*}$                   & $\mathcal{D}$ 的最小覆盖圆半径（$d/2\le R^{*}\le d/\sqrt3$） & m \\
+    $2R^{*}/d$                & 覆盖比（判据量；$=1$ 表示以 $d$ 为直径的圆可覆盖 $\mathcal{D}$） & -- \\
+    $d_{\mathrm{gate}}=\sqrt3\,r_{\mathrm{clr}}$ & 清除门限的保守充分条件 $d\le d_{\mathrm{gate}}$ & m \\
+    $\mathcal{S}_{\mathbf p}=\mathcal{S}\cap\mathrm{B}(\mathbf p,R_{\min})$ & 源 $\mathbf p$ 的可见站位子集 & -- \\
+    $\mathrm{LSC}$            & 局部环绕判据 $\forall\mathbf p\in\mathcal{T}:\ \mathbf p\in\operatorname{int}\operatorname{conv}(\mathcal{S}_{\mathbf p})$ & -- \\
+    $n_{\star}$               & 巡游点数（$=$ 已定位源数）                         & 个 \\
+    $L$                       & 清除巡游总长度                                     & m \\
+    $A_{\mathcal{T}}$         & 目标区域面积 $\pi\cdot1800^{2}$                    & m$^2$ \\
+    $t_v$                     & 累计虚拟时间（全部效能指标的基准）                 & s \\
+    $t_v^{\mathrm{tot}}$      & 定位清除总时间（虚拟）                             & s \\
+    $\bar t_v$                & 平均定位清除时间 $t_v^{\mathrm{tot}}/n_{\mathrm{clr}}$（表 1 第 3 列） & s \\
+    $t_{\mathrm{real}}$       & 程序运行时间（实测；表 1 第 4 列，现实 1200 s 合规口径） & s \\
+    $n_{\mathrm{clr}}$        & 被清除源个数                                       & 个 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection*{记法约定}
+
+\begin{enumerate}[label=（\arabic*）,leftmargin=*]
+  \item \textbf{单位口径}：距离 m，时间 s，速度 m/s，面积 m$^2$，角度 $^\circ$（弧度量显式加
+        下标 $\mathrm{rad}$）。无量纲量单位列记 \verb|--|。
+  \item \textbf{数值精度}：分两条规则——(i) \textbf{冻结值}（\verb|result_registry.csv|）
+        按原样引用，不截断、不扩位；(ii) \textbf{过程量}（未登记为冻结行，如请求次数、$B^{*}$ 坐标、
+        蒙特卡洛分位数）按长度/时间保留 3 位小数、角度 1 位小数、比率 6 位小数、面积 3 位小数或
+        $a\times10^{b}$ 记录，并在表注标注 \verb|run_id|。论文级结果的判定口径为
+        \verb|status=frozen| 且 \verb|verified=Y|；表格清单见 \verb|paper/tables/README.md|，
+        本表与 registry 旧记法的映射见 \verb|artifacts/reports/notation_audit.md|。
+  \item \textbf{动作与耗时}：\verb|/measure|、\verb|/clear| 为模拟器指令名；$\mathbf 1[\cdot]$ 为
+        指标函数；移动无独立指令，每次位移必须挂载于一次 \verb|/measure| 或 \verb|/clear|。
+  \item \textbf{时间口径}（假设 A03 / 裁定 Q14）：一切效能指标以虚拟时间 $t_v$ 为准；
+        $t_{\mathrm{real}}$ 仅作合规上限填报，二者不得混用或互换。
+  \item \textbf{集合与算子}:$\bigcap$ 表楔形交，$\operatorname{conv}(\cdot)$ 表凸包，
+        $\operatorname{int}(\cdot)$ 表内部，$\operatorname{diam}(\cdot)$ 表直径，
+        $\lvert\cdot\rvert$ 依上下文表欧氏范数或集合基数（在 $\lvert\mathcal{S}\rvert$、$\lvert\mathcal{U}\rvert$ 处为基数）。
+  \item \textbf{已弃用记法}（本表不再使用，历史文档中如出现按下表换算）：$V\to\mathcal{T}$，
+        $S\to\mathbf p$，$S^{*}\to A_{\mathcal{D}}$，$P_i\to\mathbf s_j$，
+        $B(c,r)\to\mathrm{B}(c,r)$，$s_k\to x_k$，$J(\pi)\to\Phi(\pi)$，
+        $A$（面积）$\to A_{\mathcal{T}}$，$\rho^{*}\to r_{\mathrm{ring}}^{*}$，
+        $\alpha_j$（源侧视角）$\to\kappa_j$，$\beta\to\eta$，
+        $t_{\mathrm{move}},t_{\mathrm{band}},t_{\mathrm{meas}},t_{\mathrm{clr}},T\to
+        \tau_{\mathrm{move}},\tau_{\mathrm{switch}},\tau_{\mathrm{meas}},\tau_{\mathrm{clr}},T_v^{\max}$。
+        逐条冲突证据与修复位置见 \verb|artifacts/reports/notation_audit.md|。
+\end{enumerate}

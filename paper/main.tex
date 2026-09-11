@@ -1,0 +1,119 @@
+% !TeX program = xelatex
+% ============================================================
+%  2026 CUMCM B 题 论文主骨架
+%  由 math-templates 技能铺设（S0 环境与资产准备）
+%
+%  使用约定：
+%   1. 本文件只负责格式与结构，正文一律写入 sections/ 下的子文件；
+%   2. 正文中出现的每个数字，必须来自 artifacts/registries/result_registry.csv
+%      中 status = paper-ready 且 verified = Y 的行；
+%   3. 正文中每张图必须能在 artifacts/registries/figure_evidence.csv
+%      中找到绑定的 claim_id 与 result_ref；
+%   4. 禁止在正文 / 代码注释 / 文件名中出现学校、姓名、队号（匿名性硬门禁）。
+% ============================================================
+\documentclass[12pt,a4paper]{ctexart}
+
+% ---------------- 页面与行距 ----------------
+\usepackage{geometry}
+\geometry{a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\usepackage{setspace}
+\onehalfspacing
+
+% ---------------- 数学 ----------------
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+
+% ---------------- 图表 ----------------
+\usepackage{graphicx}
+\graphicspath{{../figures/}{figures/}}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+\captionsetup{font=small,labelsep=quad}
+\usepackage{float}
+\usepackage{subcaption}
+
+% ---------------- 其它 ----------------
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{fontspec}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+% 代码清单中的注释/文档字符串含 Unicode 数学符号（∩ ᵢ ⟺ ↔ ⁶ φ ∀ ∈ θ ⇒ ≥ ⁴ 等），
+% 无任何单一等宽字体可覆盖全部符号；故注释与字符串改用可覆盖全部符号的
+% Cambria Math 渲染，代码本体仍保持等宽字体（lmtt）。已由最小探针验证无缺字。
+\newfontfamily\lstsym{Cambria Math}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  commentstyle=\lstsym\small,
+  stringstyle=\lstsym\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  extendedchars=true,
+  % 逐字符包组：使长横线注释（如 "# ---...--- #"）可断行。
+  % 原因：注释改用比例字体 Cambria Math 后，listings 的列宽追踪失效，
+  % 长 ASCII 注释行不再自动断行；用 literate 把每个 "-" 包成 {−} 组，
+  % 断行点即恢复，且字形与间距不变（已由最小探针验证）。
+  literate={-}{{-}}1,
+}
+
+% 允许浮动体占更大比例，减少图表漂移
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\allowdisplaybreaks
+
+\begin{document}
+
+% ========== 前置页（声明 + 标题 + 摘要）：不编页码 ==========
+\pagenumbering{gobble}
+
+% ----------------- 首页声明 -----------------
+\input{sections/00-statement}
+\newpage
+
+% ----------------- 标题与摘要 -----------------
+\begin{center}
+  {\zihao{3}\heiti 交会定位与覆盖巡游的干扰源清除策略优化\par}
+\end{center}
+\vspace{0.6em}
+
+\input{sections/00-abstract}
+
+% ========== 正文：阿拉伯页码，从 1 开始 ==========
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ================= 正文 =================
+\input{sections/01-problem-restatement}
+\input{sections/02-assumptions}
+\input{sections/03-notation}
+\input{sections/04-model}
+\input{sections/05-solution}
+\input{sections/06-validation}
+\input{sections/07-sensitivity}
+\input{sections/08-evaluation}
+\input{sections/09-conclusion}
+
+% ================= 参考文献 =================
+\newpage
+\bibliographystyle{plain}
+\bibliography{refs}
+
+% ================= 附录 =================
+\newpage
+\appendix
+\input{sections/10-appendix}
+
+\end{document}

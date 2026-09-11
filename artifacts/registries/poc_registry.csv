@@ -1,0 +1,6 @@
+﻿poc_id,target,data_source,script,lines,runtime_s,passed,evidence,notes
+POC-01,附件2 通信契约（4 指令 + 全部分支语义）,本地忠实模拟器（simulator.py）/ 几何内核（geom.py）,code/tests/poc_contract.py,137,0.703,Y,HTTP 层跑通，覆盖 400/404/405/415 与 accepted=false 全部分支,以 HTTP 层运行，与正式测试同构
+POC-02,官方计时示例复现（虚拟时刻 105/111/194/199 s）,本地忠实模拟器（simulator.py）/ 几何内核（geom.py）,code/tests/poc_timing_example.py,21,0.696,Y,"virtual_time_s = [105,111,194,199] 与官方示例逐项一致",
+POC-03,几何内核三重互校（HPI↔解析↔暴力；卡壳↔暴力；Welzl↔暴力）,本地忠实模拟器（simulator.py）/ 几何内核（geom.py）,code/tests/poc_geometry.py,154,0.254,Y,11/11 断言通过（含等边三角形 2/√3 反例）,
+POC-04,现实/虚拟时间守卫 B-02（预算来源 + 判据 + 真实计时）,本地忠实模拟器（simulator.py）/ 几何内核（geom.py）,code/tests/poc_guard.py,78,0.445,Y,14/14 断言通过（预算取自 /enter，1200 截断）,
+POC-05,LSC 判据自检（基线两环不满足 / 推荐三环满足）,本地忠实模拟器（simulator.py）/ 几何内核（geom.py）,code/src/lsc.py,168,0.789,Y,"基线两环 未通过 11625/21601；推荐三环 未通过 0/21601（Δr=10 m, Δθ=3°）",

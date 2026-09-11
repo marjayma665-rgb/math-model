@@ -1,0 +1,48 @@
+# ==========================================================
+#  math_model2  ·  Git 忽略清单
+#  原则：只忽略"可再生的垃圾"，其余（含 outputs / registries）全部纳入版本管理
+# ==========================================================
+
+# --- 临时实验场：调中文字体时产生的 290 个文件，约 13 MB ---
+/_texprobe/
+
+# --- 队号打码前的原始 OFFICIAL 输出备份（含真实队号，只留本地，不上传）---
+/_backup_official_raw/
+
+# --- Python 缓存与虚拟环境 ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- LaTeX 编译中间产物（可重新编译生成）---
+*.aux
+*.log
+*.out
+*.blg
+*.bcf
+*.run.xml
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.lof
+*.lot
+*.toc
+*.nav
+*.snm
+*.vrb
+
+# --- 系统与编辑器 ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

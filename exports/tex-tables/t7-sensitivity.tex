@@ -1,0 +1,60 @@
+% ============================================================
+%  灵敏度分析与稳健性表
+%  已实测项：ε 阈值（D013/D014）、ρ 曲线形态（D012）、ψ 可辨识性（D032/D033）、
+%            站位数与漏检率（D034/D035）
+%  待执行项：R_min / v / δ / N / 定向源占比 的多档扫描（方案已在假设 A04、§3.5 声明，
+%            但尚未运行）——必须显式标注"待执行"，不得以估计值充数（rl4）
+% ============================================================
+
+\begin{table}[H]
+  \centering
+  \caption{关键参数的灵敏度：已实测项}
+  \label{tab:sens-measured}
+  \small
+  \begin{tabular}{@{}p{0.14\textwidth}p{0.16\textwidth}p{0.36\textwidth}p{0.16\textwidth}@{}}
+    \toprule
+    参数 & 基准 / 扫描 & 指标响应（实测） & 结论 \\
+    \midrule
+    候选阈值 $\varepsilon$ & $\varepsilon_0=112.564806$ m；$\times0.6,\times1.0,\times1.4$ &
+    $A_{\mathcal{C}}=0\ \to\ 3.235333\times10^{6}\ \to\ 8.687889\times10^{6}$ m$^2$（单调不减）；$\times0.6$ 时候选区为空、最优 $B$ 退化至 $r=25$ m &
+    $\varepsilon_0$ 已逼近可行下界，取值稳健 \\
+    源距离 $\rho$ & $[5,1500]$ m、51 点网格；3 个代表 $B$ 点 &
+    $J_{\mathrm{diam}}(\rho)$ 在 $0/3$ 个算例上单峰；$\rho\to$ 小时出现无界（2/1/1 个网格点）；端点亦出现次大值 &
+    \textbf{不可剪枝}：必须全区间扫描（已改实现）\\
+    源侧视角差 $\psi$ & $30^\circ$--$180^\circ$（7 档，200 次蒙卡）&
+    残余朝向歧义 $0.4139/0.3306/0.2472/0.1667/$ \newline $0.0806/0.0250/0.0000$，与解析式 $(180^\circ-\psi)/360^\circ$ 一致（最大偏差 $2.8\times10^{-3}$）&
+    仅 $180^\circ$ 完全可辨识；正式复访取 $\psi\ge170^\circ$ \\
+    站位数 $m$ 与几何 & $7$ / $12$ / $46$ 站 &
+    定向源漏检率 $0.1950\ \to\ 0.0400\ \to\ 0.0000$；LSC 通过率 $0.461830\ \to\ 1.000000$ &
+    漏检率由\textbf{几何排布}而非站数决定，LSC 可作先验代理指标 \\
+    清除非单调性 & P2-a/P2-b/P2-c 与 $J_{\mathrm{area}}$ 最小解 &
+    三个策略的最优 $B$ 互不相同；$J_{\mathrm{area}}$ 最小解处 $d=2000$ m 远大于 $J_{\mathrm{diam}}$ 最优解 &
+    主/辅度量冲突（A07）：正文以主度量为准 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize 注：$\varepsilon$ 与 $\rho$ 两项的共同含义是「\textbf{不能用代价换精度、也不能用单峰
+  假设省算力}」：阈值过小会导致候选区为空（无可行解），$\rho$ 非单峰会使端点采样漏掉最坏情形。}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{关键参数的灵敏度：方案已声明、\textbf{尚未执行}（E1 演练项，表内不得填估计值）}
+  \label{tab:sens-pending}
+  \small
+  \begin{tabular}{@{}p{0.16\textwidth}p{0.18\textwidth}p{0.30\textwidth}l@{}}
+    \toprule
+    参数 & 基线 / 计划扫描 & 预期观测指标 & 状态 \\
+    \midrule
+    最坏接收半径 $R_{\min}$ & $1000$ m；$1000/1250/1500$ m & 覆盖率、环半径 $r_{\mathrm{ring}}^{*}$、$t_v^{\mathrm{tot}}$ & 待执行（E1）\\
+    移动速度 $v$ & $5$ m/s；$4.5/5.0/5.5$ m/s & $t_v^{\mathrm{tot}}$、请求次数、$\bar t_v$ & 待执行（E1）\\
+    示向度误差 $\delta$ & $1^\circ$；$1^\circ/2^\circ$ & $\operatorname{diam}\mathcal{D}$、清除成功率、漏检率 & 待执行（E1）\\
+    源总数 $N$ & $16$（演练）；$10/13/16$ & $t_v^{\mathrm{tot}}$ 的可扩展性、请求次数 & 待执行（E1）\\
+    定向源占比 & $5/16=0.3125$（演练）；$0/25\%/50\%$ & 漏检率、复访次数、$t_v^{\mathrm{tot}}$ & 待执行（E1）\\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize 注：上表五项均为 E1 演练测试（不限次）可完成项，须在 E2 正式测试前补齐；
+  其中 $R_{\min}$ 与 $\delta$ 是模型保证性结论所依赖的最坏情形参数，优先级最高。
+  \emph{本表只列计划，不含任何未实测数值。}}
+\end{table}

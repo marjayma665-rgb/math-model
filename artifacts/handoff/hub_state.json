@@ -1,0 +1,440 @@
+{
+  "version": 9,
+  "generatedAt": "2026-09-10",
+  "lock": {
+    "contest": "CUMCM（高教社杯）",
+    "problemId": "2026-B",
+    "stage": "S7",
+    "activeSubquestion": "问题1–4（范围已锁定，23 条交付物不裁剪）",
+    "allowedNextModule": "math-code",
+    "allowedNextModules": ["math-code（E1 演练测试 → E2 正式测试·硬日历关键路径；含 run_record 命令串可移植性整改 B-07）", "math-compliance（G-03 AI 使用披露 / G-04 匿名性与模板残留自查·无上游依赖）"],
+    "stageNote": "S0–S7 已完成（8/9）：S7 排版+渲染层已闭合（详见 revisionHistory 本轮）；S6 图表层已闭合——11 张正文图（11 矢量 PDF + 11 张 300 dpi PNG）、figure_evidence.csv 11 行全 pass、claim_ledger.csv 12 条全 verified，fg3/fg5 转通过。历史：S4 实现与 S5 数值诊断/结果冻结均已闭合——run_record 9 条 success、numerical_diagnostics 38 项、result_registry 26 条 frozen、math_verification 91 项、poc_registry 5 项通过。原 4 项 P1 中 B-01′（LSC 数值校验）、B-02（现实时间守卫）、B-04（验证设计执行与数值回写）经证据复核后**全部关闭**，仅 B-03（正式测试机会未使用）遗留。本轮（v4）经全台账审计新增 4 项阻塞，其中**最严重者为 B-05：论文段落层零落地**——paper/sections/ 11 节全部仍为 TODO 骨架（各 <1.4 KB），而 deliverable_matrix 曾把 paper 路径当作证据判 done，据此把交付物由「15 done」订正为「7 done / 8 wip / 8 pending」，最终门禁由 0/15 订正为 4/15、本轮再升至 6/15，就绪度 9% → 40% → 81%。本轮（v5）追加 S6 表格层（math-table）：符号/记法统一并产出规范符号表与全部三线表（详见 revisionHistory「S6 表格层（math-table）轮」）；随后追加 S7 摘要层（math-abstract）：00-abstract（摘要+关键词）与 00-statement（首页声明）成文，本轮（v6）由 math-latex 完成 S7 排版+渲染层：01–10 章节全部以本题素材落笔成文，main.tex 补全导言并修复代码 listing 断行，四遍 XeLaTeX+MiKTeX(BibTeX) 产出 exports/CUMCM2026B-paper.pdf（44 页，0 错误 / 0 缺字 / 0 未定义引用 / 无 ≥5pt 溢出），并产出最终视觉检查记录 artifacts/reports/final_visual_check.md；阶段 S6→S7，B-05 关闭。E2 正式测试结果表仍以「待填（E2）」占位，属 B-03。本轮（v7）由 math-consistency + math-review 完成 S8 两门禁主体：consistency_audit.csv 61 行（跨工件逐项比对，含摘要↔正文↔表图 三向直接比对，累计检出并就地修复 7 处不一致 A-37/A-38/A-39/A-53/A-54/A-55/A-56，残余未修复 N 项 = 0）、review_pass_items.csv 17 条 与 review_findings.csv 14 条（F-01…F-14；高 3/中 8/低 3，本轮登记为未修复并逐条给出精确订正建议）（覆盖六维评分，逐条含 judge_risk 书面回应），fg6/fg14/fg15 转通过（8/15→11/15），B-06 关闭，就绪度 86%→91%。注：S8 尚未整体完成（math-compliance 与 hub 终审待办），故 stage 仍记为最后完整闭合的 S7。"
+  },
+  "auditSnapshot": {
+    "takenAt": "2026-09-10",
+    "method": "对 artifacts/registries/*.csv 逐表计数并与 artifacts/handoff/hub_state.json、artifacts/registries/deliverable_matrix.csv、paper/、figures/、exports/ 实物逐项对账（rl7 断链检测）",
+    "source": {
+      "run_record.csv": 9,
+      "poc_registry.csv": 5,
+      "numerical_diagnostics.csv": 38,
+      "result_registry.csv": 26,
+      "math_verification.csv": 91,
+      "deliverable_matrix.csv": 23,
+      "claim_ledger.csv": 12,
+      "figure_evidence.csv": 11,
+      "review_findings.csv": 14,
+      "review_pass_items.csv": 17,
+      "consistency_audit.csv": 61,
+      "notation_table.csv": 65
+    },
+    "physical": {
+      "paper/sections/*.tex": "12 个文件全部成文（2.5–21 KB，无 TODO 残留）：00-abstract / 00-statement / 01-problem-restatement / 02-assumptions / 03-notation / 04-model / 05-solution / 06-validation / 07-sensitivity / 08-evaluation / 09-conclusion / 10-appendix；含定理与证明、11 张图引用、8 张三线表接线与附录两份代码 listing",
+      "paper/tables/": "8 张三线表 LaTeX 片段（t1-official-test / t2-drill-q3 / t3-mc-q3 / t4-drill-q4 / t5-key-results / t6-criterion / t7-sensitivity / t8-frozen-appendix）+ README.md 表格索引与硬性约定；已由 05/06/07/10 四节 \\input 接线",
+      "artifacts/handoff/notation_table.csv": "机器可读符号表 65 行（N001–N065，列 id/group/symbol/name_zh/unit/domain_or_value/replaces/note）",
+      "artifacts/reports/notation_audit.md": "符号审计报告：14 处冲突 C-01…C-14 的裁定与旧→新映射、结果表↔证据链对应、残余 R-01…R-05",
+      "artifacts/registries/consistency_audit.csv": "跨工件一致性审计 61 行（A-01…A-61）：正文↔result_registry、表格↔code/outputs 实测、hub↔各台账计数、figure↔figures/ 实体，并含摘要↔正文↔表图 三向直接比对（A-57…A-61）；累计检出 7 处不一致并就地修复（A-37/A-38/A-39/A-53/A-54/A-55/A-56），残余未修复 N 项 = 0",
+      "artifacts/registries/review_findings.csv": "最终稿风险发现 14 条（F-01…F-14；高 3 / 中 8 / 低 3），覆盖交付完整性、声明一致性、结果口径（外部效度）、数学正确性、表述与实现一致、因果归因、结论范围、参数依据与灵敏度、稳健性论证、合规与匿名性、站位物理可行性、复核展示性、跨工件口径、统计强度；逐条含 location / finding / evidence_ref / judge_risk / disposition",
+      "artifacts/registries/review_pass_items.csv": "评委视角审查通过项 17 行（R-01…R-17：在 R-01…R-10 十维基础上新增结论可复算、否证驱动、判据可执行、退化与边界处理、关键约束内嵌、合规隔离、图表证据链七维），逐条含 judge_risk 书面回应",
+      "paper/main.tex": "定稿导言：ctexart 12pt A4 + graphicspath + \\onehalfspacing + listings 代码样式（Cambria Math 符号字体 / literate 断行修复）；四遍 XeLaTeX+MiKTeX(BibTeX) 编译通过",
+      "figures/": "正文图 11 张（FIG-01…FIG-11：11 矢量 PDF + 11 PNG 300 dpi）+ README.md 图表清单；figure_evidence.csv 11 行 visual_check=pass",
+      "exports/": "已交付 CUMCM2026B-paper.pdf（44 页）+ main.tex + tex-sections/*.tex + tex-tables/*.tex + refs.bib；仍缺正式测试结果表与模拟器日志（B-03）",
+      "code/tests/": "poc_contract.py / poc_timing_example.py / poc_geometry.py / poc_guard.py / verify_formulas.py",
+      "code/reproduce_all.py": "接线可用（--dry-run 重放 9/9 条 success 记录）；但命令串含本机绝对路径"
+    }
+  },
+  "adjudications": [
+    {
+      "id": "Q2",
+      "item": "问题1 定位区域在检测点数量大于 2 时的构造规则",
+      "decision": "采纳候选 A：各检测点示向度 ±1° 楔形误差带的交集 D = ∩ᵢ Wᵢ",
+      "basis": "① 与正文图 2「两条示向度 ±1° 误差边界所围红色四边形」的语义一致；② 集员（有界误差）范式下，可行集就是满足全部量测约束的状态集合，即交集；③ 每个楔形是两半平面之交故为凸集，D 必凸，直径即凸多边形直径，旋转卡壳 O(n) 可直接适用。",
+      "rejected": "候选 B（全部交点构成的凸包）：凸包是交集的超集，会把物理上不可能的位置计入区域，系统性高估不确定度，与「误差落在 ±1° 内」的物理含义不符。",
+      "downstream": "D1-01 / D1-02 / D1-03 / D2-01 / 问题3-4 定位子程序",
+      "decidedAt": "2026-09-10"
+    },
+    {
+      "id": "Q3",
+      "item": "问题1 定位区域直径取外接多边形还是内接多边形",
+      "decision": "两者皆不采纳；采用「精确可行集」口径，即两条示向度 ±1° 误差边界所围的精确区域（Q2 的交集 D）",
+      "basis": "外接/内接是实现层近似，而本题的误差边界本身已给出精确约束；用精确可行集可避免近似口径带来的额外假设，且与 D1-03 的覆盖性判定严格衔接。",
+      "rejected": "外接多边形（高估区域，使覆盖判定趋于乐观）；内接多边形（低估区域，使覆盖判定趋于悲观）",
+      "downstream": "D1-01 / D1-02 / D1-03",
+      "decidedAt": "2026-09-10"
+    },
+    {
+      "id": "Q4",
+      "item": "问题1「以直径为直径的圆能否覆盖定位区域」的判定标准",
+      "decision": "采用充要条件判定：设 d = diam(D)、R* 为 D 的最小覆盖圆半径，则覆盖成立 ⟺ R* = d/2；并须给出证明与明确反例",
+      "basis": "R* ≥ d/2 恒成立（直径点对迫使任何覆盖圆半径不小于 d/2）；故覆盖成立等价于等号成立。Jung 定理给出上界 R* ≤ d/√3，故 R*/d ∈ [1/2, 1/√3]，一般情形覆盖不成立；边长 d 的等边三角形即最小反例（外接圆半径 d/√3 > d/2）。S4 已在 5000 个随机凸多边形上复算，不一致数为 0（numerical_diagnostics.csv D004）。",
+      "rejected": "仅给数值观察或仅答「能/不能」而不给充要条件（不满足 MQ-12 与交付物 D1-03 的验收口径）",
+      "downstream": "D1-03",
+      "sourceRef": "research_brief.md §2.4（S04 Welzl / S06 Jung 定理）",
+      "decidedAt": "2026-09-10"
+    },
+    {
+      "id": "Q5",
+      "item": "问题2「较好的定位效果」的量化度量",
+      "decision": "主度量 = 定位区域直径 d(B) = diam(D(B))；辅度量 = 定位区域面积 a(B) = area(D(B))；两者均须报告",
+      "aggregation": "源在首条示向度方位线上的距离 ρ 未知，度量按最坏情形（minimax）聚合：J(B) = max_{ρ ∈ [0, R_max]} d(D(B, ρ))，R_max = 1500 m。不采用期望值聚合——期望聚合需要引入误差分布假设，与 Q9「误差单点固定、不可平均」矛盾（触犯 rl2）。",
+      "basis": "① 与问题1 的交付物 D1-01/D1-02 同源，不引入第二套几何量，降低跨工件数值矛盾风险（rl7）；② 直径直接衔接 D1-03 的覆盖性判定（R* ≤ d/2），使问题1 与问题2 形成闭环；③ 面积对「细长区域」的交会角更敏感，作为稳健性对照强制报告，防止单一度量导致的结论偏差。",
+      "stop": "若 S3 发现最坏情形聚合退化（例：argmin 与 ρ 无关，或度量随 ρ 发散），须回 hub 重新裁定聚合口径，不得自行改口径",
+      "downstream": "D2-01 / D2-02 / D2-04",
+      "s4Note": "S4 已按此口径落地：P2-a/P2-b/P2-c 三策略最优 B 互不相同（D015）；ρ 单峰性假设被数值否证（D012），已改为全区间扫描、不做单峰剪枝。",
+      "decidedAt": "2026-09-10"
+    },
+    {
+      "id": "Q7",
+      "item": "问题3「确保全部清除」与时间上限是否冲突、是否需分级降级",
+      "decision": "解除该冲突项。严格全清除为硬约束，不降级、不放弃任何干扰源；平均定位清除时间为效率度量而非优化目标",
+      "basis": "原冲突源于把现实 1200 s 误当作虚拟时间预算。经附件1 §2.5 与附件2 §4.5 原文复核，题目存在两条独立时钟：虚拟时钟上限 360000 s、现实程序运行时钟上限 1200 s。虚拟耗时不在现实中等待，故虚拟预算宽松（S4 实测演练 t_v = 6879.9 s / 混合源 12853.0 s，占上限约 2%–4%）。",
+      "rejected": "分级降级（保底清除数量优先）——会使「确保全部清除」沦为概率陈述，与 MQ-10 冲突",
+      "downstream": "D3-01 / D4-02 / sd2 措辞",
+      "decidedAt": "2026-09-10"
+    },
+    {
+      "id": "Q14",
+      "item": "问题3/4 的「完成任务的时间越短越好」与表 1 的「平均定位清除时间」指虚拟时间还是程序运行时间",
+      "decision": "采纳候选 A：一切效能指标（总时间、平均定位清除时间、策略优劣排序）以虚拟时间 t_v 为准；现实程序运行时间为合规硬上限（≤1200 s），在表 1 中按实测填写",
+      "basis": "附件2 §4.5 原文「机器狗成功调用 /enter 后开始计算最长20分钟的程序运行时间……虚拟世界限时为360000秒」；附件2 编程注意事项原文「每次检测增加的 5 秒是虚拟耗时，现实中不需要等待 5 秒」。二者是量纲相同但语义完全不同的两条时钟，题面「完成任务」在虚拟世界语境下即虚拟时间。",
+      "downstream": "问题3/4 目标函数、表 1 口径、全部策略优劣排序",
+      "decidedAt": "2026-09-10"
+    },
+    {
+      "id": "Q15",
+      "item": "问题2「第二检测点候选区域」的表述口径",
+      "decision": "定义为效果度量的水平集 C_ε = {B : J(B) ≤ ε}，叠加可探测约束（距离按 Q5 最坏情形口径施加）；ε 由 S3 依 baseline 选定并强制做灵敏度分析",
+      "basis": "水平集口径可直接给出解析不等式或可计算的等值线，满足 MQ-14「不接受仅一张示意图」；且与 Q5 的主度量天然衔接。",
+      "rejected": "后验并集口径（要求对全部与首条示向度相容的源位置都可探测）——过严，解集可能退化为空或不可解析",
+      "stop": "ε 属脆弱参数，S3 必须给出 ±20% 扰动下的候选区域变化（rl5）",
+      "downstream": "D2-03",
+      "s4Note": "S4 已标定 ε₀ = 112.564806 m（判据：C_ε 非空 + 劣化≥20% + 覆盖≥10%），并完成 ×0.6/×1.0/×1.4 灵敏度（D013/D014）；实测扰动步长为 ±40%（强于 rl5 要求的 ±20%）。",
+      "decidedAt": "2026-09-10"
+    },
+    {
+      "id": "Q16",
+      "item": "演练测试结束后界面显示的真值（干扰源总数、全向与定向数量）可否使用",
+      "decision": "仅演练阶段可用于校准与自查；正式测试不得以任何形式依赖该信息；正文若引用须显式标注来源为演练测试",
+      "basis": "附件1 原文「演练测试结束后，界面可以显示本局干扰源总数、全向干扰源数量和定向干扰源数量。正式测试在任何界面和完成提示中都不显示这些案例真值。」",
+      "downstream": "问题3/4 策略、D3-03 / D4-03 统计值、论文措辞合规",
+      "decidedAt": "2026-09-10"
+    }
+  ],
+  "resolvedBlockers": [
+    {
+      "id": "B-00（已撤回）",
+      "desc": "原 P0：时间预算可行性未论证 —— 「20 min = 1200 s；扣除检测与清除后移动预算约 1000 s ⇒ 总路径长度须 ≤ 5 km」",
+      "resolution": "前提错误，整条撤回。hub 独立提取附件原文复核（附件2 编程注意事项：「每次检测增加的 5 秒是虚拟耗时，现实中不需要等待 5 秒」；附件2 §4.5「虚拟世界限时为360000秒」；附件1 §2.5「机器狗在虚拟世界中的活动时长上限为100小时」），确认题目存在两条独立时钟，现实 1200 s 不构成虚拟时间预算。原「5 km 上界」已在 problem_brief.md §9.2 与 model_quality_review.md §5 同步删除，避免跨工件数值矛盾（rl7）。",
+      "replacedBy": "Q14（已裁定）+ B-02（现实程序运行守卫，已于 v4 关闭）",
+      "resolvedAt": "2026-09-10"
+    },
+    {
+      "id": "B-01（原 P1）",
+      "desc": "问题1 定位区域在检测点 >2 时的构造规则未裁定",
+      "resolution": "已裁定，见 adjudications Q2 / Q3",
+      "resolvedAt": "2026-09-10"
+    },
+    {
+      "id": "G-01（原 —）",
+      "desc": "MQ-01 … MQ-20 全部未满足（当时无模型实体）",
+      "resolution": "已解除：MQ-01…MQ-19 满足；MQ-20 判据满足且数值校验已完成（见 B-01′ 关闭记录）。条款侧映射：G-04 ↔ B-01′、G-06 ↔ B-02、G-05/G-07 ↔ B-04",
+      "resolvedAt": "2026-09-10"
+    },
+    {
+      "id": "B-01′（原 P0 → P1，v4 关闭）",
+      "desc": "问题4 定向源「不漏源」的 LSC 判据已证明，但数值校验通过率未知；「确保全部干扰源被清除」缺证据层支撑",
+      "resolution": "**已关闭**。关闭条件为「S4 在 ≥2×10⁴ 网格点上校验 LSC，通过率 = 100%」，实测满足：推荐三环 46 站位设计在 21601 个网格点上**通过率 1.000000、未通过 0 点**（result_registry.csv RES031 / numerical_diagnostics.csv D031 / R04_q4_search）。判据自检另由 POC-05 与 D044 双重留痕。同时保留一条**否定性证据**：基线两环 12 站位通过率仅 0.461830（RES030 / D030），该设计被正确否决。据此，MQ-20 由「部分满足」升级为**满足**，model_handoff.md §6.3 的措辞约束（问题4 之前不得写「确保全部清除」）**解除**。",
+      "evidence": "result_registry.csv RES030/RES031；numerical_diagnostics.csv D030/D031/D044；code/src/lsc.py + R04_q4_search；model_handoff.md §4.2/§7",
+      "residualNote": "该保证成立的前提是：巡游确实遍历设计的 46 个站位（RES036 复访次数 = 0 已符合）、且按最坏情形取 R_min = 1000 m（比真实 R ∈ [1000,1500] 更保守）。上述前提已在 assumptions.md A13 显式声明。",
+      "resolvedAt": "2026-09-10"
+    },
+    {
+      "id": "B-02（原 P1，v4 关闭）",
+      "desc": "现实程序运行时间守卫缺失：/enter 后 1200 s（与 25 分钟窗口截止取较早者）为硬上限，超时自动退出并标记「超时退出」计入成绩",
+      "resolution": "**已关闭**。实现层已落地：code/src/guard.py 提供基于 /enter 返回值的预算来源与 min(预算, 1200) 截断判据，并由 q3_search.py / q4_search.py 主循环调用（代码内检索 remaining_real_duration_s 命中 simulator.py / robot.py / guard.py / q3_search.py）；单测 POC-04 用例 14/14 断言通过（numerical_diagnostics.csv D043 / poc_registry.csv POC-04，含「扫描 2 站位后强制降级」的回放 D025）。",
+      "evidence": "code/src/guard.py；code/tests/poc_guard.py；numerical_diagnostics.csv D025/D043；poc_registry.csv POC-04",
+      "residualNote": "残留观察项（P2，不阻塞）：正式测试时须用真实 remaining_real_duration_s 复验一次「余量不足即降级」的路径，不得仅依赖本地模拟器。",
+      "resolvedAt": "2026-09-10"
+    },
+    {
+      "id": "B-04（原 P1，v4 关闭）",
+      "desc": "S3 的全部验证设计（MQ-05）尚无一执行；模型中的推论性数值均为纸面估算，按 rl4 不得进正文",
+      "resolution": "**已关闭**。验证设计已逐项执行并落盘：run_record.csv 9 条 status=success（POC-01…POC-05 + R01…R04）；numerical_diagnostics.csv 38 项（35 通过 / 3 否证型，见 counts 语义说明）；result_registry.csv 26 条全部 verified=Y 且 frozen；math_verification.csv 91 项（90 通过 / 1 项 P2）。原纸面估算全部被可复现值替代：ρ* = 1122.9558 m（原 1122.9）、t_v = 6879.9 s（原阶段 I≈2181 s）、d_gate = 34.6410 m（原 40 m）、上界 832 s 已按 V16 订正。model_handoff.md §7 逐条记录了 5 项 S3 P1（V08/V09/V10/V16/V41）的就地闭合。",
+      "evidence": "artifacts/registries/run_record.csv；numerical_diagnostics.csv；result_registry.csv；math_verification.csv；model_handoff.md §7",
+      "resolvedAt": "2026-09-10"
+    },
+    {
+      "id": "rl7-drift（v4 检出并闭合）",
+      "desc": "跨工件断链：hub_state.json v3 仍停在「阶段 S3 / counts 全 0 / 交付物全 wip / 4 项 P1」，与实物严重不符——result_registry 已有 26 条 frozen、deliverable_matrix 有 15 条 done、math_verification 已由 53 条增至 91 条；且 js/data.js 的 HUB_ARTIFACT 快照为第三个过期副本",
+      "resolution": "本轮逐表对账后全部对齐：stage S3→S5、counts 由全 0 改为实测值、交付物按四类齐备口径重估为 7 done / 8 wip / 8 pending、B-01′/B-02/B-04 关闭、revisionHistory 补记 S4/S5 轮。**新增 auditSnapshot 段作为取数凭证**，使 counts 可由台账复算而不再依赖人工转录。js/data.js 的过期快照单独登记为 B-08（P2）待用户处置。",
+      "resolvedAt": "2026-09-10"
+    }
+  ],
+  "revisionHistory": [
+    {
+      "at": "2026-09-10",
+      "round": "S0–S1 范围锁定",
+      "by": "math-hub",
+      "what": "锁定竞赛/题号/四问范围、23 条交付物、15 条统一术语、13 条红线；首轮阻塞与门禁登记",
+      "artifacts": ["problem_brief.md", "deliverable_matrix.csv", "hub_state.json", "dag.md", "model_quality_review.md"]
+    },
+    {
+      "at": "2026-09-10",
+      "round": "S2 枢纽裁定",
+      "by": "math-hub",
+      "what": "8 项裁定（Q2/Q3/Q4/Q5/Q7/Q14/Q15/Q16）；独立复核并撤回原 P0（时间预算前提不成立）；否决 research_brief 把 gates.budget 改为 ok 的建议",
+      "artifacts": ["hub_state.json", "problem_brief.md", "model_quality_review.md", "research_brief.md", "dag.md"]
+    },
+    {
+      "at": "2026-09-10",
+      "round": "S3 同步轮",
+      "by": "math-hub",
+      "what": "① 阶段 S2→S3、allowedNextModule math-model→math-code、就绪度 4%→9%；② 原 P0「定向源完备性论证缺失」→ 判据已给出并证明，降级为 P1（B-01′）；③ 新增 P1 B-04（S3 验证设计全部未执行）；④ 交付物 10 条 pending→wip，与 deliverable_matrix.csv 对齐；⑤ 补记 G-01 解除；⑥ 修复 problem_brief.md / model_quality_review.md 残留的 S2 状态（rl7 断链）",
+      "artifacts": ["hub_state.json", "problem_brief.md", "model_quality_review.md", "deliverable_matrix.csv", "dag.md"]
+    },
+    {
+      "at": "2026-09-10",
+      "round": "N9 核验轮",
+      "by": "math-verifier",
+      "what": "对 model_handoff.md / assumptions.md 做公式、量纲、边界情形、约束与可行性措辞核验，并回源核验题面常数；产出 math_verification.csv 首版 53 条（通过 39 / P1×5 / P2×9 / 无 P0），5 项 P1（V08/V09/V10/V16/V41）待修",
+      "artifacts": ["math_verification.csv", "dag.md", "model_quality_review.md"]
+    },
+    {
+      "at": "2026-09-10",
+      "round": "S4 实现与 S5 冻结轮",
+      "by": "math-code + math-verifier",
+      "what": "① 落地 code/src 全部模块（含 guard.py 现实时间守卫）与 code/tests 5 个 PoC；② 跑出 run_record 9 条 success；③ 数值诊断 38 项（3 项否证型：D012 ρ 非单峰、D030 基线两环不满足 LSC、D051 两站 R* 不达标）；④ 冻结 result_registry 26 条；⑤ model_handoff.md §7 回写并闭合 5 项 S3 P1；⑥ math_verification.csv 由 53 条扩至 91 条",
+      "artifacts": ["code/src/*", "code/tests/*", "run_record.csv", "numerical_diagnostics.csv", "result_registry.csv", "math_verification.csv", "poc_registry.csv", "model_handoff.md"]
+    },
+    {
+      "at": "2026-09-10",
+      "round": "v4 全台账审计轮（本轮）",
+      "by": "math-hub",
+      "what": "① **检出 5 类跨工件断链**并以实物为准全部订正（阶段、counts、交付物状态、门禁、阻塞）；② **交付物按「模型+算法+结果+论文段落」四类齐备口径重估**：paper/sections/ 11 节被证实全为 TODO 骨架，故由 15 done 订正为 7 done / 8 wip / 8 pending；③ 关闭 B-01′/B-02/B-04（均给出可复算证据）；④ 新增 B-03 保留 + 新增 B-05（论文段落层零落地）、B-06（证据链台账空缺）、B-07（合规类未启动 + 复现路径含本机用户名）、B-08（面板快照过期）；⑤ finalGate 由 0/15 改为**逐条可审计的 4/15**并列出未通过原因；⑥ 就绪度 9% → 40%（按锁定的 readinessFormula 复算）；⑦ 新增 auditSnapshot 段固化取数凭证；⑧ paperReadyConclusions 由空填充为 12 条、candidateOnly 由 4 条清理为 2 条",
+      "artifacts": ["hub_state.json", "deliverable_matrix.csv", "problem_brief.md", "dag.md", "model_quality_review.md"]
+    },
+    {
+      "at": "2026-09-10",
+      "round": "S6 图表层闭合轮（上一轮）",
+      "by": "math-figure + math-code",
+      "what": "① 落地 code/make_figures.py 与 chart-templates/paper_style.py，产出正文图 11 张（FIG-01…FIG-11：11 矢量 PDF + 11 张 300 dpi PNG）；② figure_evidence.csv 由 0 行填至 11 行（全部绑定 claim_id 与 result_ref、visual_check=pass）；③ claim_ledger.csv 由 0 行填至 12 行（PR-01…PR-12 全部 verified=Y 并绑定冻结来源，tier 口径 T1 主结论 / T2 方法性）；④ 新增 figures/README.md 图表清单与声明绑定约定；⑤ 门禁 fg3/fg5 转通过（4/15 → 6/15），stage S5→S6，就绪度 40% → 81%；⑥ 登记 math-code 待办：C_eps_contour.csv 实为单位圆（r≡1）、未写出等值线，图 5 改由 B_scan.csv 现场取水平集",
+      "artifacts": ["figures/*.pdf", "figures/*.png", "figures/README.md", "figure_evidence.csv", "claim_ledger.csv", "hub_state.json"]
+    },
+    {
+      "at": "2026-09-10",
+      "round": "S6 表格层（math-table）轮（本轮）",
+      "by": "math-table",
+      "what": "① **符号/记法统一**：审计出 14 处冲突（C-01…C-14）并逐条裁定为唯一规范记法，旧↔新映射见 artifacts/reports/notation_audit.md 第三节；② **符号表**：paper/sections/03-notation.tex 由 TODO 骨架改写为 4 组分组三线表（集合/区域、参数/常量、决策/状态、指标/判据）+ 记法约定，成为全文唯一权威；机器可读副本 artifacts/handoff/notation_table.csv（65 条 N001–N065，含 replaces 列）；③ **结果表**：新建 paper/tables/ 8 张三线表（t1 官方格式待填 E2、t2 问题3演练+守卫降级、t3 蒙卡30次、t4 问题4演练+漏检率对照、t5 逐问关键结果、t6 判据对照、t7 灵敏度、t8 冻结全表 longtable）+ README 索引与硬性约定；④ **接线**：05/06/07/10 四节 \\input 对表；⑤ **覆盖度**：26 条冻结结果 26/26、38 项诊断 38/38 在表中全覆盖；⑥ **记法裁定**：C-12 判定 status=frozen ∧ verified=Y 即论文级（paper-ready），与 main.tex/code README 口径对齐；⑦ **冻结数据零改动**：result_registry 的 value/status/verified 未改，metric 旧记法保留以保证逐字可复算（映射读取）；⑧ 登记残余 R-01…R-05（图注 / paper_ready 列 / 5 项灵敏度扫描 / E2 数据 / 历史工件旧文本）；⑨ 同步 model_handoff.md §0.2 内联记法表为指针 + 废弃记法约定表",
+      "artifacts": ["paper/sections/03-notation.tex", "paper/tables/t1-official-test.tex", "paper/tables/t8-frozen-appendix.tex", "paper/tables/README.md", "artifacts/handoff/notation_table.csv", "artifacts/reports/notation_audit.md", "paper/sections/05-solution.tex", "paper/sections/06-validation.tex", "paper/sections/07-sensitivity.tex", "paper/sections/10-appendix.tex", "artifacts/handoff/model_handoff.md", "hub_state.json"]
+    },
+    {
+      "at": "2026-09-10",
+      "round": "S7 摘要层（math-abstract）轮（本轮）",
+      "by": "math-abstract",
+      "what": "① 撰写摘要 paper/sections/00-abstract.tex（背景 1 句 → 问题一~四各 1 段 → 结论，每问带冻结数字）；② 关键词 5 个（交会定位 / 最小覆盖圆 / 局部环绕判据 / 序贯决策 / 干扰源搜索与清除）；③ 新建首页声明 paper/sections/00-statement.tex（诚信 / 匿名 / 可追溯可复现 / 计时口径 / AI 披露位置指引五条）；④ 正文标题更新为「交会定位与覆盖巡游的干扰源清除策略优化」并由 main.tex 于标题页前 \\input{00-statement}；⑤ **纪律**：摘要每个数字逐条对应 paperReadyConclusions PR-01…PR-12 与 result_registry/result 冻结行，未引入任何未冻结值；E2 正式测试结果表以「随附提交」表述，不编造数据；全文无 candidate/待定 措辞（rl12）；⑥ 据此 B-05 的写作层残余由「零落地」收窄为「已落地 03-notation / 00-abstract / 00-statement，余 04-model 等分段未落笔」",
+      "artifacts": ["paper/sections/00-abstract.tex", "paper/sections/00-statement.tex", "paper/main.tex", "hub_state.json"]
+    },
+    { "at": "2026-09-10", "round": "S7 排版与渲染层（math-latex）轮（本轮）", "by": "math-latex", "what": "① 正文成文：01–10 全部章节以本题素材落笔（定理与证明、11 图引用、8 表接线、附录代码 listing），paper/sections/ 12 文件均非骨架（2.5–21 KB）；② 排版定稿：main.tex 补全导言（graphicspath、\\allowdisplaybreaks、页码、listings 样式 + Cambria Math 符号字体 + literate 断行修复），并清除表格 markdown 残留（t5 注记改 \\texttt+sloppy、t7 改 \\textbf）；③ 工具链修复：MiKTeX FNDB 重建、缺失宏包安装、l3backend/l3kernel 更新与格式重 dump，消除 xeCJK 回退与 g__pdf_backend_object_int 冲突；④ 渲染：四遍 XeLaTeX + BibTeX 产出 44 页 PDF（0 错误 / 0 缺字 / 0 未定义引用 / 最大溢出 4.42pt，无 ≥5pt），exports/ 同步交付 PDF + 全部 .tex + refs.bib；⑤ 视觉检查记录 artifacts/reports/final_visual_check.md；⑥ 台账同步：交付物 7 done/8 wip/8 pending → 16 done/0 wip/7 pending，fg2 与 fg7 转通过（6/15→8/15），就绪度 81%→86%，B-05 关闭", "artifacts": ["paper/main.tex","paper/sections/*.tex","paper/tables/t5-key-results.tex","paper/tables/t7-sensitivity.tex","exports/CUMCM2026B-paper.pdf","exports/main.tex","exports/tex-sections/","exports/tex-tables/","exports/refs.bib","artifacts/reports/final_visual_check.md","artifacts/registries/deliverable_matrix.csv","hub_state.json"] },
+    { "at": "2026-09-10", "round": "S8 一致性与评委审查（math-consistency + math-review）轮（本轮）", "by": "math-consistency + math-review", "what": "① 产出 consistency_audit.csv 52 行（A-01…A-52）：正文↔result_registry（26 条冻结值）、表格↔code/outputs 实测过程量（R02/R03/R04 summary.json）、hub↔各台账计数、figure_evidence↔figures/ 实体四类逐项比对；② 检出并**就地修复 3 处正文内部数值/公式不一致**：A-37（08-evaluation「额外虚拟时间约 2.5e3 s」→ 6.0e3 s，实为 12853.0−6879.9=5973.1 s；原 2.5e3 系误引 model_handoff §4.2 的两环解析估算）、A-38（07-sensitivity 与 tables/t7-sensitivity「与理论 1−ψ/180° 一致」→ 解析式 (180°−ψ)/360°，与 V87 及摘要一致）、A-39（00-abstract 最坏情形 ρ 域 [0,1500] → [5,1500]，与 A5 及 eq:worst 一致）；残余未修复 N 项 = 0；③ 产出 review_pass_items.csv 10 行（R-01…R-10），覆盖假设合理性/模型选择/算法正确性/参数标定/结果可信度/稳健性/否证诚实性/完备性/时间口径/可复现与匿名十维，逐条含 judge_risk 书面回应；④ 修改后四遍 XeLaTeX+MiKTeX(BibTeX) 重编译（44 页，0 错误 / 0 缺字 / 0 未定义引用 / 0 Overfull）并回同步 exports/（PDF + 全部 .tex + refs.bib）；⑤ 台账同步：fg6/fg14/fg15 转通过（8/15→11/15），B-06 关闭，就绪度 86%→91%，auditSnapshot.source 两表由 0 更新为 52/10", "artifacts": ["artifacts/registries/consistency_audit.csv","artifacts/registries/review_pass_items.csv","paper/sections/08-evaluation.tex","paper/sections/07-sensitivity.tex","paper/sections/00-abstract.tex","paper/tables/t7-sensitivity.tex","exports/CUMCM2026B-paper.pdf","exports/tex-sections/","exports/tex-tables/","hub_state.json"] },
+    { "at": "2026-09-11", "round": "S8 一致性轮（math-consistency 复核扩展：摘要↔正文↔表图 三向比对）", "by": "math-consistency", "what": "① consistency_audit.csv 由 52 行扩展至 61 行：新增摘要↔正文↔表图 三向直接比对（A-57 问题一 d/R*/2R*/d、A-58 三策略最优第二检测点、A-59 问题三 t_v、A-60 问题四 LSC/漏检率/t_v、A-61 清除门限）与本次新检出项（A-53…A-56）；② 新检出并就地修复 4 处不一致：A-53（04-model 图 3 图注「判据量 2R*/d 右端 √3≈1.732」→「2/√3≈1.1547」，与 Jung 界 R*/d≤1/√3 及 math_verification V23 一致）、A-54+A-55（06-validation 与 tables/t6-criterion 的 ψ 正式复访阈值「≥150°」→「≥170°」，与摘要及 04/05/07/09/t7/D033/V67/PR-12 统一）、A-56（05-solution 为 P2-b 补入 J_diam=360.146076 m，使摘要/正文/表图同一位次口径一致；t5 已给 785.146=360.146+5×85）；③ 同步上游口径：artifacts/handoff/model_handoff.md §4.1（两处）与 code/src/q4_search.py（docstring 两处 + 运行期提示一处）的 ψ 阈值统一为 ≥170°，numerical_diagnostics.csv D037 的 method 列同步；④ 四遍 XeLaTeX+MiKTeX(BibTeX) 重编译（44 页，0 错误 / 0 缺字 / 最大 Overfull 4.42pt 且无 ≥5pt / 0 未定义引用）并回同步 exports/（PDF + 全部 .tex）；⑤ 残余未修复 N 项 = 0，门禁与就绪度维持 11/15 与 91%", "artifacts": ["artifacts/registries/consistency_audit.csv","paper/sections/04-model.tex","paper/sections/05-solution.tex","paper/sections/06-validation.tex","paper/tables/t6-criterion.tex","artifacts/registries/numerical_diagnostics.csv","artifacts/handoff/model_handoff.md","code/src/q4_search.py","exports/CUMCM2026B-paper.pdf","exports/tex-sections/","exports/tex-tables/","hub_state.json"] },
+    { "at": "2026-09-11", "round": "S8 评委视角审查（math-review 最终稿风险审查）", "by": "math-review", "what": "① 新增 artifacts/registries/review_findings.csv 14 条（F-01…F-14；高 3 / 中 8 / 低 3），dimension 覆盖交付完整性、声明一致性、结果口径（外部效度）、数学正确性、表述与实现一致、因果归因、结论范围、参数依据与灵敏度、稳健性论证、合规与匿名性、站位物理可行性、复核展示性、跨工件口径、统计强度；每条含 location / finding / evidence_ref / judge_risk / disposition；② review_pass_items.csv 由 10 行扩至 17 行（新增 R-11 结论可复算、R-12 否证驱动、R-13 判据可执行、R-14 退化与边界处理、R-15 关键约束内嵌、R-16 合规隔离、R-17 图表证据链）；③ 三条高危（可复算判定、均未修复且依赖外部资源）：F-01 表 1/表 2 正式测试数据全空（D3-04/D3-05/D4-04/D4-05 pending，且中止亦消耗次数）、F-02 摘要与首页声明以完成时断言尚未产出之物（正式测试结果表 / 模拟器日志 / AI 披露 G-03）、F-03 全部数值出自自研忠实引擎（simulator.py 的 Arena + robot.py 的 LocalTransport，进程内）而论文 12 节与 22 条假设中 0 处声明该口径（官方模拟器未参与端到端验证，仅有 POC-02 计时一致性）；④ 一处确定的数学表述错误：F-04 把 Jung 界方向写反（t5 表注 / t6 表注 / numerical_diagnostics D053 作「d ≤ √3R*」，应为「R*/d ≤ 1/√3，等价 d ≥ √3R*」），与 04-model 式 eq:jung 及 q3_search.py L87、L122–124 的实现（d+1e-9 ≥ √3·r_star）自相矛盾；⑤ 八条中危含 F-05（图 9 图注「同一 16 源场景重复 30 次」与 random_scenario(n, seed+1000+k) 的独立随机布局实现不符）、F-06（12853.0−6879.9=5973.1 s 被归因于 LSC 保证，实为站位数 7→46 与源构成 16 全向→16 含 5 定向的联合效应）、F-07（LSC「充要」未带最坏情形 R≡R_min 限定）、F-08（问题二权重 λ=v=5 m·s⁻¹ 未做灵敏度、且不在第七章五档待执行清单内）、F-09（以水平集面积对 ε 单调不减这一定义性质充当稳健性证据）、F-10（run_record.csv 9 行 command 含 C:\\Users\\32645\\… 本机路径与用户名，与匿名性声明冲突，B-07）、F-11（问题四外环 1850 m 超出赛区半径 1800 m 且未说明可行性）；⑥ 三条低危：F-12（问题一唯一展示算例为近平行退化构型 d=7986.178952 m、2R*/d=1.000000，摘要层易被误读）、F-13（摘要给 J_diam=360.146076 m 而结论对 P2-b 只给 obj=785.146076 m，同一位次口径不一）、F-14（P95 与「清除率恒 1.0000」仅基于 30 次重复、未给区间估计）；⑦ 本轮不改动正文与既有台账（审查仅登记），精确订正建议全部写入 disposition，建议路由：math-latex / math-consistency（F-02/F-04/F-05/F-06/F-07/F-13 文本与台账）、math-compliance（F-10 与 G-03）、math-code（F-01，依赖 E2 正式测试）；⑧ 门禁与就绪度维持 11/15 与 91%（fg14 由 10 行扩至 17 行仍通过）", "artifacts": ["artifacts/registries/review_findings.csv","artifacts/registries/review_pass_items.csv","artifacts/handoff/hub_state.json"] }
+  ],
+  "deliverables": [
+    { "id": "D1-01", "sub": "问题1", "deliverable": "交会定位法计算多边形定位区域直径的算法", "status": "done" },
+    { "id": "D1-02", "sub": "问题1", "deliverable": "定位区域多边形的构造定义与直径度量说明", "status": "done" },
+    { "id": "D1-03", "sub": "问题1", "deliverable": "以直径为直径的圆能否覆盖定位区域的判定", "status": "done" },
+    { "id": "D1-04", "sub": "问题1", "deliverable": "算法伪代码与复杂度分析", "status": "done" },
+    { "id": "D1-05", "sub": "问题1", "deliverable": "小规模算例与独立方法比对验证", "status": "done" },
+    { "id": "D2-01", "sub": "问题2", "deliverable": "定位效果度量定义", "status": "done" },
+    { "id": "D2-02", "sub": "问题2", "deliverable": "第二检测点选择策略", "status": "done" },
+    { "id": "D2-03", "sub": "问题2", "deliverable": "第二检测点候选区域", "status": "done" },
+    { "id": "D2-04", "sub": "问题2", "deliverable": "策略有效性数值验证", "status": "done" },
+    { "id": "D3-01", "sub": "问题3", "deliverable": "机器狗自动搜索定位及清除策略", "status": "done" },
+    { "id": "D3-02", "sub": "问题3", "deliverable": "搜索与清除算法及程序实现", "status": "done" },
+    { "id": "D3-03", "sub": "问题3", "deliverable": "演练测试统计值", "status": "done" },
+    { "id": "D3-04", "sub": "问题3", "deliverable": "三次正式测试结果表", "status": "pending" },
+    { "id": "D3-05", "sub": "问题3", "deliverable": "三次正式测试模拟器日志文件", "status": "pending" },
+    { "id": "D4-01", "sub": "问题4", "deliverable": "定向干扰源识别与 no_signal 三分支判别策略", "status": "done" },
+    { "id": "D4-02", "sub": "问题4", "deliverable": "全向与定向混合的检测与清除策略及算法", "status": "done" },
+    { "id": "D4-03", "sub": "问题4", "deliverable": "演练测试统计值", "status": "done" },
+    { "id": "D4-04", "sub": "问题4", "deliverable": "三次正式测试结果表", "status": "pending" },
+    { "id": "D4-05", "sub": "问题4", "deliverable": "三次正式测试模拟器日志文件", "status": "pending" },
+    { "id": "G-01", "sub": "全局", "deliverable": "论文全文（摘要与模型与求解与检验与评价）", "status": "done" },
+    { "id": "G-02", "sub": "全局", "deliverable": "支撑材料包（源程序与正式测试日志）", "status": "pending" },
+    { "id": "G-03", "sub": "全局", "deliverable": "AI 使用披露", "status": "pending" },
+    { "id": "G-04", "sub": "全局", "deliverable": "匿名性与模板残留自查", "status": "pending" }
+  ],
+  "unifiedWording": [
+    "示向度 φ：x 轴正向逆时针至「检测点→干扰源」向量的夹角，单位 °，范围 [0,360)",
+    "定位区域 D：各检测点示向度 ±1° 楔形误差带的交集（hub 裁定 Q2），非交点凸包",
+    "定位区域直径 d = diam(D)：D 内任意两点距离的最大值，单位 m",
+    "最小覆盖圆半径 R*：包含 D 的最小圆的半径；覆盖性判定用 R* = d/2（hub 裁定 Q4）",
+    "定位效果度量 J：主度量 = 定位区域直径 d；辅度量 = 定位区域面积 a（hub 裁定 Q5）",
+    "有效接收半径 R：干扰源最大可被有效接收距离，1000–1500 m，接口不返回",
+    "覆盖角 Ω：定向源有效方向两侧各 90°（含边界），全向源 Ω=360°",
+    "测向机当前频道 c_m 与清除目标频道 c_t：两者独立，/clear 不改变 c_m",
+    "移动耗时 τ_move：直线距离 / 5，单位 s",
+    "检测耗时 τ_meas：5 + 1·[本次 channel ≠ c_m]，单位 s",
+    "清除耗时 τ_clr：未发现 3 s；成功清除 5 s（精确定位 3 s + 清除 2 s）",
+    "虚拟时间 t_v：仅由 /measure 与 /clear 的虚拟耗时累加（移动 + 切换 + 检测 + 定位 + 清除），上限 360000 s；一切效能指标以其为准（hub 裁定 Q14）",
+    "现实程序运行时间：/enter 起的真实墙钟时间，上限取「25 分钟窗口截止」与「/enter 后 1200 s」较早者；虚拟耗时不在现实中等待，该上限只约束请求次数与程序计算量",
+    "候选区域 C_ε：第二检测点效果度量的水平集 {B : J(B) ≤ ε}（hub 裁定 Q15）",
+    "LSC 局部环绕判据：若 ∀p ∈ 目标区域均有 p ∈ int(conv(S ∩ B(p, R_min)))，R_min = 1000 m，则任一方向任意未知的定向源必被探测；其为充要条件，且已由 21601 点网格校验通过率 = 1.000000（hub 关闭 B-01′）"
+  ],
+  "paperReadyConclusions": [
+    { "id": "PR-01", "sub": "问题1", "text": "两站交会定位区域直径 d = 7986.178952 m、最小覆盖圆半径 R* = 3993.089476 m、判据量 2R*/d = 1.000000（覆盖成立）", "evidence": "result_registry.csv RES001–RES003 · R01_q1_diameter" },
+    { "id": "PR-02", "sub": "问题1", "text": "覆盖性充要条件 R* = d/2 在 5000 个随机凸多边形上复算不一致数为 0；等边三角形成最小反例（R*/d = 1/√3 ≈ 0.5774）", "evidence": "numerical_diagnostics.csv D004 · math_verification.csv V80" },
+    { "id": "PR-03", "sub": "问题1", "text": "几何内核三重互校：半平面交↔解析、旋转卡壳↔暴力、Welzl↔暴力，偏差分别为 0 / 0 / 0；面积低差异采样相对误差 1.429e-06（阈值 1e-3）", "evidence": "numerical_diagnostics.csv D001–D003 · poc_registry.csv POC-03" },
+    { "id": "PR-04", "sub": "问题2", "text": "三种偏好的最优第二检测点互不相同：精度优先 (θ*=132°, r*=1550 m, J_diam = 78.363546 m)；行走优先 (24°, 425 m, 360.146076 m)；有约束 (49°, 1075 m, 112.393097 m)", "evidence": "result_registry.csv RES010–RES013 · numerical_diagnostics.csv D015" },
+    { "id": "PR-05", "sub": "问题2", "text": "候选区域阈值标定 ε₀ = 112.564806 m，对应 C_ε 面积 3.235333×10⁶ m²；±40% 扰动下 C_ε 面积随 ε 单调不减（0 / 3.235333×10⁶ / 8.687889×10⁶ m²）", "evidence": "result_registry.csv RES014–RES015 · numerical_diagnostics.csv D013/D014" },
+    { "id": "PR-06", "sub": "问题2", "text": "移动代价与目标函数等价形：τ_move = r / 5（实测 425 m→85 s、1075 m→215 s）；obj = J_diam + 5·τ_move = 785.146076 m（量纲齐次性已核验）", "evidence": "math_verification.csv V76/V84/V85 · R02_q2_second_point" },
+    { "id": "PR-07", "sub": "问题3", "text": "7 站位环方案：环半径闭式解 ρ* = 1122.9558 m（相切临界）；对半径 1800 m 圆域按 R_min = 1000 m 的覆盖率为 1.000000（1×10⁵ 采样、未覆盖 0 点、最远点距 997.206 m）", "evidence": "result_registry.csv RES020/RES021 · numerical_diagnostics.csv D020/D021" },
+    { "id": "PR-08", "sub": "问题3", "text": "16 源演练：单次 t_v = 6879.9 s、清除率 1.0000；30 次蒙特卡洛 t_v 均值 7952.4 ± 1088.4 s、P95 = 9340.7 s、清除率 1.0000；t_v 逐项审计偏差 0（明细与汇总一致）", "evidence": "result_registry.csv RES022–RES026 · numerical_diagnostics.csv D022/D024/D026" },
+    { "id": "PR-09", "sub": "问题3", "text": "清除门限经订正为 R* ≤ r_clr（精确）/ d ≤ √3·r_clr = 34.6410 m（充分）；两站 β=90° 在 ρ=1500 m 下 R* = 37.039 m 不达标，环绕 4 站 r=600 m 时 R* = 14.557 m 达标 ⇒ 须 ≥3 站；旧式 d ≤ 2r_clr = 40 m 已弃用", "evidence": "result_registry.csv RES050–RES052 · numerical_diagnostics.csv D050–D053 · math_verification.csv V86" },
+    { "id": "PR-10", "sub": "问题4", "text": "LSC 判据数值校验：推荐三环 46 站位设计在 21601 点（Δr = 10 m, Δθ = 3°）上通过率 1.000000、未通过 0 点；基线两环 12 站位通过率 0.461830（未通过 11625 点）被否证", "evidence": "result_registry.csv RES030/RES031 · numerical_diagnostics.csv D030/D031/D044 · poc_registry.csv POC-05" },
+    { "id": "PR-11", "sub": "问题4", "text": "定向源漏检率对照：7 站位设计 0.1950（200 次蒙特卡洛、确定性漏检）vs LSC 三环设计 0.0000；混合源演练 t_v = 12853.0 s、清除率 1.0000、漏检 0、复访次数 0", "evidence": "result_registry.csv RES033–RES036 · numerical_diagnostics.csv D034/D035/D038/D039" },
+    { "id": "PR-12", "sub": "问题4", "text": "可辨识性条件：两观测点夹角 ψ = 180° 时相容解集占比 0（完全可辨识）；ψ = 150° 残余歧义 0.0806（< 0.10）；实测一致率满足解析式 (180°−ψ)/360°，最大偏差 2.8e-3 ⇒ 正式复访建议取 ψ ≥ 170°", "evidence": "result_registry.csv RES032 · numerical_diagnostics.csv D032/D033/D036/D037 · math_verification.csv V87" }
+  ],
+  "candidateOnly": [
+    "research_brief.md §4.3–4.5 的文献巡游长度/耗时量级估算：仅作方法先例参考，**不得进正文**（rl4/rl9）",
+    "问题3 的 7 站位环方案与问题4 的 LSC 三环 46 站位方案均为**本文提出的设计**（题面未规定站位数与站位）；其覆盖率/LSC 通过率为本文数值结果，若正文声称「确保全部清除」须同时给出该设计假设（R_min = 1000 m 最坏情形、巡游遍历全部站位）与漏检率对照（7 站位 0.1950 vs 三环 0.0000），不得把设计前提隐去"
+  ],
+  "blockers": [
+    {
+      "id": "B-03",
+      "desc": "模拟器正式测试机会未使用：问题3 与问题4 各 3 次正式测试（E2）尚未启动，且「中止测试」同样消耗次数；exports/ 为空（无结果表、无日志），叠加 2026-09-13 17:30 硬截止",
+      "severity": "P1",
+      "module": "math-code",
+      "stop": "策略在演练测试中达标（同类场景连续 N 次成功率 100%）之前，不得启动正式测试；启动后不得中途放弃",
+      "evidence": "附件1 §2.5；artifacts/registries/run_record.csv（无 E1/E2 记录）；exports/ 为空",
+      "resolved": false
+    },
+    {
+      "id": "B-05（v4 新检出；v6 关闭）",
+      "desc": "**论文段落层零落地**（v5 部分解除）：v4 时 paper/sections/ 下 11 个 .tex 与 paper/main.tex **全部仍为模板 TODO 骨架**（623–1381 B / 2713 B），无任何本题实质内容；而 deliverable_matrix 曾把 paper/sections/04-model.tex、05-solution.tex 当作证据路径将 8 条交付物判为 done。v5（math-table 轮）后 **03-notation.tex 已改写为规范符号表成文**（本章唯一权威），并新建 paper/tables/ 8 张三线表且由 05/06/07/10 接线；v5（math-abstract 轮）后 **00-abstract.tex（摘要+关键词）与 00-statement.tex（首页声明）已成文**，main.tex 标题更新并接线；**本轮（v6）关闭**：01–10 全部章节已以本题素材落笔成文并渲染为 exports/CUMCM2026B-paper.pdf（44 页）；fg2 与 fg7 已转通过，fg1 因 E2 类交付物（D3-04/D3-05/D4-04/D4-05）与 G-02/G-03/G-04 未产出仍不通过",
+      "severity": "P1",
+      "module": "math-latex + math-abstract（S7）",
+      "stop": "论文段落须逐节以 model_handoff.md（问题1–4 模型 + §7 回写）与 paperReadyConclusions 的 12 条为唯一素材来源落笔；每个数字须标注 run_id / result_id；**不得用 candidateOnly 内容充当结论**（rl12）",
+      "evidence": "paper/sections/*.tex 全量核对（v4 时 11 节均含 % TODO；v5 后 03-notation.tex 已成文，余节仍为骨架）；paper/tables/（8 张三线表）；artifacts/handoff/notation_table.csv；artifacts/reports/notation_audit.md；artifacts/registries/deliverable_matrix.csv 状态订正记录；hub_state.json auditSnapshot.physical",
+      "resolved": true, "resolvedAt": "2026-09-10"
+    },
+    {
+      "id": "B-06（v4 新检出；v7 关闭）",
+      "desc": "**证据链台账残余空缺**：claim_ledger.csv 与 figure_evidence.csv 已分别填充为 12 / 11 行（fg3 与 fg5 已转通过）；**残余** consistency_audit.csv 与 review_pass_items.csv 仍为 0 行，fg6（一致性审计）与 fg14（≥5 条审查通过项）仍未闭合，前置条件（正文成文）已于 v6 满足，可立即执行；不得以空表充通过",
+      "severity": "P1",
+      "module": "math-consistency + math-review",
+      "stop": "残余两步须待正文成文后执行：跨工件数值比对 → consistency_audit（须逐项可复算、无未修复项）；评委风险 → review_pass_items（≥5 条通过项）。已完成的 claim_ledger（12 条）与 figure_evidence（11 条）在正文定稿后须逐条复核增量",
+      "evidence": "artifacts/registries/claim_ledger.csv（12 行）· figure_evidence.csv（11 行）· review_pass_items.csv（10 行）· consistency_audit.csv（61 行）",
+      "resolution": "**已关闭**。consistency_audit.csv 由 0 行填充为 52 行（A-01…A-52）、本轮扩展至 61 行（A-53…A-61），逐项比对正文↔result_registry（26 条冻结值）、表格↔code/outputs 实测过程量、hub↔各台账计数、figure_evidence↔figures/ 实体，全部可复算；累计检出并就地修复 7 处不一致（A-37 08-evaluation 额外虚拟时间 2.5e3→6.0e3 s；A-38 07-sensitivity 与 t7 可辨识性解析式 1−ψ/180→(180−ψ)/360；A-39 00-abstract 最坏情形 ρ 域 [0,1500]→[5,1500]；A-53 04-model 图 3 图注 2R*/d 右端 √3≈1.732→2/√3≈1.1547；A-54/A-55 06-validation 与 t6-criterion 的 ψ 复访阈值 ≥150°→≥170°；A-56 05-solution 补入 P2-b 的 J_diam=360.146076 m），残余未修复 N 项 = 0。review_pass_items.csv 由 0 行填充为 10 行（R-01…R-10），覆盖假设/选型/算法/标定/可信度/稳健/诚实性/完备/口径/合规十维并逐条给出 judge_risk 书面回应。修复后四遍 XeLaTeX+MiKTeX 重编译（44 页，0 错误 / 0 缺字 / 0 未定义引用 / 0 溢出）并回同步 exports/。据此 fg6/fg14/fg15 转通过。",
+      "resolved": true, "resolvedAt": "2026-09-10"
+    },
+    {
+      "id": "B-07（v4 新检出）",
+      "desc": "**合规类交付物可立即产出却未启动 + 可复现路径不可移植**：① G-03（AI 使用披露）与 G-04（匿名性与模板残留自查）无任何上游依赖，至今 pending；② run_record.csv 的 command / env 字段含本机绝对解释器路径与用户名（形如 C:\\Users\\<用户名>\\...），既使 fg8「干净环境一键复现」不可执行，也可能在支撑材料中泄露个人信息",
+      "severity": "P2",
+      "module": "math-compliance + math-hub",
+      "stop": "① G-03/G-04 立即产出并置于官方指定位置（披露不得进摘要/正文/图表画布）；② run_record.csv 的命令串改用可移植形式（sys.executable 或 python）后重生成，或在支撑材料中以相对路径版本交付",
+      "evidence": "artifacts/registries/deliverable_matrix.csv G-03/G-04；run_record.csv 的 command 列；code/reproduce_all.py --dry-run 输出",
+      "resolved": false
+    },
+    {
+      "id": "B-08（v4 新检出）",
+      "desc": "**面板快照二次断链风险（v5 已同步，结构风险残留）**：js/data.js 的 HUB_ARTIFACT / DAG_NODES 仍是 hub_state.json 的手工副本；本轮已同步至 v5（stage S6、counts 12/26/11/9、finalGate 6/15、readiness 81、N9–N13 置 done），但**多副本结构未消除**，下次状态变更仍可能再度失同步",
+      "severity": "P2",
+      "module": "math-hub",
+      "stop": "确立 hub_state.json 为唯一权威；面板应改为读取导出的状态 JSON 或删除硬编码快照并标注只读，不得再维护第二份状态源",
+      "evidence": "js/data.js 第 393–520 行（HUB_ARTIFACT / DAG_NODES，已同步 v5）；artifacts/handoff/hub_state.json v4/v5",
+      "resolved": false
+    }
+  ],
+  "gates": {
+    "compliance": "unknown",
+    "aiDisclosure": "required-pending",
+    "budget": "at-risk",
+    "budgetNote": "本门禁指赛程与正式测试机会预算（距硬截止 2026-09-13 17:30 约 3 天，E1/E2 均未启动），仍为 at-risk。经复核，虚拟时间预算与程序计算预算均宽松：S4 实测演练虚拟耗用 6879.9 s（问题3）/ 12853.0 s（问题4 混合源），占虚拟上限 360000 s 的约 2%–4%；单次 HTTP 请求毫秒级。不得把本门禁与时间口径混为一谈。"
+  },
+  "counts": {
+    "semantics": "全部计数取自 artifacts/registries/*.csv 的实测行数（见 auditSnapshot.source），不再人工转录",
+    "claims": 12,
+    "claimsVerified": 12,
+    "claimsNote": "claim_ledger.csv 已由空表填充为 12 条，逐条对应 paperReadyConclusions PR-01…PR-12 并绑定冻结结果/诊断/核验来源，verified 全为 Y。tier 口径：T1 = 直接来自 result_registry 冻结结果的论文级结论；T2 = 方法性/核验性支撑结论。正文成文后若新增声明，须回写本表并重跑 fg3。",
+    "results": 26,
+    "resultsFrozen": 26,
+    "figures": 11,
+    "figuresPassed": 11,
+    "figuresNote": "figures/ 已产出正文图 11 张（11 PDF 矢量 + 11 PNG 300 dpi，FIG-01…FIG-11），figure_evidence.csv 11 行全部 visual_check=pass 且绑定 claim_id；清单与生成器见 figures/README.md 与 code/make_figures.py。",
+    "runs": 9,
+    "pocPassed": 5,
+    "verifications": 91,
+    "verificationsFailed": 1,
+    "diagnostics": 38,
+    "diagnosticsFailed": 0,
+    "diagnosticsNote": "diagnosticsFailed 定义为「未通过且尚未处置」的项数 = 0。numerical_diagnostics.csv 另有 3 项 passed=N，属**否证型证据**且均已处置：D012（J_diam(ρ) 非单峰 ⇒ 改为全区间扫描）、D030（基线两环不满足 LSC ⇒ 改用三环 46 站位）、D051（两站 R* = 37.039 m 不达标 ⇒ 须 ≥3 站）。三项留痕本身即为结论依据，不得删除。",
+    "deliverablesDone": 16,
+    "deliverablesWip": 0,
+    "deliverablesPending": 7,
+    "deliverablesTotal": 23,
+    "consistencyIssues": 0,
+    "consistencyNote": "consistency_audit.csv 已执行 61 行（A-01…A-61）；consistent=N 计 7 项（A-37 额外虚拟时间、A-38 可辨识性解析式、A-39 ρ 域、A-53 2R*/d 右端、A-54/A-55 ψ 复访阈值、A-56 P2-b 位次口径），均已就地修复并重编译回同步，故「未修复」计 0。语义：本项计「未修复的 N 项数」，非 N 项总数（总数见 auditSnapshot.source.consistency_audit.csv = 61）。",
+    "reviewPassItems": 17,
+    "reviewFindings": 14,
+    "notationRows": 65,
+    "tables": 8,
+    "notationNote": "S6 表格层（math-table）：符号表 65 条（N001–N065，见 artifacts/handoff/notation_table.csv）+ 8 张三线表（paper/tables/，已接线 05/06/07/10）。表格层覆盖度 26/26 冻结结果、38/38 诊断。全表数值唯一来源为 result_registry（status=frozen ∧ verified=Y）或 numerical_diagnostics；附录 t8 照抄 registry 原文，正文用规范记法，映射见 artifacts/reports/notation_audit.md。"
+  },
+  "redLinesViolated": [],
+  "redLineLog": [
+    {
+      "id": "rl7",
+      "desc": "跨工件数值/状态必须一致（禁止断链）",
+      "status": "检出并已闭合",
+      "detail": "v4 审计检出 5 类断链：阶段（S3 vs 实为 S5）、counts（全 0 vs 26 冻结结果/9 运行记录/91 核验）、交付物状态（全 wip vs 实测）、门禁（0/15 未经逐条判定）、阻塞（4 项 P1 中 3 项实际已闭合）。已在 v4 全部订正，并新增 auditSnapshot 段固化取数凭证以防复发。v7/v8（S8 一致性轮）再以 consistency_audit.csv 61 行逐项复核（含摘要↔正文↔表图 三向），累计检出 7 处不一致（A-37/A-38/A-39 与 A-53/A-54/A-55/A-56）并就地修复、回同步重编译，残余未修复项 = 0。",
+      "closedAt": "2026-09-10"
+    },
+    {
+      "id": "rl12",
+      "desc": "candidate / 未裁定内容不得以定论口吻进正文",
+      "status": "风险已登记（未违反）",
+      "detail": "candidateOnly 由 4 条清理为 2 条（原 2181 s / 4.7×10³ s / 1122.9 m / d_gate 40 m 已被可复现值替代）；剩余 2 条为文献量级估算与「站位设计属本文前提」，须在正文显式声明。",
+      "closedAt": "2026-09-10"
+    }
+  ],
+  "finalGate": {
+    "passed": 11,
+    "total": 15,
+    "note": "判定口径：证据实体存在且可复算方计通过，「空表/空正文」不构成通过。v5：figure_evidence.csv 由 0 行填至 11 行、claim_ledger.csv 由 0 行填至 12 行，fg3/fg5 转通过（6→8）。v6：正文成文并渲染 44 页 PDF，fg2/fg7 转通过（8→10，注：fg7 于 v6 由 passed=false 订正为 true）。v7：consistency_audit.csv 首版 52 行（残余未修复 N 项 = 0）与 review_pass_items.csv 10 行产出，fg6/fg14/fg15 转通过（→11）。v8：一致性审计扩展至 61 行（新增摘要↔正文↔表图 三向比对），又修复 4 处（A-53/A-54/A-55/A-56），残余未修复 N 项 = 0，门禁维持 11/15。v9：math-review 完成最终稿风险审查，新增 review_findings.csv 14 条（高 3 / 中 8 / 低 3）并把 review_pass_items.csv 由 10 行扩至 17 行；fg14 维持通过（17 ≥ 5），门禁与就绪度仍为 11/15 与 91%。",
+    "checklist": [
+      { "id": "fg1", "group": "交付物", "text": "每个分问的必需交付物均已产出，deliverable_matrix 全绿", "block": true, "passed": false, "reason": "交付物 16 done / 0 wip / 7 pending（余 E2 类 D3-04/D3-05/D4-04/D4-05 与 G-02/G-03/G-04），未全绿（B-03/B-07）" },
+      { "id": "fg2", "group": "交付物", "text": "正文覆盖全部题目要求，无遗漏小问", "block": true, "passed": true, "reason": "paper/sections/ 12 文件全部成文并渲染为 44 页 PDF，覆盖问题1–4 与检验/灵敏度/评价/结论/附录，无遗漏小问；表1与表2 的正式测试单元格以「待填（E2）」显式标注（属 B-03/D3-04/D4-04）" },
+      { "id": "fg3", "group": "证据链", "text": "每条论文级声明在 claim_ledger 中已核验且绑定来源", "block": true, "passed": true, "reason": "claim_ledger.csv 12 行（PR-01…PR-12）verified 全 Y 且绑定冻结结果/诊断/核验来源；范围限定为已锁定的 12 条 paperReadyConclusions，正文成文后须重跑" },
+      { "id": "fg4", "group": "证据链", "text": "所有引用结果在 result_registry 中为 paper-ready 且已冻结", "block": true, "passed": true, "reason": "26 / 26 条 verified=Y 且 status=frozen" },
+      { "id": "fg5", "group": "证据链", "text": "每张正文图在 figure_evidence 中绑定 claim_id 且视觉检查 pass", "block": true, "passed": true, "reason": "figure_evidence.csv 11 行（FIG-01…FIG-11）全部绑定 claim_id 且 visual_check=pass；figures/ 已产出 11 张矢量 PDF + 11 张 300 dpi PNG" },
+      { "id": "fg6", "group": "一致性", "text": "consistency_audit 无未修复的 N 项", "block": true, "passed": true, "reason": "consistency_audit.csv 61 行（A-01…A-61）逐项可复算；consistent=N 7 项（A-37/A-38/A-39/A-53/A-54/A-55/A-56）已就地修复并回同步重编译，残余未修复 = 0（B-06 关闭）" },
+      { "id": "fg7", "group": "一致性", "text": "全文无 candidate / stale / diagnostic-only 措辞残留", "block": true, "passed": true, "reason": "全文检索 candidate/待定/stale/diagnostic-only 命中 5 处：2 处为纪律注释、1 处为图文件名 fig_q2_candidate_region.pdf、2 处为模型分支名「暂定无源」，均非候选结论；另 6 处「待填（E2）」/「待执行（E1）」为显式占位，符合 rl4/rl12" },
+      { "id": "fg8", "group": "可复现", "text": "reproduce_all.py 可从干净环境一键复现全部 paper-ready 结果", "block": true, "passed": false, "reason": "接线可用（--dry-run 重放 9/9），但命令串含本机绝对路径与用户名，干净环境不可执行（B-07）" },
+      { "id": "fg9", "group": "可复现", "text": "run_record 记录了环境、种子与输出路径", "block": false, "passed": true, "reason": "9 条记录均含 env（python 版本 / PYTHONIOENCODING / PYTHONHASHSEED）、seed、start/end、outputs" },
+      { "id": "fg10", "group": "合规", "text": "匿名性检查通过：正文/文件名/代码注释不含学校、姓名、队号", "block": true, "passed": true, "reason": "正文与代码注释未检出学校/姓名/队号；但 run_record.csv 的命令串含本机用户名路径，另立 B-07 处置" },
+      { "id": "fg11", "group": "合规", "text": "AI 使用披露已按官方要求写入指定位置（不得放进摘要/正文/图表画布）", "block": true, "passed": false, "reason": "G-03 未产出（B-07）" },
+      { "id": "fg12", "group": "合规", "text": "无模板残留：旧竞赛数值、路径、场景标签、结论已清除", "block": true, "passed": true, "reason": "S0 审查 + 本轮复核：artifacts/code/paper 均为 2026 B 题语境，无旧赛题数值/路径/场景标签" },
+      { "id": "fg13", "group": "合规", "text": "提交包结构符合官方要求（论文 PDF + 支撑材料 + 代码）", "block": true, "passed": false, "reason": "exports/ 已含论文 PDF（44 页）与全部源码，仍缺正式测试结果表与模拟器日志（B-03）" },
+      { "id": "fg14", "group": "审查", "text": "review_pass_items 达到 ≥5 条通过项，P0 风险全部修复", "block": true, "passed": true, "reason": "review_pass_items.csv 17 行（≥5，R-01…R-17），覆盖假设/选型/算法/标定/可信度/稳健/诚实性/完备/口径/合规十维并新增可复算/否证/判据/退化/约束/隔离/证据链七维，逐条含 judge_risk；review_findings.csv 14 条中无 P0（高 3 / 中 8 / 低 3，均已在 disposition 给出订正建议）；P0 已清零（B-06 关闭）" },
+      { "id": "fg15", "group": "审查", "text": "评委最可能提出的 3 个问题已有书面回应", "block": false, "passed": true, "reason": "review_pass_items.csv 的 judge_risk 列对 10 类评委最可能提问给出书面回应（如 R-01 把误差当有界量、R-03 自实现几何算子是否有误、R-08 定向源朝向未知如何保证不漏），已覆盖 ≥3 个" }
+    ]
+  },
+  "readinessFormula": "20% × (已完成阶段数 / 9) + 25% × (fg 通过数 / 15) + 20% × (已核验声明 / 声明) + 20% × (已冻结结果 / 结果) + 15% × (已通过图 / 图)；空分母项计 0；存在未解 P0 时，readiness 取计算值与 5% 的较小值",
+  "readiness": 91,
+  "verdict": "conditional",
+  "verdictNote": "分母：阶段 S0–S8 共 9 个，已完成 S0–S7 = 8 → 20% × (8/9) = 17.8%；门禁 11/15 = 73.3% → 25% × 73.3% = 18.3%；已核验声明 12/12 = 100% → 20%；已冻结结果 26/26 = 100% → 20%；已通过图 11/11 = 100% → 15%。合计 17.8 + 18.3 + 20 + 20 + 15 = 91.1% → 91%。未解 P0 = 0 ⇒ 不受 5% 上限约束。判定 conditional：仍有未解项（B-03 正式测试未启动并压制 fg13 / B-07 合规 G-03·G-04 与 run_record 可移植性 / B-08 面板快照结构风险）。本轮完成 S8 一致性+评委两门禁后 B-06 关闭，fg6/fg14/fg15 转通过（8/15 → 11/15）；fg1/fg8/fg11/fg13 仍未通过，故不得判 pass。",
+  "criticalPath": {
+    "calendarBottleneck": "E1 演练测试 → E2 正式测试（问题3 三次 + 问题4 三次，中止亦消耗）→ 导出 6 份日志；越晚启动越不可逆",
+    "evidenceBottleneck": "B-05 与 B-06 均已关闭（正文成文 + PDF 渲染 + consistency_audit 61 行 + review_pass_items 10 行）；剩余证据瓶颈为 B-03（E1/E2 实测结果与日志）与 B-07（G-03/G-04 合规 + run_record 可移植性）",
+    "note": "两条瓶颈可并行：论文的模型与求解章节所需素材（model_handoff.md + 12 条 paperReadyConclusions + 26 条冻结结果）已全部就绪，无任何前置阻塞。"
+  },
+  "nextActions": [
+    { "priority": 1, "owner": "math-code", "action": "关键路径：启动 E1 演练测试调参 → 达标后立即排 E2 正式测试 6 次（问题3×3 + 问题4×3）并导出日志（解除 B-03、fg13）；启动前先修 run_record 命令串的可移植性（sys.executable/python 相对路径，解除 B-07 的一半 / fg8）" },
+    { "priority": 2, "owner": "math-compliance", "action": "产出 G-03（AI 使用披露）与 G-04（匿名性与模板残留自查）并置于官方指定位置（不放进摘要/正文/图表画布）；G-04 须复核 run_record.csv 的本机用户名路径（解除 B-07、fg11）" },
+    { "priority": 3, "owner": "math-consistency + math-review", "action": "增量复核：论文定稿/表1表2回填后，重跑 claim_ledger（12 条）与 figure_evidence（11 条）逐条增量核对，并追加 consistency_audit 增量行（本次已闭合 B-06，fg6/fg14/fg15 通过）" },
+    { "priority": 4, "owner": "math-table + math-figure + math-code", "action": "S6 表格层残余收口：① R-01 图注由 math-figure 补齐 figure_evidence.caption（11 行）；② R-02 由 math-code/math-hub 决定是否给 result_registry 增列 paper_ready（现以 frozen ∧ verified=Y 判等，表注已声明）；③ R-03 五项灵敏度扫描（R_min/v/δ/N/定向源占比）随 E1 执行并回填 t7 第二张表；④ R-04 表 1/表 2 待 E2 回填；⑤ R-05 历史工件（problem_brief.md / dag.md 历史行）旧记法按映射读取，正文不受影响" },
+    { "priority": 5, "owner": "math-hub", "action": "处置 B-08 残余：js/data.js 快照已同步至 v7，但仍为手工副本；建议改为导入导出的状态 JSON（或删除硬编码段并标注只读），确立 hub_state.json 为唯一权威状态源" },
+    { "priority": 6, "owner": "math-hub + math-compliance", "action": "S8 收口：待 E2 结果与 G-03/G-04 落地后执行终审——重算 fg1/fg8/fg11/fg13、判定 S8 是否整体闭合、更新 stage 与 readiness，并生成最终提交清单" }
+  ]
+}

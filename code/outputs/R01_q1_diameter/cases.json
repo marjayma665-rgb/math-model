@@ -1,0 +1,169 @@
+{
+  "seed": 20260910,
+  "cases": [
+    {
+      "case_id": "C1_two_station",
+      "n_points": 2,
+      "is_empty": false,
+      "is_bounded": true,
+      "box_clipped": false,
+      "method_used": "deque",
+      "n_halfplanes": 4,
+      "delta_deg": 1.0,
+      "vertices": [
+        [
+          -175.080355,
+          10005.367846
+        ],
+        [
+          0.0,
+          7410.501414
+        ],
+        [
+          175.080355,
+          10005.367846
+        ],
+        [
+          0.0,
+          15396.680366
+        ]
+      ],
+      "diam": 7986.178952323488,
+      "area": 1398223.043820881,
+      "R_star": 3993.089476161744,
+      "cover_ratio": 1.0,
+      "cover_holds": true,
+      "diam_pair": [
+        1,
+        3
+      ]
+    },
+    {
+      "case_id": "C2_three_station",
+      "n_points": 3,
+      "is_empty": false,
+      "is_bounded": true,
+      "box_clipped": false,
+      "method_used": "deque",
+      "n_halfplanes": 6,
+      "delta_deg": 1.0,
+      "vertices": [
+        [
+          73.185315,
+          2431.848982
+        ],
+        [
+          95.460842,
+          2357.317304
+        ],
+        [
+          114.016102,
+          2406.164371
+        ],
+        [
+          129.27614,
+          2567.598705
+        ],
+        [
+          105.3119,
+          2659.336235
+        ],
+        [
+          82.765844,
+          2593.107628
+        ]
+      ],
+      "diam": 302.1795460956936,
+      "area": 10427.251017783288,
+      "R_star": 151.0897730478468,
+      "cover_ratio": 1.0,
+      "cover_holds": true,
+      "diam_pair": [
+        1,
+        4
+      ]
+    },
+    {
+      "case_id": "C3_four_station",
+      "n_points": 4,
+      "is_empty": false,
+      "is_bounded": true,
+      "box_clipped": false,
+      "method_used": "deque",
+      "n_halfplanes": 8,
+      "delta_deg": 1.0,
+      "vertices": [
+        [
+          33.499906,
+          1743.451836
+        ],
+        [
+          48.477608,
+          1709.858715
+        ],
+        [
+          58.477509,
+          1729.994561
+        ],
+        [
+          68.488468,
+          1854.964747
+        ],
+        [
+          51.5753,
+          1896.763282
+        ],
+        [
+          39.177121,
+          1869.444325
+        ]
+      ],
+      "diam": 186.9302354872176,
+      "area": 4324.5907793987535,
+      "R_star": 93.4651177436088,
+      "cover_ratio": 1.0,
+      "cover_holds": true,
+      "diam_pair": [
+        1,
+        4
+      ]
+    },
+    {
+      "case_id": "C4_two_station_asym",
+      "n_points": 2,
+      "is_empty": false,
+      "is_bounded": true,
+      "box_clipped": false,
+      "method_used": "deque",
+      "n_halfplanes": 4,
+      "delta_deg": 1.0,
+      "vertices": [
+        [
+          -360.001807,
+          2975.527385
+        ],
+        [
+          -320.980396,
+          2791.94608
+        ],
+        [
+          -239.04755,
+          3024.218754
+        ],
+        [
+          -277.050077,
+          3239.741793
+        ]
+      ],
+      "diam": 449.9454109435631,
+      "area": 26011.885032558057,
+      "R_star": 224.97270547178155,
+      "cover_ratio": 1.0,
+      "cover_holds": true,
+      "diam_pair": [
+        1,
+        3
+      ]
+    }
+  ]
+}
