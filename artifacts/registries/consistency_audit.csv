@@ -51,12 +51,3 @@ A-49,artifacts/registries/figure_evidence.csv,figures/*.pdf,figure 文件名与�
 A-50,artifacts/registries/figure_evidence.csv,figures/*.png,figure 位图实体,11（dpi=300）,11 个 fig_*.png,Y,—
 A-51,paper/sections/03-notation.tex,artifacts/handoff/notation_table.csv,符号条数,65,65,Y,—
 A-52,paper/tables/t8-frozen-appendix.tex,artifacts/registries/result_registry.csv,冻结行数（status=frozen ∧ verified=Y）,26,26,Y,—
-A-53,paper/sections/04-model.tex（图 3 图注）,paper/sections/00-abstract.tex + math_verification.csv V23,"判据量 2R*/d 取值区间右端","√3≈1.732（误）","2/√3≈1.1547",N,"FIXED：已订正为 2/√3≈1.1547（与 Jung 界 R*/d≤1/√3 及 V23 一致；原标题误写 √3）"
-A-54,paper/sections/06-validation.tex,paper/sections/00-abstract.tex + 04-model/05-solution/07-sensitivity/09-conclusion,"ψ 正式复访阈值","≥150°（误）","≥170°",N,"FIXED：改为「反证 ψ 过小时判别失效（据此复访取 ψ≥170°）」；D033/V67/PR-12 均为 ≥170°"
-A-55,paper/tables/t6-criterion.tex,paper/sections/00-abstract.tex + paper/tables/t7-sensitivity.tex,"ψ 复访阈值（表注）","≥150°（误）","≥170°",N,"FIXED：表注改为「反证 ψ 过小时判别失效，复访取 ψ≥170°」，与同表可辨识性行一致"
-A-56,paper/sections/05-solution.tex,paper/sections/00-abstract.tex + paper/tables/t5-key-results.tex,"P2-b 同一位次第三数","obj=785.146076 m（原仅给 obj）","摘要同一位次给 J_diam=360.146076 m",N,"FIXED：正文补入「J_diam=360.146076 m」，使摘要/正文/表图同一位次口径一致（t5 已给 785.146=360.146+5×85）"
-A-57,paper/sections/00-abstract.tex,paper/sections/05-solution.tex + paper/tables/t5-key-results.tex,问题一 d / R* / 2R*/d,7986.178952 / 3993.089476 / 1.000000,7986.178952 / 3993.089476 / 1.000000,Y,—
-A-58,paper/sections/00-abstract.tex,paper/sections/05-solution.tex + paper/tables/t5-key-results.tex,三种策略最优第二检测点,"(132°,1550 m,78.363546) / (24°,425 m,360.146076) / (49°,1075 m,112.393097)","(132°,1550 m,78.363546) / (24°,425 m,360.146076) / (49°,1075 m,112.393097)",Y,—
-A-59,paper/sections/00-abstract.tex,paper/sections/05-solution.tex + paper/tables/t2-drill-q3.tex + t3-mc-q3.tex,问题三 t_v（单次/蒙卡/清除率）,6879.9 s / 7952.4±1088.4 s / 1.0000,6879.9 s / 7952.4±1088.4 s（P95 9340.7）/ 1.0000,Y,—
-A-60,paper/sections/00-abstract.tex,paper/sections/05-solution.tex + paper/tables/t4-drill-q4.tex,问题四 LSC / 漏检率 / t_v,1.000000 / 0.1950→0.0000 / 12853.0 s,1.000000 / 0.1950→0.0400→0.0000 / 12853.0 s,Y,—
-A-61,paper/sections/00-abstract.tex,paper/sections/05-solution.tex + paper/tables/t6-criterion.tex,清除门限判据,R*≤r_clr（精确）或 d≤34.6410 m（充分）,d=34.6410 m（充分；旧稿 40 m 弃用）,Y,—

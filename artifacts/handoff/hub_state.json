@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 7,
   "generatedAt": "2026-09-10",
   "lock": {
     "contest": "CUMCM（高教社杯）",
@@ -8,7 +8,7 @@
     "activeSubquestion": "问题1–4（范围已锁定，23 条交付物不裁剪）",
     "allowedNextModule": "math-code",
     "allowedNextModules": ["math-code（E1 演练测试 → E2 正式测试·硬日历关键路径；含 run_record 命令串可移植性整改 B-07）", "math-compliance（G-03 AI 使用披露 / G-04 匿名性与模板残留自查·无上游依赖）"],
-    "stageNote": "S0–S7 已完成（8/9）：S7 排版+渲染层已闭合（详见 revisionHistory 本轮）；S6 图表层已闭合——11 张正文图（11 矢量 PDF + 11 张 300 dpi PNG）、figure_evidence.csv 11 行全 pass、claim_ledger.csv 12 条全 verified，fg3/fg5 转通过。历史：S4 实现与 S5 数值诊断/结果冻结均已闭合——run_record 9 条 success、numerical_diagnostics 38 项、result_registry 26 条 frozen、math_verification 91 项、poc_registry 5 项通过。原 4 项 P1 中 B-01′（LSC 数值校验）、B-02（现实时间守卫）、B-04（验证设计执行与数值回写）经证据复核后**全部关闭**，仅 B-03（正式测试机会未使用）遗留。本轮（v4）经全台账审计新增 4 项阻塞，其中**最严重者为 B-05：论文段落层零落地**——paper/sections/ 11 节全部仍为 TODO 骨架（各 <1.4 KB），而 deliverable_matrix 曾把 paper 路径当作证据判 done，据此把交付物由「15 done」订正为「7 done / 8 wip / 8 pending」，最终门禁由 0/15 订正为 4/15、本轮再升至 6/15，就绪度 9% → 40% → 81%。本轮（v5）追加 S6 表格层（math-table）：符号/记法统一并产出规范符号表与全部三线表（详见 revisionHistory「S6 表格层（math-table）轮」）；随后追加 S7 摘要层（math-abstract）：00-abstract（摘要+关键词）与 00-statement（首页声明）成文，本轮（v6）由 math-latex 完成 S7 排版+渲染层：01–10 章节全部以本题素材落笔成文，main.tex 补全导言并修复代码 listing 断行，四遍 XeLaTeX+MiKTeX(BibTeX) 产出 exports/CUMCM2026B-paper.pdf（44 页，0 错误 / 0 缺字 / 0 未定义引用 / 无 ≥5pt 溢出），并产出最终视觉检查记录 artifacts/reports/final_visual_check.md；阶段 S6→S7，B-05 关闭。E2 正式测试结果表仍以「待填（E2）」占位，属 B-03。本轮（v7）由 math-consistency + math-review 完成 S8 两门禁主体：consistency_audit.csv 61 行（跨工件逐项比对，含摘要↔正文↔表图 三向直接比对，累计检出并就地修复 7 处不一致 A-37/A-38/A-39/A-53/A-54/A-55/A-56，残余未修复 N 项 = 0）、review_pass_items.csv 17 条 与 review_findings.csv 14 条（F-01…F-14；高 3/中 8/低 3，本轮登记为未修复并逐条给出精确订正建议）（覆盖六维评分，逐条含 judge_risk 书面回应），fg6/fg14/fg15 转通过（8/15→11/15），B-06 关闭，就绪度 86%→91%。注：S8 尚未整体完成（math-compliance 与 hub 终审待办），故 stage 仍记为最后完整闭合的 S7。"
+    "stageNote": "S0–S7 已完成（8/9）：S7 排版+渲染层已闭合（详见 revisionHistory 本轮）；S6 图表层已闭合——11 张正文图（11 矢量 PDF + 11 张 300 dpi PNG）、figure_evidence.csv 11 行全 pass、claim_ledger.csv 12 条全 verified，fg3/fg5 转通过。历史：S4 实现与 S5 数值诊断/结果冻结均已闭合——run_record 9 条 success、numerical_diagnostics 38 项、result_registry 26 条 frozen、math_verification 91 项、poc_registry 5 项通过。原 4 项 P1 中 B-01′（LSC 数值校验）、B-02（现实时间守卫）、B-04（验证设计执行与数值回写）经证据复核后**全部关闭**，仅 B-03（正式测试机会未使用）遗留。本轮（v4）经全台账审计新增 4 项阻塞，其中**最严重者为 B-05：论文段落层零落地**——paper/sections/ 11 节全部仍为 TODO 骨架（各 <1.4 KB），而 deliverable_matrix 曾把 paper 路径当作证据判 done，据此把交付物由「15 done」订正为「7 done / 8 wip / 8 pending」，最终门禁由 0/15 订正为 4/15、本轮再升至 6/15，就绪度 9% → 40% → 81%。本轮（v5）追加 S6 表格层（math-table）：符号/记法统一并产出规范符号表与全部三线表（详见 revisionHistory「S6 表格层（math-table）轮」）；随后追加 S7 摘要层（math-abstract）：00-abstract（摘要+关键词）与 00-statement（首页声明）成文，本轮（v6）由 math-latex 完成 S7 排版+渲染层：01–10 章节全部以本题素材落笔成文，main.tex 补全导言并修复代码 listing 断行，四遍 XeLaTeX+MiKTeX(BibTeX) 产出 exports/CUMCM2026B-paper.pdf（44 页，0 错误 / 0 缺字 / 0 未定义引用 / 无 ≥5pt 溢出），并产出最终视觉检查记录 artifacts/reports/final_visual_check.md；阶段 S6→S7，B-05 关闭。E2 正式测试结果表仍以「待填（E2）」占位，属 B-03。本轮（v7）由 math-consistency + math-review 完成 S8 两门禁主体：consistency_audit.csv 52 行（跨工件逐项比对，检出并就地修复 3 处正文数值/公式不一致，残余未修复 N 项 = 0）、review_pass_items.csv 10 条（覆盖六维评分，逐条含 judge_risk 书面回应），fg6/fg14/fg15 转通过（8/15→11/15），B-06 关闭，就绪度 86%→91%。注：S8 尚未整体完成（math-compliance 与 hub 终审待办），故 stage 仍记为最后完整闭合的 S7。"
   },
   "auditSnapshot": {
     "takenAt": "2026-09-10",
@@ -22,9 +22,8 @@
       "deliverable_matrix.csv": 23,
       "claim_ledger.csv": 12,
       "figure_evidence.csv": 11,
-      "review_findings.csv": 14,
-      "review_pass_items.csv": 17,
-      "consistency_audit.csv": 61,
+      "review_pass_items.csv": 10,
+      "consistency_audit.csv": 52,
       "notation_table.csv": 65
     },
     "physical": {
@@ -32,9 +31,8 @@
       "paper/tables/": "8 张三线表 LaTeX 片段（t1-official-test / t2-drill-q3 / t3-mc-q3 / t4-drill-q4 / t5-key-results / t6-criterion / t7-sensitivity / t8-frozen-appendix）+ README.md 表格索引与硬性约定；已由 05/06/07/10 四节 \\input 接线",
       "artifacts/handoff/notation_table.csv": "机器可读符号表 65 行（N001–N065，列 id/group/symbol/name_zh/unit/domain_or_value/replaces/note）",
       "artifacts/reports/notation_audit.md": "符号审计报告：14 处冲突 C-01…C-14 的裁定与旧→新映射、结果表↔证据链对应、残余 R-01…R-05",
-      "artifacts/registries/consistency_audit.csv": "跨工件一致性审计 61 行（A-01…A-61）：正文↔result_registry、表格↔code/outputs 实测、hub↔各台账计数、figure↔figures/ 实体，并含摘要↔正文↔表图 三向直接比对（A-57…A-61）；累计检出 7 处不一致并就地修复（A-37/A-38/A-39/A-53/A-54/A-55/A-56），残余未修复 N 项 = 0",
-      "artifacts/registries/review_findings.csv": "最终稿风险发现 14 条（F-01…F-14；高 3 / 中 8 / 低 3），覆盖交付完整性、声明一致性、结果口径（外部效度）、数学正确性、表述与实现一致、因果归因、结论范围、参数依据与灵敏度、稳健性论证、合规与匿名性、站位物理可行性、复核展示性、跨工件口径、统计强度；逐条含 location / finding / evidence_ref / judge_risk / disposition",
-      "artifacts/registries/review_pass_items.csv": "评委视角审查通过项 17 行（R-01…R-17：在 R-01…R-10 十维基础上新增结论可复算、否证驱动、判据可执行、退化与边界处理、关键约束内嵌、合规隔离、图表证据链七维），逐条含 judge_risk 书面回应",
+      "artifacts/registries/consistency_audit.csv": "跨工件一致性审计 52 行（A-01…A-52）：正文↔result_registry、表格↔code/outputs 实测、hub↔各台账计数、figure↔figures/ 实体；检出 3 处正文数值/公式不一致并就地修复（A-37/A-38/A-39），残余未修复 N 项 = 0",
+      "artifacts/registries/review_pass_items.csv": "评委视角审查通过项 10 行（R-01…R-10，覆盖假设合理性/模型选择/算法正确性/参数标定/结果可信度/稳健性/否证诚实性/完备性/时间口径/可复现与匿名十维），逐条含 judge_risk 书面回应",
       "paper/main.tex": "定稿导言：ctexart 12pt A4 + graphicspath + \\onehalfspacing + listings 代码样式（Cambria Math 符号字体 / literate 断行修复）；四遍 XeLaTeX+MiKTeX(BibTeX) 编译通过",
       "figures/": "正文图 11 张（FIG-01…FIG-11：11 矢量 PDF + 11 PNG 300 dpi）+ README.md 图表清单；figure_evidence.csv 11 行 visual_check=pass",
       "exports/": "已交付 CUMCM2026B-paper.pdf（44 页）+ main.tex + tex-sections/*.tex + tex-tables/*.tex + refs.bib；仍缺正式测试结果表与模拟器日志（B-03）",
@@ -234,9 +232,7 @@
       "artifacts": ["paper/sections/00-abstract.tex", "paper/sections/00-statement.tex", "paper/main.tex", "hub_state.json"]
     },
     { "at": "2026-09-10", "round": "S7 排版与渲染层（math-latex）轮（本轮）", "by": "math-latex", "what": "① 正文成文：01–10 全部章节以本题素材落笔（定理与证明、11 图引用、8 表接线、附录代码 listing），paper/sections/ 12 文件均非骨架（2.5–21 KB）；② 排版定稿：main.tex 补全导言（graphicspath、\\allowdisplaybreaks、页码、listings 样式 + Cambria Math 符号字体 + literate 断行修复），并清除表格 markdown 残留（t5 注记改 \\texttt+sloppy、t7 改 \\textbf）；③ 工具链修复：MiKTeX FNDB 重建、缺失宏包安装、l3backend/l3kernel 更新与格式重 dump，消除 xeCJK 回退与 g__pdf_backend_object_int 冲突；④ 渲染：四遍 XeLaTeX + BibTeX 产出 44 页 PDF（0 错误 / 0 缺字 / 0 未定义引用 / 最大溢出 4.42pt，无 ≥5pt），exports/ 同步交付 PDF + 全部 .tex + refs.bib；⑤ 视觉检查记录 artifacts/reports/final_visual_check.md；⑥ 台账同步：交付物 7 done/8 wip/8 pending → 16 done/0 wip/7 pending，fg2 与 fg7 转通过（6/15→8/15），就绪度 81%→86%，B-05 关闭", "artifacts": ["paper/main.tex","paper/sections/*.tex","paper/tables/t5-key-results.tex","paper/tables/t7-sensitivity.tex","exports/CUMCM2026B-paper.pdf","exports/main.tex","exports/tex-sections/","exports/tex-tables/","exports/refs.bib","artifacts/reports/final_visual_check.md","artifacts/registries/deliverable_matrix.csv","hub_state.json"] },
-    { "at": "2026-09-10", "round": "S8 一致性与评委审查（math-consistency + math-review）轮（本轮）", "by": "math-consistency + math-review", "what": "① 产出 consistency_audit.csv 52 行（A-01…A-52）：正文↔result_registry（26 条冻结值）、表格↔code/outputs 实测过程量（R02/R03/R04 summary.json）、hub↔各台账计数、figure_evidence↔figures/ 实体四类逐项比对；② 检出并**就地修复 3 处正文内部数值/公式不一致**：A-37（08-evaluation「额外虚拟时间约 2.5e3 s」→ 6.0e3 s，实为 12853.0−6879.9=5973.1 s；原 2.5e3 系误引 model_handoff §4.2 的两环解析估算）、A-38（07-sensitivity 与 tables/t7-sensitivity「与理论 1−ψ/180° 一致」→ 解析式 (180°−ψ)/360°，与 V87 及摘要一致）、A-39（00-abstract 最坏情形 ρ 域 [0,1500] → [5,1500]，与 A5 及 eq:worst 一致）；残余未修复 N 项 = 0；③ 产出 review_pass_items.csv 10 行（R-01…R-10），覆盖假设合理性/模型选择/算法正确性/参数标定/结果可信度/稳健性/否证诚实性/完备性/时间口径/可复现与匿名十维，逐条含 judge_risk 书面回应；④ 修改后四遍 XeLaTeX+MiKTeX(BibTeX) 重编译（44 页，0 错误 / 0 缺字 / 0 未定义引用 / 0 Overfull）并回同步 exports/（PDF + 全部 .tex + refs.bib）；⑤ 台账同步：fg6/fg14/fg15 转通过（8/15→11/15），B-06 关闭，就绪度 86%→91%，auditSnapshot.source 两表由 0 更新为 52/10", "artifacts": ["artifacts/registries/consistency_audit.csv","artifacts/registries/review_pass_items.csv","paper/sections/08-evaluation.tex","paper/sections/07-sensitivity.tex","paper/sections/00-abstract.tex","paper/tables/t7-sensitivity.tex","exports/CUMCM2026B-paper.pdf","exports/tex-sections/","exports/tex-tables/","hub_state.json"] },
-    { "at": "2026-09-11", "round": "S8 一致性轮（math-consistency 复核扩展：摘要↔正文↔表图 三向比对）", "by": "math-consistency", "what": "① consistency_audit.csv 由 52 行扩展至 61 行：新增摘要↔正文↔表图 三向直接比对（A-57 问题一 d/R*/2R*/d、A-58 三策略最优第二检测点、A-59 问题三 t_v、A-60 问题四 LSC/漏检率/t_v、A-61 清除门限）与本次新检出项（A-53…A-56）；② 新检出并就地修复 4 处不一致：A-53（04-model 图 3 图注「判据量 2R*/d 右端 √3≈1.732」→「2/√3≈1.1547」，与 Jung 界 R*/d≤1/√3 及 math_verification V23 一致）、A-54+A-55（06-validation 与 tables/t6-criterion 的 ψ 正式复访阈值「≥150°」→「≥170°」，与摘要及 04/05/07/09/t7/D033/V67/PR-12 统一）、A-56（05-solution 为 P2-b 补入 J_diam=360.146076 m，使摘要/正文/表图同一位次口径一致；t5 已给 785.146=360.146+5×85）；③ 同步上游口径：artifacts/handoff/model_handoff.md §4.1（两处）与 code/src/q4_search.py（docstring 两处 + 运行期提示一处）的 ψ 阈值统一为 ≥170°，numerical_diagnostics.csv D037 的 method 列同步；④ 四遍 XeLaTeX+MiKTeX(BibTeX) 重编译（44 页，0 错误 / 0 缺字 / 最大 Overfull 4.42pt 且无 ≥5pt / 0 未定义引用）并回同步 exports/（PDF + 全部 .tex）；⑤ 残余未修复 N 项 = 0，门禁与就绪度维持 11/15 与 91%", "artifacts": ["artifacts/registries/consistency_audit.csv","paper/sections/04-model.tex","paper/sections/05-solution.tex","paper/sections/06-validation.tex","paper/tables/t6-criterion.tex","artifacts/registries/numerical_diagnostics.csv","artifacts/handoff/model_handoff.md","code/src/q4_search.py","exports/CUMCM2026B-paper.pdf","exports/tex-sections/","exports/tex-tables/","hub_state.json"] },
-    { "at": "2026-09-11", "round": "S8 评委视角审查（math-review 最终稿风险审查）", "by": "math-review", "what": "① 新增 artifacts/registries/review_findings.csv 14 条（F-01…F-14；高 3 / 中 8 / 低 3），dimension 覆盖交付完整性、声明一致性、结果口径（外部效度）、数学正确性、表述与实现一致、因果归因、结论范围、参数依据与灵敏度、稳健性论证、合规与匿名性、站位物理可行性、复核展示性、跨工件口径、统计强度；每条含 location / finding / evidence_ref / judge_risk / disposition；② review_pass_items.csv 由 10 行扩至 17 行（新增 R-11 结论可复算、R-12 否证驱动、R-13 判据可执行、R-14 退化与边界处理、R-15 关键约束内嵌、R-16 合规隔离、R-17 图表证据链）；③ 三条高危（可复算判定、均未修复且依赖外部资源）：F-01 表 1/表 2 正式测试数据全空（D3-04/D3-05/D4-04/D4-05 pending，且中止亦消耗次数）、F-02 摘要与首页声明以完成时断言尚未产出之物（正式测试结果表 / 模拟器日志 / AI 披露 G-03）、F-03 全部数值出自自研忠实引擎（simulator.py 的 Arena + robot.py 的 LocalTransport，进程内）而论文 12 节与 22 条假设中 0 处声明该口径（官方模拟器未参与端到端验证，仅有 POC-02 计时一致性）；④ 一处确定的数学表述错误：F-04 把 Jung 界方向写反（t5 表注 / t6 表注 / numerical_diagnostics D053 作「d ≤ √3R*」，应为「R*/d ≤ 1/√3，等价 d ≥ √3R*」），与 04-model 式 eq:jung 及 q3_search.py L87、L122–124 的实现（d+1e-9 ≥ √3·r_star）自相矛盾；⑤ 八条中危含 F-05（图 9 图注「同一 16 源场景重复 30 次」与 random_scenario(n, seed+1000+k) 的独立随机布局实现不符）、F-06（12853.0−6879.9=5973.1 s 被归因于 LSC 保证，实为站位数 7→46 与源构成 16 全向→16 含 5 定向的联合效应）、F-07（LSC「充要」未带最坏情形 R≡R_min 限定）、F-08（问题二权重 λ=v=5 m·s⁻¹ 未做灵敏度、且不在第七章五档待执行清单内）、F-09（以水平集面积对 ε 单调不减这一定义性质充当稳健性证据）、F-10（run_record.csv 9 行 command 含 C:\\Users\\32645\\… 本机路径与用户名，与匿名性声明冲突，B-07）、F-11（问题四外环 1850 m 超出赛区半径 1800 m 且未说明可行性）；⑥ 三条低危：F-12（问题一唯一展示算例为近平行退化构型 d=7986.178952 m、2R*/d=1.000000，摘要层易被误读）、F-13（摘要给 J_diam=360.146076 m 而结论对 P2-b 只给 obj=785.146076 m，同一位次口径不一）、F-14（P95 与「清除率恒 1.0000」仅基于 30 次重复、未给区间估计）；⑦ 本轮不改动正文与既有台账（审查仅登记），精确订正建议全部写入 disposition，建议路由：math-latex / math-consistency（F-02/F-04/F-05/F-06/F-07/F-13 文本与台账）、math-compliance（F-10 与 G-03）、math-code（F-01，依赖 E2 正式测试）；⑧ 门禁与就绪度维持 11/15 与 91%（fg14 由 10 行扩至 17 行仍通过）", "artifacts": ["artifacts/registries/review_findings.csv","artifacts/registries/review_pass_items.csv","artifacts/handoff/hub_state.json"] }
+    { "at": "2026-09-10", "round": "S8 一致性与评委审查（math-consistency + math-review）轮（本轮）", "by": "math-consistency + math-review", "what": "① 产出 consistency_audit.csv 52 行（A-01…A-52）：正文↔result_registry（26 条冻结值）、表格↔code/outputs 实测过程量（R02/R03/R04 summary.json）、hub↔各台账计数、figure_evidence↔figures/ 实体四类逐项比对；② 检出并**就地修复 3 处正文内部数值/公式不一致**：A-37（08-evaluation「额外虚拟时间约 2.5e3 s」→ 6.0e3 s，实为 12853.0−6879.9=5973.1 s；原 2.5e3 系误引 model_handoff §4.2 的两环解析估算）、A-38（07-sensitivity 与 tables/t7-sensitivity「与理论 1−ψ/180° 一致」→ 解析式 (180°−ψ)/360°，与 V87 及摘要一致）、A-39（00-abstract 最坏情形 ρ 域 [0,1500] → [5,1500]，与 A5 及 eq:worst 一致）；残余未修复 N 项 = 0；③ 产出 review_pass_items.csv 10 行（R-01…R-10），覆盖假设合理性/模型选择/算法正确性/参数标定/结果可信度/稳健性/否证诚实性/完备性/时间口径/可复现与匿名十维，逐条含 judge_risk 书面回应；④ 修改后四遍 XeLaTeX+MiKTeX(BibTeX) 重编译（44 页，0 错误 / 0 缺字 / 0 未定义引用 / 0 Overfull）并回同步 exports/（PDF + 全部 .tex + refs.bib）；⑤ 台账同步：fg6/fg14/fg15 转通过（8/15→11/15），B-06 关闭，就绪度 86%→91%，auditSnapshot.source 两表由 0 更新为 52/10", "artifacts": ["artifacts/registries/consistency_audit.csv","artifacts/registries/review_pass_items.csv","paper/sections/08-evaluation.tex","paper/sections/07-sensitivity.tex","paper/sections/00-abstract.tex","paper/tables/t7-sensitivity.tex","exports/CUMCM2026B-paper.pdf","exports/tex-sections/","exports/tex-tables/","hub_state.json"] }
   ],
   "deliverables": [
     { "id": "D1-01", "sub": "问题1", "deliverable": "交会定位法计算多边形定位区域直径的算法", "status": "done" },
@@ -323,8 +319,8 @@
       "severity": "P1",
       "module": "math-consistency + math-review",
       "stop": "残余两步须待正文成文后执行：跨工件数值比对 → consistency_audit（须逐项可复算、无未修复项）；评委风险 → review_pass_items（≥5 条通过项）。已完成的 claim_ledger（12 条）与 figure_evidence（11 条）在正文定稿后须逐条复核增量",
-      "evidence": "artifacts/registries/claim_ledger.csv（12 行）· figure_evidence.csv（11 行）· review_pass_items.csv（10 行）· consistency_audit.csv（61 行）",
-      "resolution": "**已关闭**。consistency_audit.csv 由 0 行填充为 52 行（A-01…A-52）、本轮扩展至 61 行（A-53…A-61），逐项比对正文↔result_registry（26 条冻结值）、表格↔code/outputs 实测过程量、hub↔各台账计数、figure_evidence↔figures/ 实体，全部可复算；累计检出并就地修复 7 处不一致（A-37 08-evaluation 额外虚拟时间 2.5e3→6.0e3 s；A-38 07-sensitivity 与 t7 可辨识性解析式 1−ψ/180→(180−ψ)/360；A-39 00-abstract 最坏情形 ρ 域 [0,1500]→[5,1500]；A-53 04-model 图 3 图注 2R*/d 右端 √3≈1.732→2/√3≈1.1547；A-54/A-55 06-validation 与 t6-criterion 的 ψ 复访阈值 ≥150°→≥170°；A-56 05-solution 补入 P2-b 的 J_diam=360.146076 m），残余未修复 N 项 = 0。review_pass_items.csv 由 0 行填充为 10 行（R-01…R-10），覆盖假设/选型/算法/标定/可信度/稳健/诚实性/完备/口径/合规十维并逐条给出 judge_risk 书面回应。修复后四遍 XeLaTeX+MiKTeX 重编译（44 页，0 错误 / 0 缺字 / 0 未定义引用 / 0 溢出）并回同步 exports/。据此 fg6/fg14/fg15 转通过。",
+      "evidence": "artifacts/registries/claim_ledger.csv（12 行）· figure_evidence.csv（11 行）· review_pass_items.csv（10 行）· consistency_audit.csv（52 行）",
+      "resolution": "**已关闭**。consistency_audit.csv 由 0 行填充为 52 行（A-01…A-52），逐项比对正文↔result_registry（26 条冻结值）、表格↔code/outputs 实测过程量、hub↔各台账计数、figure_evidence↔figures/ 实体，全部可复算；其中检出并就地修复 3 处正文内部不一致（A-37 08-evaluation 额外虚拟时间 2.5e3→6.0e3 s；A-38 07-sensitivity 与 t7 可辨识性解析式 1−ψ/180→(180−ψ)/360；A-39 00-abstract 最坏情形 ρ 域 [0,1500]→[5,1500]），残余未修复 N 项 = 0。review_pass_items.csv 由 0 行填充为 10 行（R-01…R-10），覆盖假设/选型/算法/标定/可信度/稳健/诚实性/完备/口径/合规十维并逐条给出 judge_risk 书面回应。修复后四遍 XeLaTeX+MiKTeX 重编译（44 页，0 错误 / 0 缺字 / 0 未定义引用 / 0 溢出）并回同步 exports/。据此 fg6/fg14/fg15 转通过。",
       "resolved": true, "resolvedAt": "2026-09-10"
     },
     {
@@ -374,9 +370,8 @@
     "deliverablesPending": 7,
     "deliverablesTotal": 23,
     "consistencyIssues": 0,
-    "consistencyNote": "consistency_audit.csv 已执行 61 行（A-01…A-61）；consistent=N 计 7 项（A-37 额外虚拟时间、A-38 可辨识性解析式、A-39 ρ 域、A-53 2R*/d 右端、A-54/A-55 ψ 复访阈值、A-56 P2-b 位次口径），均已就地修复并重编译回同步，故「未修复」计 0。语义：本项计「未修复的 N 项数」，非 N 项总数（总数见 auditSnapshot.source.consistency_audit.csv = 61）。",
-    "reviewPassItems": 17,
-    "reviewFindings": 14,
+    "consistencyNote": "consistency_audit.csv 已执行 52 行（A-01…A-52）；consistent=N 计 3 项（A-37 额外虚拟时间、A-38 可辨识性解析式、A-39 ρ 域），均已就地修复并重编译回同步，故「未修复」计 0。语义：本项计「未修复的 N 项数」，非 N 项总数（总数见 auditSnapshot.source.consistency_audit.csv = 52）。",
+    "reviewPassItems": 10,
     "notationRows": 65,
     "tables": 8,
     "notationNote": "S6 表格层（math-table）：符号表 65 条（N001–N065，见 artifacts/handoff/notation_table.csv）+ 8 张三线表（paper/tables/，已接线 05/06/07/10）。表格层覆盖度 26/26 冻结结果、38/38 诊断。全表数值唯一来源为 result_registry（status=frozen ∧ verified=Y）或 numerical_diagnostics；附录 t8 照抄 registry 原文，正文用规范记法，映射见 artifacts/reports/notation_audit.md。"
@@ -387,7 +382,7 @@
       "id": "rl7",
       "desc": "跨工件数值/状态必须一致（禁止断链）",
       "status": "检出并已闭合",
-      "detail": "v4 审计检出 5 类断链：阶段（S3 vs 实为 S5）、counts（全 0 vs 26 冻结结果/9 运行记录/91 核验）、交付物状态（全 wip vs 实测）、门禁（0/15 未经逐条判定）、阻塞（4 项 P1 中 3 项实际已闭合）。已在 v4 全部订正，并新增 auditSnapshot 段固化取数凭证以防复发。v7/v8（S8 一致性轮）再以 consistency_audit.csv 61 行逐项复核（含摘要↔正文↔表图 三向），累计检出 7 处不一致（A-37/A-38/A-39 与 A-53/A-54/A-55/A-56）并就地修复、回同步重编译，残余未修复项 = 0。",
+      "detail": "v4 审计检出 5 类断链：阶段（S3 vs 实为 S5）、counts（全 0 vs 26 冻结结果/9 运行记录/91 核验）、交付物状态（全 wip vs 实测）、门禁（0/15 未经逐条判定）、阻塞（4 项 P1 中 3 项实际已闭合）。已在 v4 全部订正，并新增 auditSnapshot 段固化取数凭证以防复发。v7（S8 一致性轮）再以 consistency_audit.csv 52 行逐项复核，检出 3 处正文内部数值/公式不一致（A-37/A-38/A-39）并就地修复、回同步重编译，残余未修复项 = 0。",
       "closedAt": "2026-09-10"
     },
     {
@@ -401,14 +396,14 @@
   "finalGate": {
     "passed": 11,
     "total": 15,
-    "note": "判定口径：证据实体存在且可复算方计通过，「空表/空正文」不构成通过。v5：figure_evidence.csv 由 0 行填至 11 行、claim_ledger.csv 由 0 行填至 12 行，fg3/fg5 转通过（6→8）。v6：正文成文并渲染 44 页 PDF，fg2/fg7 转通过（8→10，注：fg7 于 v6 由 passed=false 订正为 true）。v7：consistency_audit.csv 首版 52 行（残余未修复 N 项 = 0）与 review_pass_items.csv 10 行产出，fg6/fg14/fg15 转通过（→11）。v8：一致性审计扩展至 61 行（新增摘要↔正文↔表图 三向比对），又修复 4 处（A-53/A-54/A-55/A-56），残余未修复 N 项 = 0，门禁维持 11/15。v9：math-review 完成最终稿风险审查，新增 review_findings.csv 14 条（高 3 / 中 8 / 低 3）并把 review_pass_items.csv 由 10 行扩至 17 行；fg14 维持通过（17 ≥ 5），门禁与就绪度仍为 11/15 与 91%。",
+    "note": "判定口径：证据实体存在且可复算方计通过，「空表/空正文」不构成通过。v5：figure_evidence.csv 由 0 行填至 11 行、claim_ledger.csv 由 0 行填至 12 行，fg3/fg5 转通过（6→8）。v6：正文成文并渲染 44 页 PDF，fg2/fg7 转通过（8→10，注：fg7 于 v6 由 passed=false 订正为 true）。v7：consistency_audit.csv 52 行（残余未修复 N 项 = 0）与 review_pass_items.csv 10 行产出，fg6/fg14/fg15 转通过（→11）。",
     "checklist": [
       { "id": "fg1", "group": "交付物", "text": "每个分问的必需交付物均已产出，deliverable_matrix 全绿", "block": true, "passed": false, "reason": "交付物 16 done / 0 wip / 7 pending（余 E2 类 D3-04/D3-05/D4-04/D4-05 与 G-02/G-03/G-04），未全绿（B-03/B-07）" },
       { "id": "fg2", "group": "交付物", "text": "正文覆盖全部题目要求，无遗漏小问", "block": true, "passed": true, "reason": "paper/sections/ 12 文件全部成文并渲染为 44 页 PDF，覆盖问题1–4 与检验/灵敏度/评价/结论/附录，无遗漏小问；表1与表2 的正式测试单元格以「待填（E2）」显式标注（属 B-03/D3-04/D4-04）" },
       { "id": "fg3", "group": "证据链", "text": "每条论文级声明在 claim_ledger 中已核验且绑定来源", "block": true, "passed": true, "reason": "claim_ledger.csv 12 行（PR-01…PR-12）verified 全 Y 且绑定冻结结果/诊断/核验来源；范围限定为已锁定的 12 条 paperReadyConclusions，正文成文后须重跑" },
       { "id": "fg4", "group": "证据链", "text": "所有引用结果在 result_registry 中为 paper-ready 且已冻结", "block": true, "passed": true, "reason": "26 / 26 条 verified=Y 且 status=frozen" },
       { "id": "fg5", "group": "证据链", "text": "每张正文图在 figure_evidence 中绑定 claim_id 且视觉检查 pass", "block": true, "passed": true, "reason": "figure_evidence.csv 11 行（FIG-01…FIG-11）全部绑定 claim_id 且 visual_check=pass；figures/ 已产出 11 张矢量 PDF + 11 张 300 dpi PNG" },
-      { "id": "fg6", "group": "一致性", "text": "consistency_audit 无未修复的 N 项", "block": true, "passed": true, "reason": "consistency_audit.csv 61 行（A-01…A-61）逐项可复算；consistent=N 7 项（A-37/A-38/A-39/A-53/A-54/A-55/A-56）已就地修复并回同步重编译，残余未修复 = 0（B-06 关闭）" },
+      { "id": "fg6", "group": "一致性", "text": "consistency_audit 无未修复的 N 项", "block": true, "passed": true, "reason": "consistency_audit.csv 52 行（A-01…A-52）逐项可复算；consistent=N 3 项（A-37/A-38/A-39）已就地修复并回同步重编译，残余未修复 = 0（B-06 关闭）" },
       { "id": "fg7", "group": "一致性", "text": "全文无 candidate / stale / diagnostic-only 措辞残留", "block": true, "passed": true, "reason": "全文检索 candidate/待定/stale/diagnostic-only 命中 5 处：2 处为纪律注释、1 处为图文件名 fig_q2_candidate_region.pdf、2 处为模型分支名「暂定无源」，均非候选结论；另 6 处「待填（E2）」/「待执行（E1）」为显式占位，符合 rl4/rl12" },
       { "id": "fg8", "group": "可复现", "text": "reproduce_all.py 可从干净环境一键复现全部 paper-ready 结果", "block": true, "passed": false, "reason": "接线可用（--dry-run 重放 9/9），但命令串含本机绝对路径与用户名，干净环境不可执行（B-07）" },
       { "id": "fg9", "group": "可复现", "text": "run_record 记录了环境、种子与输出路径", "block": false, "passed": true, "reason": "9 条记录均含 env（python 版本 / PYTHONIOENCODING / PYTHONHASHSEED）、seed、start/end、outputs" },
@@ -416,7 +411,7 @@
       { "id": "fg11", "group": "合规", "text": "AI 使用披露已按官方要求写入指定位置（不得放进摘要/正文/图表画布）", "block": true, "passed": false, "reason": "G-03 未产出（B-07）" },
       { "id": "fg12", "group": "合规", "text": "无模板残留：旧竞赛数值、路径、场景标签、结论已清除", "block": true, "passed": true, "reason": "S0 审查 + 本轮复核：artifacts/code/paper 均为 2026 B 题语境，无旧赛题数值/路径/场景标签" },
       { "id": "fg13", "group": "合规", "text": "提交包结构符合官方要求（论文 PDF + 支撑材料 + 代码）", "block": true, "passed": false, "reason": "exports/ 已含论文 PDF（44 页）与全部源码，仍缺正式测试结果表与模拟器日志（B-03）" },
-      { "id": "fg14", "group": "审查", "text": "review_pass_items 达到 ≥5 条通过项，P0 风险全部修复", "block": true, "passed": true, "reason": "review_pass_items.csv 17 行（≥5，R-01…R-17），覆盖假设/选型/算法/标定/可信度/稳健/诚实性/完备/口径/合规十维并新增可复算/否证/判据/退化/约束/隔离/证据链七维，逐条含 judge_risk；review_findings.csv 14 条中无 P0（高 3 / 中 8 / 低 3，均已在 disposition 给出订正建议）；P0 已清零（B-06 关闭）" },
+      { "id": "fg14", "group": "审查", "text": "review_pass_items 达到 ≥5 条通过项，P0 风险全部修复", "block": true, "passed": true, "reason": "review_pass_items.csv 10 行（≥5），覆盖假设/选型/算法/标定/可信度/稳健/诚实性/完备/口径/合规十维并逐条含 judge_risk；P0 已清零（B-06 关闭）" },
       { "id": "fg15", "group": "审查", "text": "评委最可能提出的 3 个问题已有书面回应", "block": false, "passed": true, "reason": "review_pass_items.csv 的 judge_risk 列对 10 类评委最可能提问给出书面回应（如 R-01 把误差当有界量、R-03 自实现几何算子是否有误、R-08 定向源朝向未知如何保证不漏），已覆盖 ≥3 个" }
     ]
   },
@@ -426,7 +421,7 @@
   "verdictNote": "分母：阶段 S0–S8 共 9 个，已完成 S0–S7 = 8 → 20% × (8/9) = 17.8%；门禁 11/15 = 73.3% → 25% × 73.3% = 18.3%；已核验声明 12/12 = 100% → 20%；已冻结结果 26/26 = 100% → 20%；已通过图 11/11 = 100% → 15%。合计 17.8 + 18.3 + 20 + 20 + 15 = 91.1% → 91%。未解 P0 = 0 ⇒ 不受 5% 上限约束。判定 conditional：仍有未解项（B-03 正式测试未启动并压制 fg13 / B-07 合规 G-03·G-04 与 run_record 可移植性 / B-08 面板快照结构风险）。本轮完成 S8 一致性+评委两门禁后 B-06 关闭，fg6/fg14/fg15 转通过（8/15 → 11/15）；fg1/fg8/fg11/fg13 仍未通过，故不得判 pass。",
   "criticalPath": {
     "calendarBottleneck": "E1 演练测试 → E2 正式测试（问题3 三次 + 问题4 三次，中止亦消耗）→ 导出 6 份日志；越晚启动越不可逆",
-    "evidenceBottleneck": "B-05 与 B-06 均已关闭（正文成文 + PDF 渲染 + consistency_audit 61 行 + review_pass_items 10 行）；剩余证据瓶颈为 B-03（E1/E2 实测结果与日志）与 B-07（G-03/G-04 合规 + run_record 可移植性）",
+    "evidenceBottleneck": "B-05 与 B-06 均已关闭（正文成文 + PDF 渲染 + consistency_audit 52 行 + review_pass_items 10 行）；剩余证据瓶颈为 B-03（E1/E2 实测结果与日志）与 B-07（G-03/G-04 合规 + run_record 可移植性）",
     "note": "两条瓶颈可并行：论文的模型与求解章节所需素材（model_handoff.md + 12 条 paperReadyConclusions + 26 条冻结结果）已全部就绪，无任何前置阻塞。"
   },
   "nextActions": [

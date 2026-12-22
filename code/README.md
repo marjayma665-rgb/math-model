@@ -10,25 +10,8 @@ code/
 ├─ outputs/          脚本输出（CSV / JSON / 日志），文件名与 run_id 关联
 ├─ tests/            真实数据 PoC（≤30 行，对应 poc_registry.csv）
 ├─ reproduce_all.py  一键复现入口
-├─ run_official.py   正式测试入口（HTTPTransport → 官方模拟器）
 └─ README.md
 ```
-
-## 正式测试入口（run_official.py）
-
-把问题 3/4 的三段式策略（扫频 → 交会 → 清除）原样接到真 HTTP 接口，**不改变算法与参数**：
-
-```bash
-python code/run_official.py --check                                # 探测接口是否已就绪（无副作用）
-python code/run_official.py --problem q3 --dry-run                 # 只看计划，不发请求
-python code/run_official.py --problem q3 --rehearsal --port 2027   # 本地彩排（起本地忠实模拟器 + 真 HTTP）
-python code/run_official.py --problem q3 --robot-id "<参赛队号>"    # 演练 / 正式测试
-```
-
-- 输出：`code/outputs/OFFICIAL_<问题>_<时间戳>/`（`summary.json`、`指令序列.csv`、`填表卡片.txt`）
-- `指令序列.csv` 即附件 1 要求的"程序自行记录指令序列与响应"（含 `request_id`、虚拟时间、墙钟）
-- 彩排与 `q3_search.py`/`q4_search.py` 的冻结值一致（问题 3：t_v = 6879.9 s；问题 4：t_v = 12853.0 s）
-- 操作步骤见仓库根目录 `测试怎么跑_图解版.md`
 
 ## 硬性规则
 

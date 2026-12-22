@@ -490,7 +490,7 @@ window.MM_DATA = (function () {
       compliance: 'unknown', aiDisclosure: 'required-pending', budget: 'at-risk',
       budgetNote: '本门禁指赛程与正式测试机会预算（距硬截止 2026-09-13 17:30 约 3 天，E1/E2 均未启动）。经复核，虚拟时间预算与程序计算预算均宽松：实测演练虚拟耗用 6879.9 s（问题3）/ 12853.0 s（问题4 混合源），占虚拟上限 360000 s 的约 2%–4%。不得把本门禁与时间口径混为一谈。'
     },
-    counts: { claims: 12, claimsVerified: 12, results: 26, resultsFrozen: 26, figures: 11, figuresPassed: 11, runs: 9, pocPassed: 5, verifications: 91, diagnostics: 38, diagnosticsFailed: 0, consistencyIssues: 0, reviewPassItems: 17, reviewFindings: 14 },
+    counts: { claims: 12, claimsVerified: 12, results: 26, resultsFrozen: 26, figures: 11, figuresPassed: 11, runs: 9, pocPassed: 5, verifications: 91, diagnostics: 38, diagnosticsFailed: 0, consistencyIssues: 0, reviewPassItems: 10 },
     redLinesViolated: [],
     finalGate: { passed: 11, total: 15 },
     readinessFormula: '20% × (已完成阶段数 / 9) + 25% × (fg 通过数 / 15) + 20% × (已核验声明 / 声明) + 20% × (已冻结结果 / 结果) + 15% × (已通过图 / 图)；空分母项计 0；存在未解 P0 时取计算值与 5% 的较小值',
@@ -518,7 +518,7 @@ window.MM_DATA = (function () {
     { id: 'E2', module: '外部：模拟器', task: '正式测试：问题3 三次 + 问题4 三次（中止亦消耗）', status: 'blocked' },
     { id: 'N13', module: 'math-figure+math-table', task: '图表产出（11 张，≥300dpi，绑定 claim_id）', status: 'done' },
     { id: 'N14', module: 'math-abstract+math-latex', task: '正文与摘要成文、渲染 PDF（44 页）；E2 结果表待填', status: 'partial' },
-    { id: 'N15', module: 'math-consistency+math-review', task: '一致性审计（consistency_audit 61 行）+ 评委视角审查（review_findings 14 条 · review_pass_items 17 条）', status: 'done' },
+    { id: 'N15', module: 'math-consistency+math-review', task: '一致性审计（consistency_audit 52 行）+ 评委视角审查（review_pass_items 10 条）', status: 'done' },
     { id: 'N16', module: 'math-compliance+math-hub', task: '合规 / 匿名 / AI 披露 / 最终提交门禁', status: 'ready' }
   ];
 
@@ -526,7 +526,7 @@ window.MM_DATA = (function () {
   var S3_ARTIFACTS = [
     { path: 'artifacts/handoff/model_handoff.md', kind: '模型交接（S3 主产物）', note: '问题1–4 模型/算法/schema/验证设计 + 6 个命题与证明' },
     { path: 'artifacts/handoff/assumptions.md', kind: '假设清单', note: 'A01–A22，含脆弱参数汇总与裁定可追溯表' },
-    { path: 'artifacts/handoff/hub_state.json', kind: 'Hub 状态锁', note: 'v8 · 阶段 S7 · 8 项裁定 · 门禁 11/15 · 一致性审计 61 行（7 处已修复）· 未解 B-03/B-07/B-08 · readiness 91%' },
+    { path: 'artifacts/handoff/hub_state.json', kind: 'Hub 状态锁', note: 'v7 · 阶段 S7 · 8 项裁定 · 门禁 11/15 · 未解 B-03/B-07/B-08 · readiness 91%' },
     { path: 'artifacts/handoff/dag.md', kind: '派发依赖图', note: 'N0–N8 done；N9/N10 放行；§9 为 math-code 派发指令' },
     { path: 'artifacts/reports/model_quality_review.md', kind: '模型质量审查', note: '§9 为 S3 实体初审：MQ-01…MQ-20 逐条判定' },
     { path: 'artifacts/registries/deliverable_matrix.csv', kind: '交付物矩阵', note: '模型级条目 → wip；证据引用已登记' },
