@@ -61,8 +61,8 @@
 平台由 HTML、CSS 和 JavaScript 构成，无需安装前端依赖。已下载仓库的读者可直接在项目根目录运行最后一条命令。
 
 ```bash
-git clone https://github.com/marjayma665-rgb/math_model2.git
-cd math_model2
+git clone https://github.com/marjayma665-rgb/math-model.git
+cd math-model
 python -m http.server 8123 --bind 127.0.0.1
 ```
 
